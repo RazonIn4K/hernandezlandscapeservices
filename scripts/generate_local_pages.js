@@ -60,24 +60,31 @@ const CITY_PAGES = [
     // Round 6 (07-serp §4): the Spanish twin of the hand-written English DeKalb page.
     // Translates only that page's facts; no FAQPage markup on new pages (06 C4).
     slug: 'dekalb-il',
+    lastmod: '2026-11-29',
     ownsEn: false,
     faqSchema: false,
     image: '/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg',
     es: {
       title: 'Jardinería y árboles en DeKalb, IL | Hernandez Landscape',
       description:
-        'Jardinería, corte de pasto, servicio de árboles, limpieza y remoción de nieve en DeKalb, IL. Cotización gratis: llame al (815) 501-1478.',
+        'Renueve su jardín en DeKalb, IL con plantas, mantillo, piedra decorativa, césped nuevo o limpieza de temporada. Pida una cotización gratis.',
       ogDescription:
         'Corte de pasto, jardinería, servicio de árboles, limpieza y nieve de temporada en DeKalb, de Hernandez Landscape & Tree Service LLC.',
       imageAlt: 'Césped terminado y área de fogatero hechos por Hernandez Landscape en DeKalb',
       kicker: 'DeKalb, Illinois',
       h1: 'Jardinería, corte de pasto y árboles en DeKalb',
       intro:
-        'Hernandez Landscape & Tree Service LLC tiene su base en DeKalb y ayuda a casas y negocios locales con el corte de pasto regular, la renovación de jardines, el retiro y la poda de árboles, la limpieza y la remoción de nieve de temporada. Lo atendemos en español.',
+        'Renueve las áreas de plantas, instale césped nuevo o prepare su patio para la temporada. Hernandez Landscape &amp; Tree Service LLC tiene su base en DeKalb y también ofrece corte de pasto y servicio de árboles. Las cotizaciones son gratis y lo atendemos en español.',
       ctaText: 'Pida su cotización en DeKalb',
       ctaHref: '/?service=landscaping#quote',
-      cardsTitle: 'Servicios exteriores en DeKalb',
+      cardsTitle: 'Servicios de jardinería y mantenimiento',
+      project: {
+        intro: 'Vea cómo el equipo reconstruyó un muro del patio en este proyecto:',
+        label: 'muro de contención, antes y después',
+        href: '/es/landscaping-design/#recent-project'
+      },
       cards: [
+        { href: '/landscaping-design/', h3: 'Diseño e instalación de jardines', p: 'Renovamos jardines con plantas, mantillo o piedra decorativa. Consulte también por instalación de césped y limpieza de temporada.' },
         { href: '/lawn-care/', h3: 'Cuidado del césped', p: 'Corte semanal, orillado, recorte, salud del césped y mantenimiento de temporada para patios de DeKalb.' },
         { href: '/tree-removal/', h3: 'Servicio de árboles', p: 'Poda, retiro de árboles, remoción de tocones y limpieza alrededor de casas, techos, cercas y entradas.' },
         { href: '/snow-removal/', h3: 'Remoción de nieve', p: 'Limpieza de nieve en entradas y lotes pequeños en invierno, según disponibilidad, durante las tormentas del Condado de DeKalb.' }
@@ -475,9 +482,10 @@ ${renderSiteHeader({ lang, alt: altFor(lang === 'es' ? `/es/service-areas/${city
       <section class="py-14">
         <div class="container mx-auto px-4">
           <h2 class="text-3xl font-bold text-gray-900">${t.cardsTitle}</h2>
-          <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <div class="mt-8 grid gap-6 ${t.cards.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'}">
 ${cards}
-          </div>
+          </div>${t.project ? `
+          <p class="mt-6 text-sm text-gray-700">${t.project.intro} ${moreLink(t.project.href, t.project.label)}.</p>` : ''}
           <p class="mt-8 text-gray-600">${moreServices}</p>
         </div>
       </section>
@@ -543,11 +551,11 @@ function injectHreflang(html, city) {
 /* sitemap block                                                              */
 /* ------------------------------------------------------------------------ */
 
-function sitemapEntry(loc, image, title, caption) {
+function sitemapEntry(loc, image, title, caption, lastmod = LASTMOD) {
   return [
     '  <url>',
     `    <loc>${loc}</loc>`,
-    `    <lastmod>${LASTMOD}</lastmod>`,
+    `    <lastmod>${lastmod}</lastmod>`,
     '    <changefreq>monthly</changefreq>',
     '    <priority>0.7</priority>',
     '    <image:image>',
@@ -565,7 +573,7 @@ function sitemapBlock() {
     if (city.ownsEn) {
       entries.push(sitemapEntry(enUrl(city), city.image, city.en.sitemapImageTitle, city.en.sitemapImageCaption));
     }
-    entries.push(sitemapEntry(esUrl(city), city.image, city.es.sitemapImageTitle, city.es.sitemapImageCaption));
+    entries.push(sitemapEntry(esUrl(city), city.image, city.es.sitemapImageTitle, city.es.sitemapImageCaption, city.lastmod));
   }
   return `  ${SITEMAP_START}\n${entries.join('\n')}\n  ${SITEMAP_END}`;
 }
