@@ -27,20 +27,20 @@
     const staticImages = [
       // GALLERY-DATA:GENERATED:START
       {
+        src: 'hernandez_images/job-2026-12-tree-removal-stump.jpg',
+        srcset: 'hernandez_images/w/job-2026-12-tree-removal-stump-480.webp 480w, hernandez_images/w/job-2026-12-tree-removal-stump-800.webp 800w, hernandez_images/job-2026-12-tree-removal-stump.jpg 900w',
+        width: 900,
+        height: 1200,
+        alt: 'Crew member wearing ear protection and gloves, holding a chainsaw and standing on a wide stump among cut trunk rounds',
+        caption: 'Down to the stump: a crew member with the saw on what is left of the tree'
+      },
+      {
         src: 'hernandez_images/job-2026-11-retaining-wall-finished.jpg',
         srcset: 'hernandez_images/w/job-2026-11-retaining-wall-finished-480.webp 480w, hernandez_images/w/job-2026-11-retaining-wall-finished-800.webp 800w, hernandez_images/job-2026-11-retaining-wall-finished.jpg 900w',
         width: 900,
         height: 1200,
         alt: 'New gray block retaining wall with a capped top and paver landing beside a patio',
         caption: 'Rebuilt patio retaining wall with stepped end, cap blocks and a new paver landing'
-      },
-      {
-        src: 'hernandez_images/job-2026-11-pine-removal-climber.jpg',
-        srcset: 'hernandez_images/w/job-2026-11-pine-removal-climber-480.webp 480w, hernandez_images/w/job-2026-11-pine-removal-climber-800.webp 800w, hernandez_images/job-2026-11-pine-removal-climber.jpg 900w',
-        width: 900,
-        height: 1200,
-        alt: 'Tree climber in a helmet and climbing gear standing beside a tall evergreen before removal',
-        caption: 'Climber geared up at the base of a tall evergreen before taking it down'
       },
       {
         src: 'hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg',
@@ -319,6 +319,7 @@
     };
     // Spanish alt text for the filmstrip prints (i18n.js alt.upload.*).
     const ALT_KEYS = {
+      'hernandez_images/job-2026-12-tree-removal-stump.jpg': 'alt.upload.treeStump',
       'hernandez_images/job-2026-11-retaining-wall-finished.jpg': 'alt.upload.retainingWall',
       'hernandez_images/job-2026-11-pine-removal-climber.jpg': 'alt.upload.pineClimber',
       'hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg': 'alt.upload.firePit',

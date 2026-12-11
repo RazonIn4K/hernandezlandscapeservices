@@ -1027,6 +1027,74 @@
       "gallery": { "title": "Tree Removal: After", "titleKey": "gallery.item.pine_removal_after" }
     },
     {
+      "id": "dec-tree-removal-stump",
+      "type": "image",
+      "src": "hernandez_images/job-2026-12-tree-removal-stump.jpg",
+      "size": [900, 1200],
+      "variants": [480, 800],
+      "alt": "Crew member wearing ear protection and gloves, holding a chainsaw and standing on a wide stump among cut trunk rounds",
+      "caption": "Down to the stump: a crew member with the saw on what is left of the tree",
+      "tags": ["tree-service"],
+      "featured": true,
+      "gallery": { "title": "Big Tree Removal: Down to the Stump", "titleKey": "gallery.item.dec_tree_removal_stump" },
+      "sitemap": {
+        "title": "Large tree removal beside a house, down to the stump",
+        "caption": "A Hernandez Landscape & Tree Service LLC crew member with a chainsaw on the stump after a large tree removal beside a house."
+      }
+    },
+    {
+      "id": "dec-tree-removal-climb",
+      "type": "image",
+      "src": "hernandez_images/job-2026-12-tree-removal-climb.jpg",
+      "size": [900, 1200],
+      "variants": [480, 800],
+      "alt": "Tree climber roped in high in a tall bare tree beside a two-story house, with a crew member holding a rope on the ground",
+      "caption": "A climber roped in near the top of a tall tree standing right beside a house",
+      "tags": ["tree-service"],
+      "featured": false,
+      "gallery": { "title": "Big Tree Removal: Climber at the Top", "titleKey": "gallery.item.dec_tree_removal_climb" },
+      "sitemap": {
+        "title": "Climber taking down a tall tree beside a house",
+        "caption": "A Hernandez Landscape & Tree Service LLC climber roped in near the top of a tall tree next to a house during a removal."
+      }
+    },
+    {
+      "id": "dec-tree-removal-limbs-off",
+      "type": "image",
+      "src": "hernandez_images/job-2026-12-tree-removal-limbs-off.jpg",
+      "size": [900, 1200],
+      "variants": [480, 800],
+      "alt": "The same tree partway through removal, with most limbs cut off and cut wood and brush on the ground beside the house",
+      "caption": "Partway through the removal, with most of the limbs off",
+      "tags": ["tree-service"],
+      "featured": false,
+      "gallery": { "title": "Big Tree Removal: Limbs Off", "titleKey": "gallery.item.dec_tree_removal_limbs_off" }
+    },
+    {
+      "id": "dec-tree-removal-trunk",
+      "type": "image",
+      "src": "hernandez_images/job-2026-12-tree-removal-trunk.jpg",
+      "size": [900, 1200],
+      "variants": [480, 800],
+      "alt": "Bare trunk stems of the tree with every limb removed and a pile of cut logs at the base, next to the house",
+      "caption": "Only the trunk stems left standing, with cut logs piled at the base",
+      "tags": ["tree-service"],
+      "featured": false,
+      "gallery": { "title": "Big Tree Removal: Trunk Only", "titleKey": "gallery.item.dec_tree_removal_trunk" }
+    },
+    {
+      "id": "dec-tree-removal-rounds",
+      "type": "image",
+      "src": "hernandez_images/job-2026-12-tree-removal-rounds.jpg",
+      "size": [900, 1200],
+      "variants": [480, 800],
+      "alt": "Two crew members working among thick trunk rounds and sawdust, with a chainsaw resting on the fresh stump",
+      "caption": "The trunk cut into thick rounds on the ground, with the crew breaking them down",
+      "tags": ["tree-service"],
+      "featured": false,
+      "gallery": { "title": "Big Tree Removal: Trunk in Rounds", "titleKey": "gallery.item.dec_tree_removal_rounds" }
+    },
+    {
       "id": "video-6348",
       "type": "video",
       "src": "hernandez_images/web_IMG_6348.mp4",
@@ -1076,6 +1144,11 @@
   "surfaces": {
     "$comment": "Each surface is an ordered list of item ids and maps to one generated region. galleryPage -> gallery/index.html cards; homeGallery -> staticImages array in assets/js/static-gallery.js (the homepage Latest Uploads carousel shows its first 6 entries); videosPage -> videos/index.html cards; sitemapGalleryImages -> image entries under the /gallery/ url in sitemap.xml; sitemapVideos -> video entries under the /videos/ url in sitemap.xml.",
     "galleryPage": [
+      "dec-tree-removal-stump",
+      "dec-tree-removal-climb",
+      "dec-tree-removal-limbs-off",
+      "dec-tree-removal-trunk",
+      "dec-tree-removal-rounds",
       "retaining-wall-finished",
       "retaining-wall-before",
       "retaining-wall-in-progress",
@@ -1104,8 +1177,8 @@
       "img-1464-poster"
     ],
     "homeGallery": [
+      "dec-tree-removal-stump",
       "retaining-wall-finished",
-      "pine-removal-climber",
       "fire-pit-lawn-finish",
       "side-yard-lawn-finish",
       "brush-pile-removal",
@@ -1176,6 +1249,8 @@
       "video-3611"
     ],
     "sitemapGalleryImages": [
+      "dec-tree-removal-stump",
+      "dec-tree-removal-climb",
       "retaining-wall-finished",
       "pine-removal-climber",
       "fire-pit-lawn-finish",

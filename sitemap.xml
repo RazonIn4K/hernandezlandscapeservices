@@ -31,7 +31,7 @@
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/tree-removal/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -222,10 +222,20 @@
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/gallery/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <!-- GALLERY-IMAGES:GENERATED:START -->
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-stump.jpg</image:loc>
+      <image:title>Large tree removal beside a house, down to the stump</image:title>
+      <image:caption>A Hernandez Landscape &amp; Tree Service LLC crew member with a chainsaw on the stump after a large tree removal beside a house.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-climb.jpg</image:loc>
+      <image:title>Climber taking down a tall tree beside a house</image:title>
+      <image:caption>A Hernandez Landscape &amp; Tree Service LLC climber roped in near the top of a tall tree next to a house during a removal.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-finished.jpg</image:loc>
       <image:title>Rebuilt patio retaining wall and paver landing</image:title>
@@ -390,7 +400,7 @@
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/gallery/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -402,7 +412,7 @@
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/tree-removal/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
