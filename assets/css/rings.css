@@ -1206,6 +1206,10 @@ html:not(.js-rings) .strip-count,
   pointer-events: none;
 }
 .filmstrip-track .print img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #e9e1cf; }
+/* Portrait photo whose subject stands near the top of the frame: the default
+   centered 4:3 crop of gallery cards and filmstrip prints would cut off the head. */
+.gallery-photo img[src$="job-2026-12-tree-removal-stump.jpg"],
+.filmstrip-track .print img[src$="job-2026-12-tree-removal-stump.jpg"] { object-position: 50% 12%; }
 .filmstrip-track .print figcaption { height: 56px; padding: 8px 2px 0; overflow: hidden; }
 .filmstrip-track .print figcaption span { display: block; font-family: var(--display); font-weight: 700; font-size: 1.18rem; line-height: 1.05; color: #2e2922; }
 .filmstrip-track .print figcaption small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--ink-soft); }

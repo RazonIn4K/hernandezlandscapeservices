@@ -1048,14 +1048,14 @@
       "src": "hernandez_images/job-2026-12-tree-removal-climb.jpg",
       "size": [900, 1200],
       "variants": [480, 800],
-      "alt": "Tree climber roped in high in a tall bare tree beside a two-story house, with a crew member holding a rope on the ground",
-      "caption": "A climber roped in near the top of a tall tree standing right beside a house",
+      "alt": "Tree climber roped in partway up a tall bare tree beside a two-story house, with a crew member at the rope on the ground",
+      "caption": "A climber roped in partway up a tall tree standing right beside a house",
       "tags": ["tree-service"],
       "featured": false,
-      "gallery": { "title": "Big Tree Removal: Climber at the Top", "titleKey": "gallery.item.dec_tree_removal_climb" },
+      "gallery": { "title": "Big Tree Removal: The Climb", "titleKey": "gallery.item.dec_tree_removal_climb" },
       "sitemap": {
         "title": "Climber taking down a tall tree beside a house",
-        "caption": "A Hernandez Landscape & Tree Service LLC climber roped in near the top of a tall tree next to a house during a removal."
+        "caption": "A Hernandez Landscape & Tree Service LLC climber roped in partway up a tall tree next to a house during a removal."
       }
     },
     {
@@ -1065,10 +1065,10 @@
       "size": [900, 1200],
       "variants": [480, 800],
       "alt": "The same tree partway through removal, with most limbs cut off and cut wood and brush on the ground beside the house",
-      "caption": "Partway through the removal, with most of the limbs off",
+      "caption": "Partway through the removal, with most of the limbs already off",
       "tags": ["tree-service"],
       "featured": false,
-      "gallery": { "title": "Big Tree Removal: Limbs Off", "titleKey": "gallery.item.dec_tree_removal_limbs_off" }
+      "gallery": { "title": "Big Tree Removal: Limbs Coming Off", "titleKey": "gallery.item.dec_tree_removal_limbs_off" }
     },
     {
       "id": "dec-tree-removal-trunk",
