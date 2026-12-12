@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-The redesign leads with a real job, gives homeowners a direct way to call or request a quote, and connects the work they see to the relevant service. English and Spanish visitors can browse the same nine services, six towns, 31 gallery photos and 48 video clips. The Spanish video library brings the sitemap from 39 pages to 40. Every page in it has a distinct title, description and canonical URL and can be reached from the homepage.
+The redesign leads with a real job, gives homeowners a direct way to call or request a quote, and connects the work they see to the relevant service. English and Spanish visitors can browse the same nine services, six towns, 31 gallery photos and 48 video clips. The Spanish video library and five project videos with a page in each language bring the sitemap from 39 pages to 50. Every page in it has a distinct title, description and canonical URL and can be reached from the homepage.
 
 These are release checks. Whether organic traffic and estimates improve will take time to measure. Compare clicks, impressions, calls and completed estimate requests by landing page and language after four weeks. Compare the same season last year where available, especially for snow and leaf work.
 
@@ -26,12 +26,26 @@ Severity and effort describe the original issue. Each row links to a more specif
 ## Search and structured data
 
 - The homepage service catalogs now point to the matching localized `Service` entries on all 18 service pages. Each entry has a real project image, its own URL and a stable `#service` identifier. The localized service areas agree.
-- Canonicals and social URLs agree. All 19 English and Spanish page pairs link back to each other and include a default destination. The privacy and terms pages remain English only. The checks cover [language alternates](https://developers.google.com/search/docs/specialty/international/localized-versions) and follow [ordinary links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) from the homepage.
-- Each gallery sitemap entry lists all 31 photos on that page. The video pages display all 48 projects, with `VideoObject` and video sitemap entries for eight clips with documented dates. The other 40 can be added to this markup when original publication dates are verified. See [Google’s video guidelines](https://developers.google.com/search/docs/appearance/video).
+- Canonicals and social URLs agree. All 24 English and Spanish page pairs link back to each other and include a default destination. The privacy and terms pages remain English only. The checks cover [language alternates](https://developers.google.com/search/docs/specialty/international/localized-versions) and follow [ordinary links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) from the homepage.
+- Each gallery sitemap entry lists 31 distinct photos. Each video library includes all 48 clips with `VideoObject` data. The sitemap lists five under their respective project pages and 43 under the library in each language.
+- A visitor can open and share an individual video of [evergreen removal](https://hernandezlandscapeservices.com/videos/evergreen-removal/), [stump grinding](https://hernandezlandscapeservices.com/videos/pine-stump-grinding/), [brush cleanup](https://hernandezlandscapeservices.com/videos/stump-and-brush-cleanup/), [decorative stone](https://hernandezlandscapeservices.com/videos/stone-garden-beds/) or [garden bed cleanup](https://hernandezlandscapeservices.com/videos/garden-bed-cleanup/). Each page puts the full video first. These five pages per language follow [Google’s guidance on dedicated video pages](https://developers.google.com/search/docs/appearance/video). The other clips remain available in the library. A sitemap entry alone cannot guarantee a video result.
+
+### Publication records
+
+The dates in `media/gallery.json` describe the earliest confirmed site publication in Central time. Deployment history identified 32 unchanged files. For the other 16, checks against the earlier encodes found durations within 0.003 seconds and structural similarity above 0.985 when sampled at two frames per second. The dates do not represent filming dates.
+
+| First confirmed release in 2026 | Clips | Record |
+| --- | ---: | --- |
+| February 13 | 33 | [Original site build](https://api.github.com/repos/RazonIn4K/hernandezlandscapeservices/pages/builds/889623552) |
+| April 3 | 3 | [Spring cleanup and mulch](https://api.github.com/repos/RazonIn4K/hernandezlandscapeservices/pages/builds/943789616) |
+| September 19 | 2 | [Garden bed projects](https://github.com/RazonIn4K/hernandezlandscapeservices/actions/runs/35478077569) |
+| October 29 | 2 | [Crew introductions](https://github.com/RazonIn4K/hernandezlandscapeservices/actions/runs/40977549079) |
+| November 15 | 5 | [Tree work](https://github.com/RazonIn4K/hernandezlandscapeservices/actions/runs/43758432637) |
+| November 24 | 3 | [Evergreen removal and cleanup](https://github.com/RazonIn4K/hernandezlandscapeservices/actions/runs/45513867721) |
 
 ## Mobile calls and estimates
 
-The homepage shows the phone and estimate buttons together. Town pages carry the selected town to the estimate form without filling in a service the customer did not choose. The form still requires a street address. The language switch carries public service and town choices and keeps contact information out of the URL. Emergency links keep the call action prominent. Script-free visitors can use the contact links and see all videos. Tests use controlled submissions so they do not create customer leads.
+The homepage shows the phone and estimate buttons together. Town pages carry the selected town to the estimate form without filling in a service the customer did not choose. The form still requires a street address. The language switch preserves service, town and yard choices, including combined requests and manual overrides. It keeps contact information and private notes out of the URL. Emergency links keep the call action prominent. Script-free visitors can use the contact links and see all videos. Tests use controlled submissions so they do not create customer leads.
 
 ## Content, trust and service areas
 
@@ -43,22 +57,25 @@ DeKalb, Sycamore, Cortland, Genoa, Malta and Kingston now have more direct paths
 
 | Mobile homepage, median of three runs | Previous site (`8ea77c6`) | Redesign |
 | --- | ---: | ---: |
-| Lighthouse performance | 87 | 93 |
-| Data transferred | 833 KiB | 534 KiB |
+| Lighthouse performance | 87 | 94 |
+| Data transferred | 833 KiB | 536 KiB |
 | Largest contentful paint | 4.06 s | 3.10 s |
 | First contentful paint | 1.06 s | 1.36 s |
 | Cumulative layout shift | 0 | 0 |
 
 The local mobile simulation used the same browser and throttling profile with analytics requests blocked on both builds. The main image appeared about one second sooner and the page transferred 36% less. The first visible content took 0.30 seconds longer. Lighthouse accessibility, best practices and SEO scores remained 100 in all six runs. Field performance and search rankings can differ.
 
-- Chromium passed 357 browser tests and the dispatch suite passed 27 cases. WebKit and Firefox each passed 62 targeted tests. Firefox used a newer isolated Playwright installation because the pinned Firefox build would not launch on the review Mac.
-- All 45 routes passed the layout check at 320, 390, 768 and 1,440 pixels. The review found no horizontal overflow, escaped controls, broken visible images or failed local requests.
-- Automated accessibility scans across the 40 indexable pages at 390 and 1,440 pixels reported no violations. These checks cover a subset of accessibility needs.
-- A separate check of the publish directory found 40 unique page titles, 40 unique descriptions, 186 image elements with alt attributes and no missing targets across 3,246 internal links and asset references.
+- Chromium passed 378 browser tests and the dispatch suite passed 27 cases. WebKit and Firefox each passed 97 targeted tests. Firefox used a newer isolated Playwright installation because the pinned Firefox build would not launch on the review Mac.
+- All 55 routes passed the layout check at 320, 390, 768 and 1,440 pixels. The review found no horizontal overflow, escaped controls, broken visible images or failed local requests.
+- Automated accessibility scans across the 50 indexable pages at 390 and 1,440 pixels reported no violations. These checks cover a subset of accessibility needs.
+- A separate check of the publish directory found 50 unique page titles, 50 unique descriptions, 206 image elements with alt attributes and no missing targets across 3,798 internal links and asset references.
+- Chrome played all ten localized project pages through the service links. The three tree clips displayed the correct sound captions in each language. The estimate links preserved both tree work and lawn care when the visitor switched language.
 
 ### Screenshots
 
 [Desktop homepage](review/2026-12-11/home-desktop-en.jpg) · [Mobile homepage](review/2026-12-11/home-mobile-en.jpg) · [Mobile Spanish homepage](review/2026-12-11/home-mobile-es.jpg) · [Tree removal](review/2026-12-11/tree-removal-desktop-en.jpg) · [Sycamore in Spanish](review/2026-12-11/sycamore-mobile-es.jpg) · [Spanish videos](review/2026-12-11/videos-mobile-es.jpg)
+
+[Video page on desktop](review/2026-12-11/video-project-desktop-en.jpg) · [Video page on mobile in Spanish](review/2026-12-11/video-project-mobile-es.jpg)
 
 ### Verification commands
 
@@ -106,6 +123,7 @@ git diff --check
       "effort": "medium",
       "files": [
         "assets/js/main.js",
+        "assets/js/rings.js",
         "assets/js/mobile-call-cta.js",
         "assets/js/i18n.js"
       ],
@@ -113,7 +131,7 @@ git diff --check
         "Town links require a street, avoid guessing a service and keep private fields out of language links."
       ],
       "verification": [
-        "npx playwright test project-discovery choices-carry --project=chromium"
+        "npx playwright test project-discovery choices-carry quote-language --project=chromium"
       ]
     },
     {
@@ -158,15 +176,18 @@ git diff --check
       "effort": "large",
       "files": [
         "scripts/video-library.mjs",
+        "scripts/project-video-page.mjs",
+        "assets/js/project-video.js",
         "scripts/build-es-gallery.mjs",
         "assets/js/video-gallery.js",
         "media/gallery.json"
       ],
       "acceptanceCriteria": [
-        "Both libraries list 48 uniquely named projects. Filters pause hidden clips and follow language changes."
+        "Both libraries list 48 uniquely named projects. Filters pause hidden clips and follow language changes.",
+        "Five projects have direct links from the relevant service, a large player and a localized quote link in each language."
       ],
       "verification": [
-        "npx playwright test project-discovery video-schema --project=chromium"
+        "npx playwright test project-discovery video-schema project-video --project=chromium"
       ]
     },
     {
@@ -180,7 +201,7 @@ git diff --check
         "sitemap.xml"
       ],
       "acceptanceCriteria": [
-        "The gallery entries each contain 31 distinct photos. Both video pages use the eight supported publication dates."
+        "Each gallery entry contains 31 distinct photos. All 48 clips have verified dates and one video sitemap entry per language."
       ],
       "verification": [
         "npm run media:check && npm run seo:check"
@@ -197,7 +218,7 @@ git diff --check
         "scripts/apply-site-header.mjs"
       ],
       "acceptanceCriteria": [
-        "All 40 indexable pages are reachable from home and 19 pairs have reciprocal language links."
+        "All 50 indexable pages are reachable from home and 24 pairs have reciprocal language links."
       ],
       "verification": [
         "npm run seo:check"
