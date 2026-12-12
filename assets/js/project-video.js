@@ -2,6 +2,7 @@
 (() => {
   const es = document.documentElement.lang === 'es';
   const videos = [...document.querySelectorAll('main .video-wrapper video, main .watch-player video')];
+  let stopPrevious;
   for (const video of videos) {
     const frame = video.parentElement;
     const card = video.closest('.video-card, .watch-project');
@@ -10,14 +11,49 @@
     const name = video.getAttribute('aria-label') || card.querySelector('.video-meta span:last-child')?.textContent;
     if (!play.hasAttribute('aria-label')) play.setAttribute('aria-label', (es ? 'Reproducir ' : 'Play ') + name);
     play.hidden = !video.paused || video.currentTime > 0;
+
+    // A paused download can still occupy a connection and stall the next clip.
+    // Keep the inline crew film and fully buffered videos ready for instant replay.
+    const source = video.querySelector('source');
+    let resume;
+    function stopOnSwitch() {
+      video.pause();
+      card.classList.remove('is-playing');
+      if (!source || !card.closest('.video-grid') || video.ended || video.preload !== 'none') return;
+      const buffered = video.buffered;
+      if (buffered.length === 1 && buffered.start(0) <= 0.05 && buffered.end(0) >= video.duration - 0.05) return;
+      if (video.readyState >= video.HAVE_METADATA) {
+        resume = { time: video.currentTime, rate: video.playbackRate };
+      }
+      // Leave the poster and Play button in place. WebKit can immediately
+      // refetch a source left attached during load(), even with preload=none.
+      video.controls = false;
+      video.removeAttribute('src');
+      source.remove();
+      video.load();
+      play.hidden = false;
+    }
+
+    video.addEventListener('loadedmetadata', () => {
+      if (!resume) return;
+      video.playbackRate = resume.rate;
+      if (resume.time && !video.currentTime) video.currentTime = resume.time;
+      resume = null;
+    });
     play.addEventListener('click', () => {
+      if (source && !source.parentNode) {
+        video.prepend(source);
+        video.controls = true;
+      }
       video.focus({ preventScroll: true });
-      video.play().catch(() => { play.hidden = true; });
+      video.play().catch((error) => {
+        if (error.name !== 'AbortError') play.hidden = true;
+      });
     });
     video.addEventListener('play', () => {
-      for (const other of videos) {
-        if (other !== video && !other.paused) other.pause();
-      }
+      if (video.paused) return;
+      if (stopPrevious && stopPrevious !== stopOnSwitch) stopPrevious();
+      stopPrevious = stopOnSwitch;
       card.classList.add('is-playing');
       play.hidden = true;
     });

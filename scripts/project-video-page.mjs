@@ -142,7 +142,7 @@ ${captionTracks(item, lang).map((track) => '                    ' + track + '\n'
         <a href="${home}gallery/">${es ? 'Fotos de proyectos' : 'Project photos'}</a>
     </footer>
     <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
-    <script src="/assets/js/project-video.js?v=20261212m" defer></script>
+    <script src="/assets/js/project-video.js?v=20261212s" defer></script>
     <script src="/assets/js/analytics.js?v=20261211" defer></script>
 </body>
 </html>
