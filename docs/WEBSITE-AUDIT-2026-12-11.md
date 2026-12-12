@@ -47,6 +47,10 @@ The dates in `media/gallery.json` describe the earliest confirmed site publicati
 
 The homepage shows the phone and estimate buttons together. Town pages carry the selected town to the estimate form without filling in a service the customer did not choose. The form still requires a street address. The language switch preserves service, town and yard choices, including combined requests and manual overrides. It keeps contact information and private notes out of the URL. Emergency links keep the call action prominent. Script-free visitors can use the contact links and see all videos. Tests use controlled submissions so they do not create customer leads.
 
+The December 12 follow-up keeps the phone and text numbers on one line in both languages. The email address can wrap before the domain on small screens. Quote and price estimate menus measured 24 pixels high in WebKit before the fix and 50 pixels after it. They keep native selection and a visible keyboard outline. Tests check each of the five menus at six screen widths. In forced colors, Chrome displayed the system menus and accepted keyboard selection in both languages.
+
+An additional WebKit check exposed a timing issue when switching languages and immediately clearing an area. In one of 30 trials the form moved between pointer down and release, which sent the click to the surrounding panel. Direct links to the form now scroll immediately. All 60 repeat trials registered the click.
+
 ## Content, trust and service areas
 
 The site uses the company’s own crew and job photos. Keep the date and source with review figures. Refresh any rating only after checking the source again. The existing non-indexed pricing page has two documented phone exceptions pending owner review. This release leaves that page unchanged.
@@ -57,19 +61,20 @@ DeKalb, Sycamore, Cortland, Genoa, Malta and Kingston now have more direct paths
 
 | Mobile homepage, median of three runs | Previous site (`8ea77c6`) | Redesign |
 | --- | ---: | ---: |
-| Lighthouse performance | 87 | 94 |
-| Data transferred | 833 KiB | 536 KiB |
-| Largest contentful paint | 4.06 s | 3.10 s |
-| First contentful paint | 1.06 s | 1.36 s |
+| Lighthouse performance | 87 | 91 |
+| Data transferred | 833 KiB | 566 KiB |
+| Largest contentful paint | 4.06 s | 3.11 s |
+| First contentful paint | 1.06 s | 1.51 s |
 | Cumulative layout shift | 0 | 0 |
 
-The local mobile simulation used the same browser and throttling profile with analytics requests blocked on both builds. The main image appeared about one second sooner and the page transferred 36% less. The first visible content took 0.30 seconds longer. Lighthouse accessibility, best practices and SEO scores remained 100 in all six runs. Field performance and search rankings can differ.
+The local mobile simulation used the same browser and throttling profile with analytics requests blocked on both builds. The largest element appeared 944 ms sooner and the page transferred 32% less. The first visible content took 459 ms longer. Differences use unrounded medians. Lighthouse accessibility, best practices and SEO scores remained 100 in all six runs. Field performance and search rankings can differ.
 
-- Chromium passed 378 browser tests and the dispatch suite passed 27 cases. WebKit and Firefox each passed 97 targeted tests. Firefox used a newer isolated Playwright installation because the pinned Firefox build would not launch on the review Mac.
+- Chromium passed 380 browser tests and the dispatch suite passed 27 cases. WebKit and Firefox each passed 377 browser tests. Three visual checks run only in Chromium. The final runs used no retries. Firefox used a newer isolated Playwright installation because the pinned Firefox build would not launch on the review Mac.
 - All 55 routes passed the layout check at 320, 390, 768 and 1,440 pixels. The review found no horizontal overflow, escaped controls, broken visible images or failed local requests.
 - Automated accessibility scans across the 50 indexable pages at 390 and 1,440 pixels reported no violations. These checks cover a subset of accessibility needs.
 - A separate check of the publish directory found 50 unique page titles, 50 unique descriptions, 206 image elements with alt attributes and no missing targets across 3,798 internal links and asset references.
 - Chrome played all ten localized project pages through the service links. The three tree clips displayed the correct sound captions in each language. The estimate links preserved both tree work and lawn care when the visitor switched language.
+- After the [video release](https://github.com/RazonIn4K/hernandezlandscapeservices/actions/runs/48939163613), 352 production requests matched the release build, including all 50 pages and the first 1,024 bytes of each of the 48 videos. A returning visitor picked up the new service worker automatically. IndexNow accepted 50 submissions. Check search engine reports separately for indexing and traffic.
 
 ### Screenshots
 
@@ -77,15 +82,18 @@ The local mobile simulation used the same browser and throttling profile with an
 
 [Video page on desktop](review/2026-12-11/video-project-desktop-en.jpg) · [Video page on mobile in Spanish](review/2026-12-11/video-project-mobile-es.jpg)
 
+[Quote form on desktop](review/2026-12-11/quote-desktop-en.jpg) · [Spanish contact details on mobile](review/2026-12-11/contact-mobile-es.jpg)
+
 ### Verification commands
 
 Use Node 22, the version used for deployment. Run the build before reviewing the generated pages. No environment variables changed.
 
 ```sh
 npm ci
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run build
 npm run test:ci -- --project=chromium
+npx playwright test --project=webkit
 npm run publish:prepare
 npm run publish:check-layout
 git diff --check
@@ -250,13 +258,20 @@ git diff --check
         "src/input.css",
         "assets/css/gallery.css",
         "assets/css/custom.css",
+        "assets/css/rings.css",
+        "tests/e2e/contact-access.spec.ts",
+        "tests/e2e/quote-draft.spec.ts",
+        "tests/e2e/quote-language.spec.ts",
+        "tests/e2e/yard-editing.spec.ts",
         "tests/e2e/project-discovery.spec.ts"
       ],
       "acceptanceCriteria": [
-        "Visible controls stay on screen at 320 pixels, the project controls accept the keyboard and links work with scripts disabled."
+        "Visible controls stay on screen at 320 pixels, the project controls accept the keyboard and links work with scripts disabled.",
+        "Phone and text numbers each stay on a single line. All quote menus provide at least 44 pixels of height."
       ],
       "verification": [
-        "npm run publish:prepare && npm run publish:check-layout"
+        "npm run publish:prepare && npm run publish:check-layout",
+        "npx playwright test contact-access quote-draft quote-language yard-editing phone-length --project=webkit"
       ]
     },
     {
