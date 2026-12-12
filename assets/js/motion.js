@@ -19,16 +19,20 @@
     }
     if (motion.matches || !('IntersectionObserver' in window)) return showAll();
 
-    // Read geometry together. Never hide anything that has already been painted in view.
-    const belowFold = elements.filter((element) => element.getBoundingClientRect().top >= innerHeight);
+    // The first observation includes layout bounds. Reading them here avoids
+    // a synchronous layout on load and leaves visible or restored sections alone.
     try {
       observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+        for (const { target, isIntersecting, rootBounds, boundingClientRect } of entries) {
+          if (target.classList.contains('active')) continue;
+          if (!isIntersecting && rootBounds && boundingClientRect.top >= rootBounds.bottom) {
+            target.classList.add('reveal-pending');
+          } else {
+            reveal(target);
+          }
+        }
       });
-      for (const element of belowFold) {
-        observer.observe(element);
-        element.classList.add('reveal-pending');
-      }
+      elements.forEach((element) => observer.observe(element));
       document.addEventListener('focusin', ({ target }) => {
         for (let el = target.closest(selector); el; el = el.parentElement?.closest(selector)) {
           el.classList.remove('reveal-pending');

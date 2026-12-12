@@ -246,6 +246,16 @@ test.describe('touch navigation', () => {
     await page.goto('/gallery/' + photo);
     await swipe('.viewer-stage');
     await expect(page).toHaveURL(/#photo-dec-tree-removal-climb$/);
+    const stage = page.locator('.viewer-stage');
+    await expect(page.locator('.viewer-zoom')).toBeEnabled();
+    await expect(stage).not.toHaveClass(/is-zoomed/);
+    await stage.tap();
+    await expect(stage).toHaveClass(/is-zoomed/);
+    const left = await stage.evaluate(el => el.scrollLeft);
+    await swipe('.viewer-stage');
+    await expect.poll(() => stage.evaluate(el => el.scrollLeft)).toBeGreaterThan(left);
+    await expect(page).toHaveURL(/#photo-dec-tree-removal-climb$/);
+    await expect(stage).toHaveClass(/is-zoomed/);
     await page.locator('[data-close]').tap();
     await swipe('.before-after-slider');
     await expect(page.locator('.slider-handle')).toHaveAttribute('aria-valuenow', '20');

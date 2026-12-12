@@ -61,12 +61,16 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
  * @param {'en'|'es'} o.lang
  * @param {{href:string,label:string,lang:'en'|'es',hint?:string}} [o.alt] language link (twin or other home)
  * @param {string} [o.quoteHref] the page's "free quote" target
- * @param {string} [o.current] nav key of the current section
+ * @param {string} [o.current] nav key for the exact page
+ * @param {string} [o.section] parent section of a detail page
  */
 export function renderSiteHeader(o) {
   const c = COPY[o.lang];
   const quoteHref = o.quoteHref || (o.lang === 'es' ? '/es/#quote' : '/#quote');
-  const cur = (id) => (o.current === id ? ' aria-current="page"' : '');
+  const cur = (id) => {
+    if (o.current === id) return ' aria-current="page"';
+    return o.section === id ? ' aria-current="location"' : '';
+  };
   const desk = c.nav
     .map(([id, href, label]) => `            <a href="${href}" class="text-sm font-semibold hover:text-green-600 transition"${cur(id)}>${label}</a>`)
     .join('\n');

@@ -37,7 +37,7 @@
     <meta name="theme-color" content="#153b2f">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261212n">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212p">
 
     <!-- Self-hosted fonts for the first screen -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin />
@@ -495,9 +495,12 @@
         <div class="viewer-bar">
             <p id="viewer-title" data-i18n-key="gallery.page.title">Fotos de proyectos</p>
             <span data-viewer-original data-i18n-key="gallery.original">Ver tamaño original</span>
+            <button class="viewer-control viewer-zoom" type="button" aria-label="Ampliar foto" data-i18n-aria-label="gallery.zoom" aria-controls="photo-stage" disabled>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/></svg>
+            </button>
             <button class="viewer-control" type="button" data-close autofocus aria-label="Cerrar foto" data-i18n-aria-label="gallery.close"><span aria-hidden="true">×</span></button>
         </div>
-        <div class="viewer-stage"></div>
+        <div class="viewer-stage" id="photo-stage" role="region" aria-labelledby="viewer-title"></div>
         <div class="viewer-navigation">
             <button class="viewer-control" type="button" data-step="-1" aria-label="Foto anterior" data-i18n-aria-label="gallery.prev"><span aria-hidden="true">←</span></button>
             <p class="viewer-caption" aria-live="polite" aria-atomic="true"></p>
@@ -1007,10 +1010,10 @@
     }
     </script>
     <!-- PHOTO-SCHEMA:GENERATED:END -->
-    <script src="/assets/js/i18n.js?v=20261212m" defer></script>
+    <script src="/assets/js/i18n.js?v=20261212p" defer></script>
     <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
     <script src="/assets/js/main.js?v=20261212m" defer></script>
-    <script type="module" src="/assets/js/gallery.js?v=20261212n"></script>
+    <script type="module" src="/assets/js/gallery.js?v=20261212p"></script>
 <script src="/assets/js/analytics.js?v=20261211" defer></script>
 <script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
   <script src="/assets/js/rings.js?v=20261212m" defer></script>

@@ -30,11 +30,44 @@ test('the service area shows an inline field map, not a Google Maps iframe', asy
   const map = page.locator('svg.field-map');
   await expect(map).toHaveAttribute('role', 'img');
   await expect(map.locator('title')).toHaveText(/not to scale/);
-  await expect(map.locator('text')).toHaveText(['Kingston', 'Genoa', 'Sycamore', 'Cortland', 'Malta', 'DeKalb', 'N']);
+  await expect(map.locator('text')).toHaveText(['N']);
+  await expect(page.locator('.field-plot a')).toHaveText(['Kingston', 'Genoa', 'Sycamore', 'Malta', 'DeKalb', 'Cortland']);
   const link = page.locator('.field-map-link');
   await expect(link).toHaveAttribute('href', 'https://www.google.com/maps?cid=7448479333365361044');
   await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
+
+test.describe('service area diagram', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 740 } });
+
+  for (const base of ['/', '/es/']) {
+    test(base + ' map links fit on a small phone and lead to local pages without scripts', async ({ page }) => {
+      await page.goto(base);
+      const links = page.locator('.field-plot a');
+      await expect(links).toHaveCount(6);
+      const items = await links.evaluateAll(anchors => anchors.map(link => {
+        const { x, y, right, bottom, width, height } = link.getBoundingClientRect();
+        return { label: link.textContent!, href: link.getAttribute('href'), x, y, right, bottom, width, height };
+      }));
+      for (const item of items) {
+        expect(item.href).toBe(base + 'service-areas/' + item.label.toLowerCase() + '-il/');
+        expect(item.width).toBeGreaterThanOrEqual(44);
+        expect(item.height).toBeGreaterThanOrEqual(44);
+        expect(item.x).toBeGreaterThan(0);
+        expect(item.right).toBeLessThan(320);
+        const collisions = items.filter(other => item !== other && item.x < other.right &&
+          other.x < item.right && item.y < other.bottom && other.y < item.bottom);
+        expect(collisions, item.label).toEqual([]);
+      }
+      const local = page.locator('.field-plot a.fm-kingston');
+      await local.press('Enter');
+      expect(new URL(page.url()).pathname).toBe(base + 'service-areas/kingston-il/');
+      await expect(page.locator('h1')).toContainText('Kingston');
+      await expect(page.locator('.desktop-nav [aria-current="location"]')).toHaveAttribute('href', base + 'service-areas/');
+      await expect(page.locator('.area-page .trail [aria-current="page"]')).toContainText('Kingston');
+    });
+  }
 });
 
 test('the service worker installs only the core shell', async ({ request }) => {

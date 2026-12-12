@@ -17,10 +17,10 @@ const CHECK = process.argv.includes('--check');
 // route -> options. quoteHref keeps each page's own "free quote" target.
 const PAGES = {
   ...Object.fromEntries(['en', 'es'].flatMap(serviceLinks)
-    .map(({ route, quoteHref }) => [route, { quoteHref }])),
+    .map(({ route, quoteHref }) => [route, { quoteHref, section: 'services' }])),
   '/service-areas/': { quoteHref: '/#quote', current: 'areas' },
   ...Object.fromEntries(TWINS.filter((route) => route.startsWith('/service-areas/') && route !== '/service-areas/')
-    .map((route) => [route, { quoteHref: `/?town=${route.split('/')[2].replace(/-il$/, '')}#quote` }])),
+    .map((route) => [route, { section: 'areas', quoteHref: `/?town=${route.split('/')[2].replace(/-il$/, '')}#quote` }])),
   '/gallery/': { quoteHref: '/#quote', current: 'work' },
   '/es/gallery/': { quoteHref: '/es/#quote', current: 'work' },
   '/videos/': { quoteHref: '/#quote', current: 'videos' },

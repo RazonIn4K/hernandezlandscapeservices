@@ -426,14 +426,14 @@ ${BANNER}
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#153b2f" />
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261212n" />
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212p" />
     <!-- Growth Rings: self-hosted fonts and icons, then the design layer -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin />
   </head>
   <body class="site-body bg-gray-50">
     <a class="skip-link" href="#main-content">${lang === 'es' ? 'Saltar al contenido principal' : 'Skip to main content'}</a>
-${renderSiteHeader({ lang, alt: altFor(lang === 'es' ? `/es/service-areas/${city.slug}/` : `/service-areas/${city.slug}/`), quoteHref: quoteUrl })}
+${renderSiteHeader({ lang, alt: altFor(lang === 'es' ? `/es/service-areas/${city.slug}/` : `/service-areas/${city.slug}/`), quoteHref: quoteUrl, section: 'areas' })}
     ${stormBand}
 
     <main id="main-content" class="area-page">

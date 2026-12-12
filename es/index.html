@@ -31,7 +31,7 @@
     <link rel="alternate" hreflang="x-default" href="https://hernandezlandscapeservices.com/" />
 
     <!-- LCP hero: request the blocking styles before competing image and font downloads. -->
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261212n" />
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212p" />
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 899px)" href="/hernandez_images/w/hernandez-tree-crew-mobile-720.avif" imagesrcset="/hernandez_images/w/hernandez-tree-crew-mobile-480.avif 480w, /hernandez_images/w/hernandez-tree-crew-mobile-720.avif 720w" imagesizes="100vw" />
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 900px)" href="/hernandez_images/w/hernandez-tree-crew-900.avif" imagesrcset="/hernandez_images/w/hernandez-tree-crew-480.avif 480w, /hernandez_images/w/hernandez-tree-crew-900.avif 900w" imagesizes="48vw" />
     <!-- Favicon links -->
@@ -153,6 +153,11 @@
 
         </div>
         <div class="project-view" data-project-view role="group" aria-label="Proyectos destacados" data-i18n-aria-label="hero.projects">
+          <a class="crew-watch" href="#meet-the-crew">
+            <span class="crew-play" aria-hidden="true"></span>
+            <span data-i18n-key="video.crewPromo">Conozca al equipo</span>
+            <time datetime="PT37S">0:37</time>
+          </a>
           <div class="project-slides" aria-live="polite" aria-atomic="true">
             <figure>
               <picture>
@@ -411,7 +416,7 @@
             <p class="strip-sub" data-i18n-key="video.subheading">Vea a nuestro equipo en acción y observe los detalles de nuestro trabajo.</p>
             <div class="strip-track video-strip" data-strip-track tabindex="0" role="region" aria-label="Videos de proyectos" data-i18n-aria-label="strip.videos">
           <!-- Crew promo: data-es-* swaps in the Spanish cut and captions on /es/ (scripts/build-es-home.mjs) -->
-          <div class="video-card group is-portrait is-promo">
+          <div id="meet-the-crew" class="video-card group is-portrait is-promo">
             <div class="video-wrapper relative" style="--ratio:177.7778%">
               <video controls playsinline preload="none" data-poster="/hernandez_images/w/crew-promo-2026-es-poster-480.webp" aria-label="Conozca al equipo de Hernandez Landscape" data-i18n-aria-label="video.crewPromoLabel" class="w-full h-full object-cover">
                 <source src="/hernandez_images/crew-promo-2026-es.mp4" type="video/mp4" />
@@ -963,81 +968,56 @@
       <div class="container mx-auto px-4">
         <h2 class="text-4xl font-bold text-center mb-12" data-i18n-key="serviceArea.heading">Zonas en las que trabajamos</h2>
 
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-          <div>
-            <h3 class="text-2xl font-bold mb-4" data-i18n-key="serviceArea.subheading">Orgullosos de servir al condado de DeKalb</h3>
-            <p class="text-gray-700 mb-6" data-i18n-key="serviceArea.description">Con base en DeKalb, atendemos el condado de DeKalb. Indíquenos su dirección y proyecto para confirmar zona, disponibilidad y precio.</p>
+        <h3 id="town-heading" class="text-2xl font-bold mb-2" data-i18n-key="serviceArea.subheading">Condado de DeKalb, Illinois</h3>
+        <p class="text-gray-700 mb-5" data-i18n-key="serviceArea.description">Elija su localidad para ver los servicios y solicitar una cotización para su propiedad.</p>
 
-            <div class="grid grid-cols-2 gap-4 mb-6">
-              <div>
-                <h4 class="font-bold text-green-600 mb-2" data-i18n-key="serviceArea.primaryHeading">Zonas principales:</h4>
-                <ul class="space-y-1 text-gray-700">
-                  <li>
-                    <a href="/es/service-areas/dekalb-il/" class="hover:text-green-700 hover:underline"><svg class="icon icon-map-marker-alt text-green-600 mr-2" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg>DeKalb</a>
-                  </li>
-                  <li>
-                    <a href="/es/service-areas/sycamore-il/" class="hover:text-green-700 hover:underline"><svg class="icon icon-map-marker-alt text-green-600 mr-2" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg>Sycamore</a>
-                  </li>
-                  <li>
-                    <a href="/es/service-areas/cortland-il/" class="hover:text-green-700 hover:underline"><svg class="icon icon-map-marker-alt text-green-600 mr-2" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg>Cortland</a>
-                  </li>
-                  <li>
-                    <a href="/es/service-areas/malta-il/" class="hover:text-green-700 hover:underline"><svg class="icon icon-map-marker-alt text-green-600 mr-2" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg>Malta</a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 class="font-bold text-green-600 mb-2" data-i18n-key="serviceArea.secondaryHeading">También atendemos:</h4>
-                <ul class="space-y-1 text-gray-700">
-                  <li>
-                    <a href="/es/service-areas/genoa-il/" class="hover:text-green-700 hover:underline"><svg class="icon icon-map-marker-alt text-green-600 mr-2" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg>Genoa</a>
-                  </li>
-                  <li>
-                    <a href="/es/service-areas/kingston-il/" class="hover:text-green-700 hover:underline"><svg class="icon icon-map-marker-alt text-green-600 mr-2" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg>Kingston</a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="bg-green-50 p-4 rounded-lg mb-4">
-              <p class="text-green-800" data-i18n-key="serviceArea.info">¿No está seguro si cubrimos su área? ¡Llámenos! Seguimos ampliando nuestra zona de servicio.</p>
-            </div>
-
-            <!-- Service Policy / Minimums -->
-            <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-lg">
-              <h4 class="font-bold text-amber-800 mb-2" data-i18n-key="serviceArea.policyHeading"><svg class="icon icon-truck mr-2" width="1.25em" height="1em" viewBox="0 0 640 512" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><path fill="currentColor" d="M368 0q20 1 34 14h0q13 14 14 34v48h51q25 0 45 19l77 77q19 19 19 45v115q14 0 23 9 9 9 9 23 0 14-9 23-9 9-23 9h-32q-1 41-28 68-27 27-68 28-41-1-68-28-27-27-28-68h-128q-1 41-28 68-27 27-68 28-41-1-68-28-27-27-28-68h-16q-20-1-34-14-13-14-14-34v-320q1-20 14-34 14-13 34-14h320zm48 160v96h128v-19l-77-77h-51zm-256 208q-20 1-34 14h0q-13 14-14 34 1 20 14 34 14 13 34 14 20-1 34-14 13-14 14-34-1-20-14-34-14-13-34-14zm320 96q20-1 34-14h0q13-14 14-34-1-20-14-34-14-13-34-14-20 1-34 14-13 14-14 34 1 20 14 34 14 13 34 14z"/></svg>Política de servicio</h4>
-              <ul class="text-amber-900 text-sm space-y-1">
-                <li data-i18n-key="serviceArea.policy1"><strong>Zonas principales (DeKalb/Sycamore):</strong> Sin mínimo</li>
-                <li data-i18n-key="serviceArea.policy2"><strong>Zonas alejadas (más de 20 minutos):</strong> Mínimo de 3 horas o $500</li>
-                <li data-i18n-key="serviceArea.policy3"><strong>Trabajos en varias propiedades:</strong> Disponibles en cualquier zona con programación anticipada</li>
-                <li data-i18n-key="serviceArea.policy4"><strong>Emergencias de nieve:</strong> Pregunte por disponibilidad en zonas alejadas</li>
-              </ul>
-              <p class="text-xs text-amber-700 mt-2 italic" data-i18n-key="serviceArea.policyNote">Esto nos ayuda a mantener precios justos mientras cubrimos combustible y tiempo de traslado.</p>
-            </div>
-          </div>
-
-          <!-- Round 4: an inline field map of the six towns (not to scale) replaces the
-               Google Maps iframe; the existing Maps link opens the real map. -->
-          <figure class="field-map-card">
-            <svg class="field-map" viewBox="0 18 400 256" role="img" aria-labelledby="fieldMapTitle fieldMapDesc">
-              <title id="fieldMapTitle" data-i18n-key="serviceArea.mapTitle">Mapa de campo de los pueblos que atendemos (no está a escala)</title>
-              <desc id="fieldMapDesc" data-i18n-key="serviceArea.mapDesc">DeKalb es nuestra base. Sycamore, Cortland y Malta son zonas principales; también atendemos Genoa y Kingston.</desc>
-              <rect class="fm-paper" width="400" height="300" rx="14" />
-              <g class="fm-grid"><path d="M25 0V300" /><path d="M50 0V300" /><path d="M75 0V300" /><path d="M100 0V300" /><path d="M125 0V300" /><path d="M150 0V300" /><path d="M175 0V300" /><path d="M200 0V300" /><path d="M225 0V300" /><path d="M250 0V300" /><path d="M275 0V300" /><path d="M300 0V300" /><path d="M325 0V300" /><path d="M350 0V300" /><path d="M375 0V300" /><path d="M0 25H400" /><path d="M0 50H400" /><path d="M0 75H400" /><path d="M0 100H400" /><path d="M0 125H400" /><path d="M0 150H400" /><path d="M0 175H400" /><path d="M0 200H400" /><path d="M0 225H400" /><path d="M0 250H400" /><path d="M0 275H400" /></g>
-              <g class="fm-lines"><path d="M222 226L196 70" /><path d="M222 226L312 70" /><path d="M222 226L312 164" /><path d="M222 226L312 238" /><path d="M222 226L78 226" /></g>
-              <g class="fm-town"><circle cx="196" cy="70" r="7" /><text x="184" y="75" text-anchor="end">Kingston</text></g><g class="fm-town"><circle cx="312" cy="70" r="7" /><text x="324" y="75" text-anchor="start">Genoa</text></g><g class="fm-town is-primary"><circle cx="312" cy="164" r="8" /><text x="324" y="169" text-anchor="start">Sycamore</text></g><g class="fm-town is-primary"><circle cx="312" cy="238" r="8" /><text x="324" y="243" text-anchor="start">Cortland</text></g><g class="fm-town is-primary"><circle cx="78" cy="226" r="8" /><text x="78" y="252" text-anchor="middle">Malta</text></g>
-              <g class="fm-base"><circle cx="222" cy="226" r="11" /><circle class="fm-core" cx="222" cy="226" r="4" /><text x="222" y="256" text-anchor="middle">DeKalb</text></g>
-              <g class="fm-compass" transform="translate(40 58)"><path d="M0 14L6 -8L12 14L6 9Z" /><text x="6" y="-14" text-anchor="middle">N</text></g>
+        <figure class="field-map-card">
+          <nav class="field-plot" aria-labelledby="town-heading">
+            <a class="fm-kingston" href="/es/service-areas/kingston-il/">Kingston</a>
+            <a class="fm-genoa" href="/es/service-areas/genoa-il/">Genoa</a>
+            <a class="fm-sycamore is-primary" href="/es/service-areas/sycamore-il/">Sycamore</a>
+            <a class="fm-malta is-primary" href="/es/service-areas/malta-il/">Malta</a>
+            <a class="fm-base is-primary" href="/es/service-areas/dekalb-il/">DeKalb</a>
+            <a class="fm-cortland is-primary" href="/es/service-areas/cortland-il/">Cortland</a>
+            <svg class="field-map" viewBox="0 0 400 280" role="img" aria-labelledby="fieldMapTitle fieldMapDesc">
+              <title id="fieldMapTitle" data-i18n-key="serviceArea.mapTitle">Localidades que atendemos cerca de DeKalb (mapa sin escala)</title>
+              <desc id="fieldMapDesc" data-i18n-key="serviceArea.mapDesc">Nuestra base está en DeKalb. Sycamore, Cortland y Malta son zonas principales. También atendemos a Genoa y Kingston.</desc>
+              <g class="fm-compass" transform="translate(29 35)">
+                <path d="M-7 17L0 -4L7 17L0 12Z" />
+                <text x="0" y="-9" text-anchor="middle">N</text>
+              </g>
+              <path class="fm-lines" d="M188 218L152 45M188 218L316 45M188 218L308 132M188 218L60 210M188 218L332 232" />
+              <g class="fm-traces">
+                <path class="fm-kingston" d="M188 218L152 45" />
+                <path class="fm-genoa" d="M188 218L316 45" />
+                <path class="fm-sycamore" d="M188 218L308 132" />
+                <path class="fm-malta" d="M188 218L60 210" />
+                <path class="fm-cortland" d="M188 218L332 232" />
+              </g>
             </svg>
-            <figcaption>
-              <ul class="field-map-legend">
-                <li><span class="fm-key is-primary" aria-hidden="true"></span><span data-i18n-key="serviceArea.legendPrimary">Zonas principales</span></li>
-                <li><span class="fm-key" aria-hidden="true"></span><span data-i18n-key="serviceArea.legendAlso">También atendemos</span></li>
-              </ul>
-              <p data-i18n-key="serviceArea.fieldMapNote">No está a escala: un croquis de los seis pueblos alrededor de nuestra base en DeKalb.</p>
-              <a class="field-map-link" href="https://www.google.com/maps?cid=7448479333365361044" target="_blank" rel="noopener noreferrer"><svg class="icon icon-map-marker-alt" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg><span data-i18n-key="serviceArea.openMaps">Abrir en Google Maps</span></a>
-            </figcaption>
-          </figure>
+          </nav>
+          <figcaption>
+            <ul class="field-map-legend">
+              <li class="is-primary" data-i18n-key="serviceArea.legendPrimary">Zonas principales</li>
+              <li data-i18n-key="serviceArea.legendAlso">También atendemos</li>
+            </ul>
+            <p data-i18n-key="serviceArea.fieldMapNote">Nuestra base está en DeKalb. Mapa sin escala.</p>
+            <a class="field-map-link" href="https://www.google.com/maps?cid=7448479333365361044" target="_blank" rel="noopener noreferrer"><svg class="icon icon-map-marker-alt" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-map-marker-alt" /></svg><span data-i18n-key="serviceArea.openMaps">Abrir en Google Maps</span></a>
+          </figcaption>
+        </figure>
+
+        <p class="field-help"><span data-i18n-key="serviceArea.info">¿Vive cerca y no ve su localidad? Llámenos para consultar la disponibilidad.</span> <a href="tel:18155011478">(815) 501-1478</a></p>
+
+        <!-- Service Policy / Minimums -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-lg">
+          <h4 class="font-bold text-amber-800 mb-2" data-i18n-key="serviceArea.policyHeading"><svg class="icon icon-truck mr-2" width="1.25em" height="1em" viewBox="0 0 640 512" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><path fill="currentColor" d="M368 0q20 1 34 14h0q13 14 14 34v48h51q25 0 45 19l77 77q19 19 19 45v115q14 0 23 9 9 9 9 23 0 14-9 23-9 9-23 9h-32q-1 41-28 68-27 27-68 28-41-1-68-28-27-27-28-68h-128q-1 41-28 68-27 27-68 28-41-1-68-28-27-27-28-68h-16q-20-1-34-14-13-14-14-34v-320q1-20 14-34 14-13 34-14h320zm48 160v96h128v-19l-77-77h-51zm-256 208q-20 1-34 14h0q-13 14-14 34 1 20 14 34 14 13 34 14 20-1 34-14 13-14 14-34-1-20-14-34-14-13-34-14zm320 96q20-1 34-14h0q13-14 14-34-1-20-14-34-14-13-34-14-20 1-34 14-13 14-14 34 1 20 14 34 14 13 34 14z"/></svg>Política de servicio</h4>
+          <ul class="text-amber-900 text-sm space-y-1">
+            <li data-i18n-key="serviceArea.policy1"><strong>Zonas principales (DeKalb/Sycamore):</strong> Sin mínimo</li>
+            <li data-i18n-key="serviceArea.policy2"><strong>Zonas alejadas (más de 20 minutos):</strong> Mínimo de 3 horas o $500</li>
+            <li data-i18n-key="serviceArea.policy3"><strong>Trabajos en varias propiedades:</strong> Disponibles en cualquier zona con programación anticipada</li>
+            <li data-i18n-key="serviceArea.policy4"><strong>Emergencias de nieve:</strong> Pregunte por disponibilidad en zonas alejadas</li>
+          </ul>
+          <p class="text-xs text-amber-700 mt-2 italic" data-i18n-key="serviceArea.policyNote">Esto nos ayuda a mantener precios justos mientras cubrimos combustible y tiempo de traslado.</p>
         </div>
       </div>
     </section>
@@ -1089,6 +1069,45 @@
 
     </main>
 
+    <!-- One narrated film, with chapter cues matched to each language's captions. -->
+    <dialog id="crew-film" aria-labelledby="crew-title">
+      <div class="crew-layout">
+        <div class="crew-heading">
+          <div>
+            <p class="field-label">Hernandez Landscape</p>
+            <h2 id="crew-title" data-i18n-key="video.crewPromo">Conozca al equipo</h2>
+          </div>
+          <button type="button" class="crew-close" aria-label="Cerrar video" data-i18n-aria-label="film.close" autofocus>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" /></svg>
+          </button>
+        </div>
+        <div class="crew-screen"></div>
+        <p class="crew-error" role="status" hidden data-i18n-key="film.error">No se pudo cargar el video. Revise su conexión o pruebe con otro video de la galería.</p>
+        <div class="crew-chapters" role="group" aria-labelledby="crew-chapters-title">
+          <p class="field-label" id="crew-chapters-title" data-i18n-key="film.jump">Ir a una escena</p>
+          <button type="button" data-at="0" aria-current="true">
+            <time datetime="PT0S">0:00</time>
+            <span data-i18n-key="film.county">Condado de DeKalb</span>
+          </button>
+          <button type="button" data-at="7.3">
+            <time datetime="PT7S">0:07</time>
+            <span data-i18n-key="film.mowing">Corte de pasto semanal</span>
+          </button>
+          <button type="button" data-at="15.8">
+            <time datetime="PT16S">0:16</time>
+            <span data-i18n-key="film.edging">Recorte y orillado</span>
+          </button>
+          <button type="button" data-at="29.6">
+            <time datetime="PT30S">0:30</time>
+            <span data-i18n-key="film.estimate">Cotización gratis</span>
+          </button>
+        </div>
+        <div class="crew-links">
+          <a href="#quote" data-i18n-key="hero.ctaQuote">Solicite una cotización gratis</a>
+          <a href="/es/videos/" data-i18n-key="film.more">Más videos</a>
+        </div>
+      </div>
+    </dialog>
     <footer class="bg-gray-900 text-white pt-16 pb-8">
       <div class="soil" aria-hidden="true"><svg class="soil-roots" viewBox="0 0 480 140" width="480" height="140" focusable="false"><defs><linearGradient id="soilRootFade" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="138"><stop offset="0" stop-color="#b8905f" /><stop offset=".45" stop-color="#8a6848" /><stop offset=".8" stop-color="#6b4e37" stop-opacity=".8" /><stop offset="1" stop-color="#5e4431" stop-opacity=".35" /></linearGradient><linearGradient id="soilBark" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3d2616" /><stop offset=".45" stop-color="#6b4a33" /><stop offset="1" stop-color="#34200f" /></linearGradient></defs><g class="soil-root-set" fill="none" stroke="url(#soilRootFade)" stroke-linecap="round" stroke-linejoin="round"><path class="rt rt-1" pathLength="1" stroke-width="5" d="M208 30C180 44 150 52 112 60S46 76 12 84" /><path class="rt rt-1" pathLength="1" stroke-width="5" d="M272 30C300 44 330 52 368 60S434 76 470 84" /><path class="rt rt-1" pathLength="1" stroke-width="4.2" d="M224 31C214 56 196 78 168 96S120 116 92 124" /><path class="rt rt-1" pathLength="1" stroke-width="4.2" d="M256 31C266 56 284 78 312 96S360 116 388 124" /><path class="rt rt-1" pathLength="1" stroke-width="5.2" d="M241 32C242 60 238 86 240 106S238 122 236 130" /><path class="rt rt-2" pathLength="1" stroke-width="2.4" d="M150 54C140 66 128 74 112 80" /><path class="rt rt-2" pathLength="1" stroke-width="2.4" d="M92 68C80 78 66 84 50 96" /><path class="rt rt-2" pathLength="1" stroke-width="2.4" d="M330 54C340 66 352 74 368 80" /><path class="rt rt-2" pathLength="1" stroke-width="2.4" d="M388 68C400 78 414 84 430 96" /><path class="rt rt-2" pathLength="1" stroke-width="2.2" d="M190 84C178 98 170 108 164 120" /><path class="rt rt-2" pathLength="1" stroke-width="2.2" d="M290 84C302 98 310 108 316 120" /><path class="rt rt-2" pathLength="1" stroke-width="2.2" d="M239 96C228 106 220 112 206 118" /><path class="rt rt-2" pathLength="1" stroke-width="2.2" d="M240 100C252 108 262 114 276 120" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M50 96C44 102 40 108 34 112" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M430 96C436 102 440 108 446 112" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M164 120C160 124 157 128 151 131" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M316 120C320 124 323 128 329 131" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M92 124C84 126 76 127 68 130" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M388 124C396 126 404 127 412 130" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M12 84C8 90 6 96 3 100" /><path class="rt rt-3" pathLength="1" stroke-width="1.3" d="M470 84C474 90 476 96 478 100" /></g><g class="soil-stump"><path fill="url(#soilBark)" d="M206 9A34 7.5 0 0 0 274 9L276 19C277 24 280 28 287 31L193 31C200 28 203 24 204 19Z" /><path fill="none" stroke="#2c1a0e" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" d="M217 16.5L216 28M231 17.2L230.5 30M249 17.2L249.6 30M263 16.5L264 28" /><ellipse cx="240" cy="9" rx="34" ry="7.5" fill="#e2c99c" stroke="#4a2f1c" stroke-width="3" /><g fill="none" stroke="#b88f5c" stroke-width="1"><ellipse cx="240" cy="9" rx="27" ry="5.9" /><ellipse cx="240.5" cy="9.2" rx="20" ry="4.4" /><ellipse cx="241" cy="9.3" rx="13" ry="2.9" /><ellipse cx="241.4" cy="9.4" rx="6.4" ry="1.5" /></g><circle cx="241.6" cy="9.4" r="1.3" fill="#8a6244" /><path fill="none" stroke="#6b4a33" stroke-width="1" stroke-linecap="round" d="M241.6 9.4L246 7.2L252 6.4L258 4.4" /></g></svg></div>
       <div class="container mx-auto px-4 lg:px-8">
@@ -1226,11 +1245,11 @@
       <svg class="icon icon-arrow-up" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-up" /></svg>
     </button>
 
-    <script src="/assets/js/i18n.js?v=20261212m" defer></script>
+    <script src="/assets/js/i18n.js?v=20261212p" defer></script>
     <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
     <script src="/assets/js/main.js?v=20261212m" defer></script>
-    <script src="/assets/js/motion.js?v=20261212m" defer></script>
-    <script type="module" src="/assets/js/featured-projects.js?v=20261212m"></script>
+    <script src="/assets/js/motion.js?v=20261212p" defer></script>
+    <script type="module" src="/assets/js/featured-projects.js?v=20261212p"></script>
     <script src="/assets/js/project-video.js?v=20261212m" defer></script>
     <script src="/assets/js/static-gallery.js?v=20261212m" defer></script>
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hernandez-landscape-v56';
+const CACHE_NAME = 'hernandez-landscape-v57';
 // Round 4 (research 03 R18): install caches only the core shell: the two home
 // pages, the one stylesheet, the scripts they run, and the fonts. Everything else
 // (service and town pages, gallery, videos, images) is cached at runtime on first
@@ -6,16 +6,16 @@ const CACHE_NAME = 'hernandez-landscape-v56';
 const URLS_TO_CACHE = [
   '/',
   '/es/',
-  '/assets/css/site.css?v=20261212n',
+  '/assets/css/site.css?v=20261212p',
   '/assets/css/fonts-late.css?v=20260924l',
-  '/assets/js/i18n.js?v=20261212m',
+  '/assets/js/i18n.js?v=20261212p',
   '/assets/js/main.js?v=20261212m',
   '/assets/js/rings.js?v=20261212m',
   '/assets/js/static-gallery.js?v=20261212m',
-  '/assets/js/motion.js?v=20261212m',
+  '/assets/js/motion.js?v=20261212p',
   '/assets/js/analytics.js?v=20261211',
-  '/assets/js/featured-projects.js?v=20261212m',
-  '/assets/js/photo-navigation.js?v=20261212m',
+  '/assets/js/featured-projects.js?v=20261212p',
+  '/assets/js/photo-navigation.js?v=20261212p',
   '/assets/js/project-video.js?v=20261212m',
   '/assets/js/mobile-call-cta.js?v=20261212m',
   '/assets/js/price-range-placeholder.js',
@@ -26,6 +26,7 @@ const URLS_TO_CACHE = [
   '/assets/fonts/public-sans-v21-latin-italic.woff2',
   '/assets/fonts/fraunces-v40-latin.woff2',
   '/manifest.json',
+  '/assets/media/oak-bough.svg',
   '/hernandez_images/w/hernandez-logo.webp'
 ];
 

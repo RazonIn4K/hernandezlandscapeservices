@@ -2,12 +2,18 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const ease = 'cubic-bezier(.23,1,.32,1)';
 
+// Firefox may report detail=1 on an Enter-activated link with no pointer.
+export function pointerClick(event) {
+  return event.detail > 0 && Boolean(event.pointerType || event.clientX || event.clientY);
+}
+
 export function photoNavigation(root, surface, move) {
   root.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-step]');
-    if (button) move(Number(button.dataset.step), event.detail > 0);
+    if (button) move(Number(button.dataset.step), pointerClick(event));
   });
   root.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -16,8 +22,14 @@ export function photoNavigation(root, surface, move) {
 
   // Let vertical scrolling, zoom and native link activation win over the gesture.
   let start;
+  let swiped = false;
+  surface.addEventListener('click', (event) => {
+    if (swiped && pointerClick(event)) event.preventDefault();
+  }, true);
   surface.addEventListener('pointerdown', (event) => {
     start = null;
+    swiped = false;
+    if (surface.classList.contains('is-zoomed')) return;
     if (event.pointerType === 'mouse' || !event.isPrimary || event.target.closest('a,button')) return;
     start = event;
     surface.setPointerCapture(event.pointerId);
@@ -27,7 +39,11 @@ export function photoNavigation(root, surface, move) {
     const dx = event.clientX - start.clientX;
     const dy = event.clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) >= 42 && Math.abs(dx) > 1.6 * Math.abs(dy)) move(dx < 0 ? 1 : -1, true);
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
+      // A completed swipe must not also activate tap-to-zoom on the new photo.
+      swiped = true;
+      move(dx < 0 ? 1 : -1, true);
+    }
   });
   surface.addEventListener('lostpointercapture', () => { start = null; });
 }
