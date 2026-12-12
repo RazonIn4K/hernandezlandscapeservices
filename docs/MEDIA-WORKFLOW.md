@@ -31,7 +31,19 @@ regenerates all the places that media appears, so the pages never drift apart.
    - Optional per-surface fields: `gallery` (`title`, optional `titleKey`
      i18n key for the EN/ES toggle, optional `alt` override for the gallery
      page) and `sitemap` (`description`, `descriptionEs` and a verified
-     `publicationDate` for videos).
+     `publicationDate` for videos). Use the earliest confirmed public release
+     of that clip, with the UTC offset. Keep evidence from the successful
+     deployment. A later re-encode keeps the original publication date.
+   - For a dedicated project page, use the `watch` object on `video-6348` as
+     a model. Supply a unique lowercase slug, another project ID in `next`,
+     and a title, note, tip and imageAlt for each language. Include a small
+     poster, both video surface memberships and a link from the relevant
+     English and Spanish service pages. The generator lists the clip once
+     per language in the sitemap under its project URL.
+   - For a clip with meaningful ambient sounds, use `soundCaptions.en` and
+     `soundCaptions.es` with WebVTT files in `hernandez_images/`. For spoken
+     clips use the existing `captions` and `lang` fields. Check the timing
+     by playing each track alongside the original sound.
    - Add the item's `id` to the `surfaces` lists where it should appear
      (ordered; first entry renders first):
      - `galleryPage` → photo cards on `gallery/index.html`
@@ -57,23 +69,26 @@ regenerates all the places that media appears, so the pages never drift apart.
 
    ```sh
    npm run media:update
-   npm run build:es
+   npm run build
    ```
 
    The script validates the manifest first (files exist on disk, required
    fields present, surface ids resolve) and fails with a list of errors if
-   anything is off. It only rewrites the regions between the
-   `*:GENERATED:START` / `*:GENERATED:END` markers; everything else in those
-   files — including the hand-maintained page entries in `sitemap.xml` — is
-   left untouched. Running it twice produces zero diff.
+   anything is off. It writes each dedicated project page in full. For
+   the gallery, video library, homepage list and sitemap it replaces only
+   regions between the `*:GENERATED:START` / `*:GENERATED:END` markers.
+   The build refreshes the Spanish libraries and compiled CSS. A second
+   run should leave the same files byte for byte.
 5. **Review the diff, run the tests, commit** (including the regenerated
-   `gallery/index.html`, `videos/index.html`, `assets/js/static-gallery.js`,
+   `gallery/index.html`, `videos/index.html`, project pages, their Spanish
+   counterparts in `es/`, `assets/js/static-gallery.js`,
    `sitemap.xml`, the new files in `hernandez_images/`, and
    `media/gallery.json` itself):
 
    ```sh
    git diff
    npm run media:budget
+   npm run seo:check
    npm test
    ```
 

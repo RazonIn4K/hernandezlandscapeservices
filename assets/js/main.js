@@ -1057,9 +1057,12 @@ if (contactForm) {
   // Switch an open estimate to the other language using only public choices.
   // Never forward free text, contact fields or arbitrary query parameters.
   const languageLinks = document.querySelectorAll("#header .lang-link");
+  let appliedYard = null;
   function syncQuoteLinks() {
     const params = new URLSearchParams();
-    const service = contactService?.value;
+    // Recreate the request from its original service and the applied areas.
+    // The derived "multiple-services" option alone cannot identify the first job.
+    const service = appliedYard?.baseService ?? contactService?.value;
     const town = townStart?.querySelector('[data-town][aria-pressed="true"]')?.dataset.town;
     if (service && Object.hasOwn(SERVICE_PREFILLS, service)) params.set("service", service);
     if (town) params.set("town", town.toLowerCase());
@@ -1068,18 +1071,26 @@ if (contactForm) {
         if (["lawn", "beds", "haul"].includes(option)) params.append("cleanup", option);
       }
     }
-    if (document.querySelector("#yardSelectionNotice:not(.hidden)")) {
-      const areas = Array.from(document.querySelectorAll('[name="yard-zone"]:checked'), (input) => input.value);
-      if (areas.length) params.set("yard", areas.join(","));
+    if (appliedYard) {
+      const areas = appliedYard.areas.filter((area) => Object.hasOwn(SERVICE_PREFILLS, area));
+      if (areas.length) {
+        params.set("yard", areas.join(","));
+        if (appliedYard.manual) params.set("yardMode", "manual");
+      }
     }
 
+    const query = params.size ? "?" + params : "";
+    const target = isQuoteFormHash() ? window.location.hash : query ? "#quote" : "";
     languageLinks.forEach((link) => {
-      const query = params.size ? "?" + params : "";
-      link.setAttribute("href", link.pathname + (isQuoteFormHash() ? query + window.location.hash : ""));
+      link.setAttribute("href", link.pathname + query + target);
     });
   }
 
   syncQuoteLinks();
+  contactForm.addEventListener("yardchange", (event) => {
+    appliedYard = event.detail;
+    syncQuoteLinks();
+  });
   window.addEventListener("hashchange", syncQuoteLinks);
   contactForm.addEventListener("change", syncQuoteLinks);
   contactForm.addEventListener("reset", () => queueMicrotask(syncQuoteLinks));
