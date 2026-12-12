@@ -136,6 +136,8 @@ for (const base of ['/', '/es/']) {
 
   test(`${base} a changed estimate cannot carry an outdated price`, async ({ page }) => {
     await page.goto(base + '#instant-quote');
+    // A native smooth jump can keep the submit button moving under a tap.
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
     const details = page.locator('#instant-quote details').first();
     if (!await details.evaluate((el: HTMLDetailsElement) => el.open)) await details.locator('summary').first().click();
     await page.selectOption('#serviceType', 'tree-service');
