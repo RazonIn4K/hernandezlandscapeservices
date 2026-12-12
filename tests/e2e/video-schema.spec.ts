@@ -1,27 +1,32 @@
 import { expect, test } from './fixtures';
+import { sitemapVideoIds, mediaItem } from './media-manifest';
 
-// Round 6 item 6 (research 06 C6): /videos/ is a gallery, not a watch page. Its
-// VideoObject markup stays only while every item is complete (name, description,
-// thumbnailUrl, uploadDate, contentUrl) and points at a video that is on the page.
-// If an item loses a required property, drop the VideoObject markup from the gallery
-// (per-video watch pages need owner titles and dates first).
-
-test('/videos/ VideoObject items are complete and match the page', async ({ page }) => {
-  await page.goto('/videos/', { waitUntil: 'domcontentloaded' });
-  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
-  const graph = blocks.flatMap((b) => {
-    const doc = JSON.parse(b);
-    return doc['@graph'] ?? [doc];
-  });
-  const videos = graph.filter((n: Record<string, any>) => n['@type'] === 'VideoObject');
-  expect(videos.length).toBeGreaterThan(0);
-  const sources = await page.locator('video source[src], video[src]').evaluateAll((els) =>
-    els.map((el) => new URL(el.getAttribute('src')!, location.href).pathname));
-  for (const v of videos) {
-    for (const key of ['name', 'description', 'thumbnailUrl', 'uploadDate', 'contentUrl']) {
-      expect(v[key], `${v['@id']} ${key}`).toBeTruthy();
+// Only dated clips with complete metadata can be listed in either language.
+// Every listed video must also be playable from the corresponding card.
+for (const path of ['/videos/', '/es/videos/']) {
+  test(`${path} VideoObject entries match the visible clips and localized titles`, async ({ page }) => {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const graph = blocks.flatMap((b) => {
+      const doc = JSON.parse(b);
+      return doc['@graph'] ?? [doc];
+    });
+    const clips = graph.filter((node) => node['@type'] === 'VideoObject');
+    expect(sitemapVideoIds.length).toBeGreaterThan(0);
+    expect(clips).toHaveLength(sitemapVideoIds.length);
+    for (const id of sitemapVideoIds) {
+      const clip = clips.find((c) => new URL(c['@id']).hash === '#' + id);
+      const item = mediaItem(id);
+      const card = page.locator(`.video-card[id="${id}"]`);
+      await expect(card.locator('video[controls]')).toHaveCount(1);
+      await expect(card.locator('h3')).toHaveText(clip.name);
+      await expect(card.locator('source').first()).toHaveAttribute('src', new URL(clip.contentUrl).pathname);
+      expect(new URL(clip['@id']).pathname).toBe(path);
+      expect(clip.name).toBe(path.startsWith('/es/') ? item.titleEs : item.title);
+      expect(clip.description).toBe(path.startsWith('/es/') ? item.sitemap.descriptionEs : item.sitemap.description);
+      expect(clip.uploadDate).toBe(item.sitemap.publicationDate);
+      expect(new URL(clip.thumbnailUrl).pathname).toBe('/' + item.poster);
+      expect(clip.duration).toBe(`PT${Math.round(item.duration)}S`);
     }
-    expect(v.uploadDate, v['@id']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(sources, v['@id']).toContain(new URL(v.contentUrl).pathname);
-  }
-});
+  });
+}

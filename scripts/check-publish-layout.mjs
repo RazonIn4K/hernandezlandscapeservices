@@ -48,6 +48,7 @@ const overflowToleranceFor = (viewportName) =>
   OVERFLOW_TOLERANCE[viewportName] ?? DEFAULT_OVERFLOW_TOLERANCE;
 
 const MIME_TYPES = {
+  '.avif': 'image/avif',
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.ico': 'image/x-icon',
@@ -240,6 +241,7 @@ const run = async () => {
         const status = response ? response.status() : 0;
         const metrics = await inspectPage(page, baseURL);
         const label = `${viewportName} ${route}`;
+        const priorFailures = failures.length;
 
         summary.push({
           route,
@@ -260,7 +262,7 @@ const run = async () => {
         }
         if (!metrics.title) failures.push(`${label}: missing document title`);
 
-        if (failures.length) {
+        if (failures.length > priorFailures) {
           const safeRoute = route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
           await page.screenshot({
             path: path.join(OUT_DIR, `${viewportName}-${safeRoute}-failure.png`),

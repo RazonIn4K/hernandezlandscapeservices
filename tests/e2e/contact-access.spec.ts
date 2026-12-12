@@ -8,7 +8,7 @@ test('Spanish entry opens a localized request and keeps the selected service', a
   expect(response?.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   // Round 4: /es/ is the Spanish build of the home (scripts/build-es-home.mjs).
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Remoción de árboles');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Jardinería y cuidado de árboles');
   await expect(page.locator('[data-hero-call]')).toBeVisible();
   await expect(page.locator('[data-hero-call]')).toHaveAttribute('href', 'tel:18155011478');
   // The shared analytics loader must run here too so Spanish call and quote clicks are measured.
@@ -31,7 +31,8 @@ test('Spanish entry opens a localized request and keeps the selected service', a
   await expect(page.locator('#bestTime option:not([value=""])')).toHaveText(['Mañana', 'Tarde', 'Noche']);
 
   await page.locator('#header .lang-link:visible').click();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/\?service=lawn-care#quote$/);
+  await expect(page.locator('#contactService')).toHaveValue('lawn-care');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#quoteFormHelper')).toContainText('does not book an appointment');
 });

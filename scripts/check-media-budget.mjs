@@ -111,6 +111,18 @@ for (const item of items) {
   if (item.posterSmall) smallPosterTotal += checkFile('posterSmall', item.posterSmall, POSTER_SMALL_BUDGET);
 }
 
+// Hand-authored homepage artwork is outside the gallery manifest. Check both
+// the preload and fallback variants, including the displays used by phones.
+for (const width of [480, 720]) {
+  for (const type of ['avif', 'webp']) {
+    checkFile('mobile hero', `hernandez_images/w/hernandez-tree-crew-mobile-${width}.${type}`, 90 * KB);
+  }
+}
+for (const width of [480, 900]) {
+  checkFile('desktop hero', `hernandez_images/w/hernandez-tree-crew-${width}.avif`, 215 * KB);
+}
+checkFile('header logo', 'hernandez_images/w/hernandez-logo.webp', 16 * KB);
+
 const homeGalleryTotal = surfaceItems('homeGallery')
   .filter((item) => item.type === 'image')
   .reduce((sum, item) => sum + sizeOf(item.src), 0);

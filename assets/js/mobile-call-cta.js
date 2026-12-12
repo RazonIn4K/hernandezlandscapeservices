@@ -139,6 +139,9 @@
     // Round 4: /es/ has its own request form, like the English home.
     const isHomepage = /^\/(?:es\/)?(?:index\.html)?$/.test(window.location.pathname);
     if (isHomepage && quote) return "#quote";
+    // Reuse the static page's localized service option on mobile.
+    const quoteLink = document.querySelector("#header .header-cta[href$='#quote']");
+    if (quoteLink) return quoteLink.getAttribute("href");
     if (document.documentElement.lang.toLowerCase().startsWith("es")) {
       return "/es/#quote";
     }

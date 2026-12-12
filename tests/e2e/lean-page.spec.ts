@@ -20,7 +20,7 @@ test('no font face waits on local() system fonts; the first-screen fonts are pre
   for (const path of ['/', '/es/', '/lawn-care/']) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     const preloads = await page.locator('head link[rel="preload"][as="font"]').evaluateAll((links) => links.map((l) => l.getAttribute('href')));
-    expect(preloads, path).toEqual(expect.arrayContaining(['/assets/fonts/big-shoulders-display-v24-latin-var.woff2', '/assets/fonts/public-sans-v21-latin-var.woff2']));
+    expect(preloads, path).toEqual(expect.arrayContaining(['/assets/fonts/fraunces-v40-latin.woff2', '/assets/fonts/public-sans-v21-latin-var.woff2']));
   }
 });
 
@@ -95,6 +95,8 @@ test('deferred Google Tag Manager: the first key press loads it without waiting 
   });
   await page.addInitScript(GTM_INIT);
   await page.goto('/', { waitUntil: 'load' });
+  // Filmstrip positioning is not a page scroll or a visitor interaction.
+  await page.locator('.filmstrip-track').first().dispatchEvent('scroll', { bubbles: false });
   await page.waitForTimeout(400);
   await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(0);
   const clicksBefore = await page.evaluate(() => {

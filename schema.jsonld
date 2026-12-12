@@ -7,6 +7,7 @@
       "name": "Hernandez Landscape & Tree Service LLC",
       "description": "Professional landscaping, tree trimming, safe tree removal, lawn care, cleanup, and snow removal in DeKalb County, IL. Family-owned and bilingual.",
       "image": [
+        "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg",
         "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg",
         "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg",
         "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg",
@@ -120,23 +121,15 @@
       "currenciesAccepted": "USD",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Landscaping Services",
+        "name": "Landscaping, lawn care and tree services",
         "itemListElement": [
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Lawn Care",
-              "description": "Weekly mowing, edging, fertilization, weed control",
-              "url": "https://hernandezlandscapeservices.com/lawn-care/"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Tree Service",
-              "description": "Tree trimming, removal, stump grinding, emergency service",
+              "@id": "https://hernandezlandscapeservices.com/tree-removal/#service",
+              "name": "Tree Removal",
+              "description": "Tree removal, sectioning, brush cleanup and options for keeping or hauling away logs.",
               "url": "https://hernandezlandscapeservices.com/tree-removal/"
             }
           },
@@ -144,33 +137,39 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Landscaping",
-              "description": "Design & installation, mulching, planting, hardscaping"
+              "@id": "https://hernandezlandscapeservices.com/tree-trimming-stump-grinding/#service",
+              "name": "Tree Trimming and Stump Grinding",
+              "description": "Tree trimming, pruning and stump grinding for yards in DeKalb County.",
+              "url": "https://hernandezlandscapeservices.com/tree-trimming-stump-grinding/"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Seasonal Cleanup",
-              "description": "Spring cleanup, fall cleanup, leaf removal, gutter cleaning, and pressure washing"
+              "@id": "https://hernandezlandscapeservices.com/emergency-tree-removal/#service",
+              "name": "Emergency Tree Removal",
+              "description": "Storm damage cleanup and removal of fallen trees or branches. Call to confirm availability.",
+              "url": "https://hernandezlandscapeservices.com/emergency-tree-removal/"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Snow Removal",
-              "description": "Residential and commercial snow removal by availability",
-              "url": "https://hernandezlandscapeservices.com/snow-removal/"
+              "@id": "https://hernandezlandscapeservices.com/lawn-care/#service",
+              "name": "Lawn Care",
+              "description": "Weekly lawn mowing, edging, fertilization and weed control.",
+              "url": "https://hernandezlandscapeservices.com/lawn-care/"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://hernandezlandscapeservices.com/landscaping-design/#service",
               "name": "Landscaping Design",
-              "description": "Custom garden design, mulch and rock installation, sod installation, and seasonal cleanup in DeKalb County, IL.",
+              "description": "Planting beds, mulch, rock, sod and patio or retaining wall projects.",
               "url": "https://hernandezlandscapeservices.com/landscaping-design/"
             }
           },
@@ -178,8 +177,9 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://hernandezlandscapeservices.com/leaf-removal/#service",
               "name": "Leaf Removal",
-              "description": "Seasonal leaf removal and yard cleanup for homes and businesses in DeKalb County, IL.",
+              "description": "Leaf removal and seasonal yard cleanup for homes and businesses.",
               "url": "https://hernandezlandscapeservices.com/leaf-removal/"
             }
           },
@@ -187,8 +187,9 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://hernandezlandscapeservices.com/gutter-cleaning/#service",
               "name": "Gutter Cleaning",
-              "description": "Gutter and downspout cleaning for homes in DeKalb County, IL.",
+              "description": "Residential gutter and downspout cleaning.",
               "url": "https://hernandezlandscapeservices.com/gutter-cleaning/"
             }
           },
@@ -196,9 +197,20 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
+              "@id": "https://hernandezlandscapeservices.com/pressure-washing/#service",
               "name": "Pressure Washing",
-              "description": "Pressure washing for driveways, walkways, patios, and other hard exterior surfaces in DeKalb County, IL.",
+              "description": "Pressure washing for driveways, walkways, patios and other hard exterior surfaces.",
               "url": "https://hernandezlandscapeservices.com/pressure-washing/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://hernandezlandscapeservices.com/snow-removal/#service",
+              "name": "Snow Removal",
+              "description": "Residential and commercial snow removal by availability.",
+              "url": "https://hernandezlandscapeservices.com/snow-removal/"
             }
           }
         ]
@@ -212,7 +224,10 @@
       "publisher": {
         "@id": "https://hernandezlandscapeservices.com/#organization"
       },
-      "inLanguage": "en"
+      "inLanguage": [
+        "en",
+        "es"
+      ]
     },
     {
       "@type": "WebPage",
@@ -231,7 +246,7 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg"
+        "url": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg"
       },
       "inLanguage": "en"
     },

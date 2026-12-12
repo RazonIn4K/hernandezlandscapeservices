@@ -7,43 +7,25 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderSiteHeader, altFor } from './site-header.mjs';
+import { renderSiteHeader, altFor, TWINS } from './site-header.mjs';
 import { withIconSprite } from './icons.mjs';
+import { serviceLinks } from './services.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 
 // route -> options. quoteHref keeps each page's own "free quote" target.
 const PAGES = {
-  '/tree-removal/': { quoteHref: '/#quote' },
-  '/emergency-tree-removal/': { quoteHref: '/#quote' },
-  '/tree-trimming-stump-grinding/': { quoteHref: '/#quote' },
-  '/lawn-care/': { quoteHref: '/#quote' },
-  '/landscaping-design/': { quoteHref: '/#quote' },
-  '/gutter-cleaning/': { quoteHref: '/#quote' },
-  '/leaf-removal/': { quoteHref: '/#quote' },
-  '/pressure-washing/': { quoteHref: '/#quote' },
-  '/snow-removal/': { quoteHref: '/#quote' },
+  ...Object.fromEntries(['en', 'es'].flatMap(serviceLinks)
+    .map(({ route, quoteHref }) => [route, { quoteHref }])),
   '/service-areas/': { quoteHref: '/#quote', current: 'areas' },
-  '/service-areas/dekalb-il/': { quoteHref: '/#quote' },
-  '/service-areas/sycamore-il/': { quoteHref: '/#quote' },
-  '/service-areas/cortland-il/': { quoteHref: '/#quote' },
-  '/service-areas/malta-il/': { quoteHref: '/#quote' },
-  '/service-areas/genoa-il/': { quoteHref: '/#quote' },
-  '/service-areas/kingston-il/': { quoteHref: '/#quote' },
+  ...Object.fromEntries(TWINS.filter((route) => route.startsWith('/service-areas/') && route !== '/service-areas/')
+    .map((route) => [route, { quoteHref: `/?town=${route.split('/')[2].replace(/-il$/, '')}#quote` }])),
   '/gallery/': { quoteHref: '/#quote', current: 'work' },
   '/es/gallery/': { quoteHref: '/es/#quote', current: 'work' },
   '/videos/': { quoteHref: '/#quote', current: 'videos' },
+  '/es/videos/': { quoteHref: '/es/#quote', current: 'videos' },
   // /es/ gets this header from scripts/build-es-home.mjs.
-  '/es/tree-removal/': { quoteHref: '/es/?service=tree-service#quote' },
-  '/es/emergency-tree-removal/': { quoteHref: '/es/?service=tree-service#quote' },
-  '/es/tree-trimming-stump-grinding/': { quoteHref: '/es/?service=tree-service#quote' },
-  '/es/lawn-care/': { quoteHref: '/es/?service=lawn-care#quote' },
-  '/es/landscaping-design/': { quoteHref: '/es/?service=landscaping#quote' },
-  '/es/snow-removal/': { quoteHref: '/es/?service=snow-removal#quote' },
-  '/es/gutter-cleaning/': { quoteHref: '/es/?service=gutter-cleaning#quote' },
-  '/es/pressure-washing/': { quoteHref: '/es/?service=pressure-washing#quote' },
-  '/es/leaf-removal/': { quoteHref: '/es/?service=leaf-removal#quote' },
   '/es/service-areas/': { quoteHref: '/es/#quote', current: 'areas' },
 };
 

@@ -13,13 +13,13 @@ test('a quote click that leaves the page before GTM loads reaches the next page\
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/tree-removal/', { waitUntil: 'domcontentloaded' });
   await Promise.all([
-    page.waitForURL(/\/#quote$/),
+    page.waitForURL(/\/\?service=tree-service#quote$/),
     page.locator('#header .header-cta').click(),
   ]);
   await page.waitForLoadState('domcontentloaded');
   const events = await layer(page);
   const carried = events.filter((e) => e.event === 'quote_cta_click');
-  expect(carried).toEqual([{ event: 'quote_cta_click', link_url: '/#quote' }]);
+  expect(carried).toEqual([{ event: 'quote_cta_click', link_url: '/?service=tree-service#quote' }]);
   // after the container's own start event, and replayed once
   expect(events.findIndex((e) => e.event === 'gtm.js')).toBeLessThan(events.findIndex((e) => e.event === 'quote_cta_click'));
   expect(await page.evaluate((k) => sessionStorage.getItem(k), QUEUE_KEY)).toBeNull();
@@ -38,7 +38,7 @@ test('the emergency page\'s mobile bar estimate carries both of its events', asy
   });
   const estimate = page.locator('[data-mobile-call-cta-estimate]');
   await expect(estimate).toBeVisible();
-  await Promise.all([page.waitForURL(/\/#quote$/), estimate.click()]);
+  await Promise.all([page.waitForURL(/\/\?service=tree-service#quote$/), estimate.click()]);
   await page.waitForLoadState('domcontentloaded');
   const names = (await layer(page)).map((e) => e.event);
   expect(names).toContain('quote_cta_click');
@@ -54,7 +54,7 @@ test('nothing is carried once GTM has loaded on the page', async ({ page }) => {
   await page.mouse.move(5, 5);
   await page.keyboard.press('Shift');
   await expect.poll(() => page.evaluate(() => Boolean((window as unknown as { google_tag_manager?: unknown }).google_tag_manager))).toBe(true);
-  await Promise.all([page.waitForURL(/\/#quote$/), page.locator('#header .header-cta').click()]);
+  await Promise.all([page.waitForURL(/\/\?service=tree-service#quote$/), page.locator('#header .header-cta').click()]);
   await page.waitForLoadState('domcontentloaded');
   expect((await layer(page)).filter((e) => e.event === 'quote_cta_click')).toHaveLength(0);
 });

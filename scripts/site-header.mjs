@@ -5,6 +5,7 @@
 // Spanish town pages by scripts/generate_local_pages.js.
 
 import { icon } from './icons.mjs';
+import { serviceLinks } from './services.mjs';
 
 const COPY = {
   en: {
@@ -37,7 +38,7 @@ const COPY = {
     nav: [
       ['services', '/es/#services', 'Servicios'],
       ['work', '/es/gallery/', 'Nuestro trabajo'],
-      ['videos', '/es/#videos', 'Videos'],
+      ['videos', '/es/videos/', 'Videos'],
       ['reviews', '/es/#testimonials', 'Reseñas'],
       ['areas', '/es/service-areas/', 'Zonas de servicio'],
     ],
@@ -82,7 +83,7 @@ export function renderSiteHeader(o) {
       <div class="container mx-auto px-4">
         <nav class="flex justify-between items-center py-3" aria-label="${c.primaryNav}">
           <div class="flex items-center space-x-3">
-            <a href="${c.home}" aria-label="${c.homeLabel}"><img src="/hernandez_images/web_Logo_New_256.png" alt="${esc(c.logoAlt)}" class="h-12 w-auto object-contain" width="256" height="192" /></a>
+            <a href="${c.home}" aria-label="${c.homeLabel}"><img src="/hernandez_images/w/hernandez-logo.webp" alt="${esc(c.logoAlt)}" class="h-12 w-auto object-contain" width="120" height="94" /></a>
             <div>
               <p class="text-lg font-bold text-gray-800 leading-tight">Hernandez Landscape</p>
               <p class="text-xs text-gray-600 hidden md:block">${c.tagline}</p>
@@ -90,7 +91,7 @@ export function renderSiteHeader(o) {
           </div>
           <div class="desktop-nav hidden lg:flex items-center space-x-4">
 ${desk}
-            <a href="tel:18155011478" class="header-tel">${icon('phone-alt')}<span>(815) 501-1478</span></a>
+            <a href="tel:18155011478" class="header-tel" aria-label="${c.callName}">${icon('phone-alt')}<span>(815) 501-1478</span></a>
             ${langLink()}
             <a href="${quoteHref}" class="header-cta bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition text-sm font-bold shadow-md whitespace-nowrap">${c.quote}</a>
           </div>
@@ -121,15 +122,8 @@ ${mob}
 // English pages with a Spanish twin, and the reverse.
 export const TWINS = [
   '/gallery/',
-  '/tree-removal/',
-  '/emergency-tree-removal/',
-  '/tree-trimming-stump-grinding/',
-  '/lawn-care/',
-  '/landscaping-design/',
-  '/snow-removal/',
-  '/gutter-cleaning/',
-  '/pressure-washing/',
-  '/leaf-removal/',
+  '/videos/',
+  ...serviceLinks('en').map(({ route }) => route),
   '/service-areas/',
   '/service-areas/dekalb-il/',
   '/service-areas/sycamore-il/',
@@ -139,9 +133,6 @@ export const TWINS = [
   '/service-areas/kingston-il/',
 ];
 
-// English pages whose Spanish counterpart is a chapter of the Spanish home.
-const CHAPTERS = { '/videos/': '/es/#videos' };
-
 /** Language link for a route: its twin, or the other language's home. */
 export function altFor(route) {
   if (route.startsWith('/es/')) {
@@ -149,5 +140,5 @@ export function altFor(route) {
     return { href: en === '/' || TWINS.includes(en) ? en : '/', label: 'English', lang: 'en' };
   }
   if (TWINS.includes(route)) return { href: `/es${route}`, label: 'Español', lang: 'es' };
-  return { href: CHAPTERS[route] || '/es/', label: 'Español', lang: 'es', hint: '(inicio)' };
+  return { href: '/es/', label: 'Español', lang: 'es', hint: '(inicio)' };
 }

@@ -7,4 +7,5 @@ import path from 'node:path';
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../media/gallery.json'), 'utf8'));
 
 export const videosPageIds: string[] = manifest.surfaces.videosPage;
+export const sitemapVideoIds: string[] = manifest.surfaces.sitemapVideos;
 export const mediaItem = (id: string) => manifest.items.find((item: { id: string }) => item.id === id);

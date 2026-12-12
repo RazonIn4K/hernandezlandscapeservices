@@ -5,28 +5,38 @@
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://hernandezlandscapeservices.com/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
-      <image:title>Hernandez Landscape service trucks in DeKalb</image:title>
-      <image:caption>Branded Hernandez Landscape &amp; Tree Service equipment for DeKalb County landscaping and tree work.</image:caption>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
-      <image:title>Tree service work in DeKalb County</image:title>
-      <image:caption>Hernandez tree service crew working safely in a mature tree canopy.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_After1.jpeg</image:loc>
-      <image:title>Finished lawn care project</image:title>
-      <image:caption>Clean finished lawn after Hernandez Landscape lawn care service.</image:caption>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
-      <image:title>Finished DeKalb lawn and fire pit area</image:title>
-      <image:caption>Fresh finished lawn and fire pit area completed by Hernandez Landscape &amp; Tree Service LLC.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_hero_mobile.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_Before1.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_After1.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -35,189 +45,172 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
-      <image:title>Professional tree removal in DeKalb</image:title>
-      <image:caption>Tree service crew working safely for Hernandez Landscape &amp; Tree Service LLC.</image:caption>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-trunk.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg</image:loc>
-      <image:title>Tree removal cleanup in DeKalb</image:title>
-      <image:caption>Cut logs and cleanup from a Hernandez Landscape tree removal project.</image:caption>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-stump.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-climb.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-rounds.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-after.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-climber.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/emergency-tree-removal/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg</image:loc>
-      <image:title>Emergency tree removal in DeKalb County</image:title>
-      <image:caption>Emergency tree removal cleanup from Hernandez Landscape &amp; Tree Service LLC.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/tree-trimming-stump-grinding/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
-      <image:title>Tree trimming and stump grinding in DeKalb</image:title>
-      <image:caption>Tree trimming and stump grinding work from Hernandez Landscape &amp; Tree Service LLC.</image:caption>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-climber.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/lawn-care/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_After1.jpeg</image:loc>
-      <image:title>Lawn care service in DeKalb</image:title>
-      <image:caption>Finished lawn care result from Hernandez Landscape &amp; Tree Service LLC.</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
-      <image:title>Fresh lawn finish in DeKalb</image:title>
-      <image:caption>Finished lawn and outdoor fire pit area from a Hernandez Landscape project.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
-      <image:title>Fresh side yard lawn finish</image:title>
-      <image:caption>Fresh green side yard lawn after Hernandez Landscape cleanup and lawn work.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/snow-removal/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
-      <image:title>Hernandez Landscape service truck and equipment</image:title>
-      <image:caption>Local Hernandez Landscape equipment used for seasonal service work in DeKalb County.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/landscaping-design/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_Wideshot_Bestlandscape2.jpeg</image:loc>
-      <image:title>Landscaping design in DeKalb County</image:title>
-      <image:caption>Landscaping design with mulch, plants and retaining wall from Hernandez Landscape &amp; Tree Service LLC.</image:caption>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-finished.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/leaf-removal/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp</image:loc>
-      <image:title>Leaf and yard cleanup in DeKalb County</image:title>
-      <image:caption>Yard area prepared for Hernandez Landscape cleanup and leaf removal work.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/gutter-cleaning/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
-      <image:title>Gutter cleaning service in DeKalb County</image:title>
-      <image:caption>Hernandez crew member working near a home roofline for gutter cleaning searches.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/pressure-washing/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-equipment-trailers.jpg</image:loc>
-      <image:title>Pressure washing service in DeKalb County</image:title>
-      <image:caption>Equipment trailers used by Hernandez Landscape &amp; Tree Service LLC for exterior service work.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/service-areas/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
-      <image:title>Hernandez Landscape DeKalb County service area</image:title>
-      <image:caption>Hernandez Landscape &amp; Tree Service LLC trucks and trailers serving DeKalb County communities.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/service-areas/dekalb-il/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
-      <image:title>Landscaping and lawn care in DeKalb IL</image:title>
-      <image:caption>Finished lawn and outdoor area from a Hernandez Landscape project in the DeKalb service area.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/service-areas/sycamore-il/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
-      <image:title>Tree service in Sycamore IL</image:title>
-      <image:caption>Tree service crew work from Hernandez Landscape &amp; Tree Service LLC near the Sycamore service area.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/service-areas/cortland-il/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
-      <image:title>Lawn care in Cortland IL</image:title>
-      <image:caption>Fresh lawn finish from Hernandez Landscape &amp; Tree Service LLC for Cortland-area lawn care searches.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/service-areas/malta-il/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2024-mulch-bed-edging.jpg</image:loc>
-      <image:title>Landscaping service near Malta IL</image:title>
-      <image:caption>Fresh mulch bed and stone edging from Hernandez Landscape &amp; Tree Service LLC for Malta-area landscaping searches.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/service-areas/genoa-il/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
-      <image:title>Tree service near Genoa IL</image:title>
-      <image:caption>Hernandez Landscape &amp; Tree Service LLC crew member working near a roofline for Genoa-area tree service searches.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/service-areas/kingston-il/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-completed-yard-equipment.jpg</image:loc>
-      <image:title>Yard service near Kingston IL</image:title>
-      <image:caption>Completed yard work with Hernandez Landscape equipment for Kingston-area lawn and tree service searches.</image:caption>
     </image:image>
   </url>
   <url>
@@ -228,145 +221,165 @@
     <!-- GALLERY-IMAGES:GENERATED:START -->
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-stump.jpg</image:loc>
-      <image:title>Large tree removal beside a house, down to the stump</image:title>
-      <image:caption>A Hernandez Landscape &amp; Tree Service LLC crew member with a chainsaw on the stump after a large tree removal beside a house.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-climb.jpg</image:loc>
-      <image:title>Climber taking down a tall tree beside a house</image:title>
-      <image:caption>A Hernandez Landscape &amp; Tree Service LLC climber roped in partway up a tall tree next to a house during a removal.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-trunk.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-rounds.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-finished.jpg</image:loc>
-      <image:title>Rebuilt patio retaining wall and paver landing</image:title>
-      <image:caption>A block retaining wall with cap stones and a paver landing rebuilt by Hernandez Landscape &amp; Tree Service LLC.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-in-progress.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-after.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-climber.jpg</image:loc>
-      <image:title>Climber ready to take down a tall evergreen</image:title>
-      <image:caption>A Hernandez Landscape &amp; Tree Service LLC climber in helmet and harness beside a tall evergreen before removal.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
-      <image:title>Finished lawn and fire pit project</image:title>
-      <image:caption>Recent lawn and landscape finish from Hernandez Landscape &amp; Tree Service LLC.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
-      <image:title>Side yard lawn finish</image:title>
-      <image:caption>Fresh side yard lawn finish from a Hernandez Landscape project.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-brush-pile-removal.webp</image:loc>
-      <image:title>Brush pile removal project</image:title>
-      <image:caption>Brush pile and tree debris staged after Hernandez Landscape cleanup service.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp</image:loc>
-      <image:title>Woodpile yard cleanup</image:title>
-      <image:caption>Woodpile and overgrown yard area prepared for Hernandez Landscape cleanup work.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-backyard-lawn-finish.webp</image:loc>
-      <image:title>Backyard lawn finish</image:title>
-      <image:caption>Fresh backyard lawn finish after Hernandez Landscape lawn care service.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2024-mulch-bed-edging.jpg</image:loc>
-      <image:title>Mulch bed edging project</image:title>
-      <image:caption>Fresh mulch bed and stone edging completed by Hernandez Landscape &amp; Tree Service LLC.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
-      <image:title>Tree canopy service work</image:title>
-      <image:caption>Hernandez Landscape tree service crew member working high in a residential tree canopy.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg</image:loc>
-      <image:title>Tree removal cleanup with cut logs</image:title>
-      <image:caption>Cut logs and debris staged after a Hernandez Landscape tree removal cleanup.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-brush-clearing.webp</image:loc>
-      <image:title>Brush and branch clearing cleanup</image:title>
-      <image:caption>Brush and branch clearing work staged after Hernandez Landscape yard cleanup service.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
-      <image:title>Tree trimming near roofline</image:title>
-      <image:caption>Hernandez tree service work near a home roofline.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-full-tree.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-completed-yard-equipment.jpg</image:loc>
-      <image:title>Completed Hernandez Landscape yard project</image:title>
-      <image:caption>Completed yard work with Hernandez Landscape equipment on site.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-equipment-trailers.jpg</image:loc>
-      <image:title>Hernandez Landscape equipment trailers</image:title>
-      <image:caption>Equipment trailers used by Hernandez Landscape &amp; Tree Service LLC.</image:caption>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_Wideshot_Bestlandscape2.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1953.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_After1.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_0434_poster.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1464_poster.jpg</image:loc>
     </image:image>
     <!-- GALLERY-IMAGES:GENERATED:END -->
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/videos/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <!-- GALLERY-VIDEOS:GENERATED:START -->
     <video:video>
       <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-en-poster.jpg</video:thumbnail_loc>
       <video:title>Meet the Hernandez Landscape crew</video:title>
-      <video:description>A short look at Hernandez Landscape &amp; Tree Service LLC at work in DeKalb County: weekly mowing for homes and businesses, trimming and edging, and the family-owned crew. Free estimates in English or Spanish.</video:description>
+      <video:description>Our family crew mows lawns, trims grass and edges walks for homes and businesses in DeKalb County. This introduction is in English.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-en.mp4</video:content_loc>
+      <video:duration>37</video:duration>
       <video:publication_date>2026-10-29T00:00:00-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-es-poster.jpg</video:thumbnail_loc>
-      <video:title>Conozca al equipo de Hernandez Landscape (en español)</video:title>
-      <video:description>Conozca a Hernandez Landscape &amp; Tree Service LLC, una empresa familiar del condado de DeKalb: corte de pasto semanal para casas y negocios, recorte y orillado. Cotización gratis en español o inglés.</video:description>
+      <video:title>Meet the crew in Spanish</video:title>
+      <video:description>A Spanish introduction to our family crew, with weekly mowing, trimming and edging for homes and businesses in DeKalb County.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-es.mp4</video:content_loc>
+      <video:duration>37</video:duration>
       <video:publication_date>2026-10-29T00:00:00-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_FD6C2970_poster.jpg</video:thumbnail_loc>
-      <video:title>Stump grinding close-up in DeKalb County</video:title>
+      <video:title>Stump grinding up close</video:title>
       <video:description>A Hernandez Landscape &amp; Tree Service LLC stump grinder working a stump down below grade after a tree removal in DeKalb County.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_FD6C2970.mp4</video:content_loc>
+      <video:duration>39</video:duration>
       <video:publication_date>2026-11-15T00:00:00-06:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_3736_poster.jpg</video:thumbnail_loc>
-      <video:title>Stump grinding after a tree removal</video:title>
+      <video:title>Grinding a stump after tree removal</video:title>
       <video:description>The Hernandez Landscape &amp; Tree Service LLC crew grinding out a stump after a tree removal, with the brush stacked for haul-away.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_3736.mp4</video:content_loc>
+      <video:duration>62</video:duration>
       <video:publication_date>2026-11-15T00:00:00-06:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_0434_poster.jpg</video:thumbnail_loc>
-      <video:title>Hernandez Landscape project video tour</video:title>
-      <video:description>A Hernandez Landscape &amp; Tree Service LLC project video showing outdoor service work completed for a DeKalb County property.</video:description>
+      <video:title>Backyard tour from the fire pit to the gate</video:title>
+      <video:description>Walk through the finished backyard, past a circular fire pit and freshly edged lawn to the side gate.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_0434.mp4</video:content_loc>
+      <video:duration>101</video:duration>
       <video:publication_date>2026-05-19T00:00:00-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1095_poster.jpg</video:thumbnail_loc>
-      <video:title>Hernandez Landscape crew project video</video:title>
-      <video:description>A Hernandez Landscape &amp; Tree Service LLC video showing recent landscaping and cleanup work in the DeKalb area.</video:description>
+      <video:title>Building a front garden wall</video:title>
+      <video:description>See how the crew sets stone blocks along the front planting bed and works around the shrubs by the garage.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1095.mp4</video:content_loc>
+      <video:duration>27</video:duration>
       <video:publication_date>2026-05-19T00:00:00-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_2055_poster.jpg</video:thumbnail_loc>
-      <video:title>DeKalb landscaping and lawn care project video</video:title>
-      <video:description>A project video from Hernandez Landscape &amp; Tree Service LLC highlighting finished outdoor service work in DeKalb County.</video:description>
+      <video:title>Fitting the blocks around a fire pit</video:title>
+      <video:description>A close look at how the crew fits the outer ring of blocks around the backyard fire pit.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_2055.mp4</video:content_loc>
+      <video:duration>2</video:duration>
       <video:publication_date>2026-05-19T00:00:00-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -375,6 +388,7 @@
       <video:title>Climber taking down a tall evergreen</video:title>
       <video:description>A Hernandez Landscape &amp; Tree Service LLC climber working up a tall evergreen and removing it in sections in DeKalb County.</video:description>
       <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_6348.mp4</video:content_loc>
+      <video:duration>90</video:duration>
       <video:publication_date>2026-11-24T00:00:00-06:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -382,153 +396,406 @@
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/privacy.html</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-10-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/terms.html</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2026-10-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_hero_mobile.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_Before1.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_After1.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/videos/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <!-- GALLERY-VIDEOS-ES:GENERATED:START -->
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-en-poster.jpg</video:thumbnail_loc>
+      <video:title>Conozca al equipo de Hernandez Landscape en inglés</video:title>
+      <video:description>Presentación en inglés de nuestro equipo familiar. Vea el corte de césped y el perfilado de bordes en casas y negocios del condado de DeKalb.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-en.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-10-29T00:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-es-poster.jpg</video:thumbnail_loc>
+      <video:title>Conozca al equipo de Hernandez Landscape</video:title>
+      <video:description>Conozca en español a nuestro equipo familiar y vea cómo cortamos el césped y perfilamos los bordes de casas y negocios en el condado de DeKalb.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-es.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-10-29T00:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_FD6C2970_poster.jpg</video:thumbnail_loc>
+      <video:title>Cómo se tritura un tocón de cerca</video:title>
+      <video:description>Vea cómo la máquina tritura un tocón por debajo del nivel del suelo después de retirar un árbol en el condado de DeKalb.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_FD6C2970.mp4</video:content_loc>
+      <video:duration>39</video:duration>
+      <video:publication_date>2026-11-15T00:00:00-06:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_3736_poster.jpg</video:thumbnail_loc>
+      <video:title>Trituración del tocón después de la tala</video:title>
+      <video:description>El equipo tritura un tocón después de la tala. Las ramas ya están apiladas para retirarlas.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_3736.mp4</video:content_loc>
+      <video:duration>62</video:duration>
+      <video:publication_date>2026-11-15T00:00:00-06:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_0434_poster.jpg</video:thumbnail_loc>
+      <video:title>Recorrido del fogón a la entrada del patio</video:title>
+      <video:description>Vea el patio terminado, con un fogón circular, césped con bordes definidos y un paso lateral hasta la entrada.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_0434.mp4</video:content_loc>
+      <video:duration>101</video:duration>
+      <video:publication_date>2026-05-19T00:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1095_poster.jpg</video:thumbnail_loc>
+      <video:title>Construcción de un muro en el jardín delantero</video:title>
+      <video:description>El equipo coloca bloques de piedra alrededor de los arbustos del jardín delantero, junto al garaje.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1095.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-05-19T00:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_2055_poster.jpg</video:thumbnail_loc>
+      <video:title>Colocación de bloques alrededor del fogón</video:title>
+      <video:description>Vea de cerca cómo se ajustan los bloques del círculo exterior del fogón en el patio.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_2055.mp4</video:content_loc>
+      <video:duration>2</video:duration>
+      <video:publication_date>2026-05-19T00:00:00-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_6348_poster.jpg</video:thumbnail_loc>
+      <video:title>Descenso por secciones de un pino alto</video:title>
+      <video:description>Un integrante del equipo sube a un pino alto en el condado de DeKalb y lo retira por secciones.</video:description>
+      <video:content_loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_6348.mp4</video:content_loc>
+      <video:duration>90</video:duration>
+      <video:publication_date>2026-11-24T00:00:00-06:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <!-- GALLERY-VIDEOS-ES:GENERATED:END -->
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/gallery/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+    <!-- GALLERY-IMAGES-ES:GENERATED:START -->
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-stump.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-climb.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-trunk.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-rounds.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-finished.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-in-progress.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-after.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-climber.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-brush-pile-removal.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-backyard-lawn-finish.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2024-mulch-bed-edging.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-full-tree.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-completed-yard-equipment.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_Wideshot_Bestlandscape2.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1953.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_After1.jpeg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_0434_poster.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1464_poster.jpg</image:loc>
+    </image:image>
+    <!-- GALLERY-IMAGES-ES:GENERATED:END -->
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/emergency-tree-removal/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/tree-removal/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-trunk.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-stump.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-climb.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-rounds.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-after.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-climber.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/tree-trimming-stump-grinding/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-climber.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/lawn-care/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/landscaping-design/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-before.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-finished.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/snow-removal/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://hernandezlandscapeservices.com/es/gutter-cleaning/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/pressure-washing/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/leaf-removal/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/service-areas/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <!-- LOCAL-PAGES:GENERATED:START -->
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/service-areas/dekalb-il/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
-      <image:title>Jardinería en DeKalb IL</image:title>
-      <image:caption>Césped terminado y área de fogatero de un proyecto de Hernandez Landscape &amp; Tree Service LLC en DeKalb.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/service-areas/sycamore-il/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
-      <image:title>Servicio de árboles en Sycamore IL</image:title>
-      <image:caption>Trabajo del equipo de árboles de Hernandez Landscape &amp; Tree Service LLC cerca del área de Sycamore.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/service-areas/cortland-il/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
-      <image:title>Corte de pasto en Cortland IL</image:title>
-      <image:caption>Pasto recién terminado por Hernandez Landscape &amp; Tree Service LLC para el área de Cortland.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/service-areas/malta-il/</loc>
-    <lastmod>2026-10-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-completed-yard-equipment.jpg</image:loc>
-      <image:title>Servicio de patio en Malta IL</image:title>
-      <image:caption>Trabajo de patio terminado por Hernandez Landscape &amp; Tree Service LLC para el área de Malta.</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hernandezlandscapeservices.com/es/service-areas/genoa-il/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
-      <image:title>Servicio de árboles en Genoa IL</image:title>
-      <image:caption>Trabajo de árboles de Hernandez Landscape &amp; Tree Service LLC para el área de Genoa.</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://hernandezlandscapeservices.com/es/service-areas/kingston-il/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <loc>https://hernandezlandscapeservices.com/es/pressure-washing/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-equipment-trailers.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/leaf-removal/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/service-areas/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg</image:loc>
+    </image:image>
+  </url>
+  <!-- LOCAL-PAGES:GENERATED:START -->
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/service-areas/dekalb-il/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/service-areas/sycamore-il/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/service-areas/cortland-il/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/service-areas/malta-il/</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-completed-yard-equipment.jpg</image:loc>
-      <image:title>Servicio de patio en Kingston IL</image:title>
-      <image:caption>Trabajo de patio terminado por Hernandez Landscape &amp; Tree Service LLC para el área de Kingston.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/service-areas/genoa-il/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hernandezlandscapeservices.com/es/service-areas/kingston-il/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-completed-yard-equipment.jpg</image:loc>
     </image:image>
   </url>
   <!-- LOCAL-PAGES:GENERATED:END -->

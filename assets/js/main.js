@@ -101,6 +101,11 @@ const SERVICE_PREFILLS = {
     labelKey: "quote.select.lawn",
     fallbackLabel: "Lawn Care",
   },
+  "multiple-services": {
+    value: "multiple-services",
+    labelKey: "quote.select.multiple",
+    fallbackLabel: "Multiple Services",
+  },
   "tree-service": {
     value: "tree-service",
     labelKey: "quote.select.tree",
@@ -304,6 +309,7 @@ document.querySelectorAll("[data-prefill-service], [data-yard-cta]").forEach((li
 const quoteParams = new URLSearchParams(window.location.search);
 const requestedService = quoteParams.get("service");
 const requestedYard = quoteParams.get("yard");
+const requestedTown = quoteParams.get("town");
 if (requestedService) {
   applyQuotePrefill(requestedService);
 }
@@ -322,7 +328,7 @@ if (requestedService === "leaf-removal" && quoteParams.has("cleanup")) {
     projectDetails.value = tasks.map(([, label]) => label).join("\n");
   }
 }
-if ((requestedService || requestedYard) && isQuoteFormHash()) {
+if ((requestedService || requestedYard || requestedTown) && isQuoteFormHash()) {
   scheduleScrollElementBelowHeader(quoteFormTarget);
 }
 
@@ -990,25 +996,40 @@ if (contactForm) {
     const chips = Array.from(townStart.querySelectorAll("[data-town]"));
     const policyLines = Array.from(townStart.querySelectorAll("[data-town-policy]"));
     townStart.hidden = false;
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const town = chip.dataset.town || "";
-        if (town && !TOWNS.includes(town)) return;
-        chips.forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
-        const street = addressField.value.replace(townSuffix, "").replace(/^\s*,\s*/, "").trim();
-        addressField.value = town ? `${street}, ${town}, IL` : street;
-        const primary = town === "DeKalb" || town === "Sycamore";
-        policyLines.forEach((line) => {
-          line.hidden = line.dataset.townPolicy === "outlying" ? primary : false;
-        });
+    function selectTown(chip, moveFocus = true) {
+      const town = chip.dataset.town || "";
+      if (town && !TOWNS.includes(town)) return;
+      chips.forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
+      const street = addressField.value.replace(townSuffix, "").replace(/^\s*,\s*/, "").trim();
+      addressField.value = town ? `${street}, ${town}, IL` : street;
+      const primary = town === "DeKalb" || town === "Sycamore";
+      policyLines.forEach((line) => {
+        line.hidden = line.dataset.townPolicy === "outlying" ? primary : false;
+      });
+      if (moveFocus) {
         addressField.focus();
         const caret = street ? addressField.value.length : 0;
         addressField.setSelectionRange(caret, caret);
-        if (addressField.getAttribute("aria-invalid") === "true" && fieldIsValid(addressField)) {
-          renderFieldError(addressField, false);
-        }
-      });
-    });
+      }
+      if (addressField.getAttribute("aria-invalid") === "true" && fieldIsValid(addressField)) {
+        renderFieldError(addressField, false);
+      }
+    }
+
+    chips.forEach((chip) => chip.addEventListener("click", () => selectTown(chip)));
+    // Match a published town only. Never copy arbitrary query text into the
+    // form, overwrite an autofilled street or move focus during page load.
+    const townChip = requestedTown && chips.find((chip) => chip.dataset.town.toLowerCase() === requestedTown.toLowerCase());
+    if (townChip && !addressField.value) selectTown(townChip, false);
+    // Pointer clicks position the caret after focus. Keep an empty street
+    // ready to type on tap as well as keyboard focus, preserving selections.
+    function positionStreetCaret() {
+      if (addressField.value.startsWith(", ") && addressField.selectionStart === addressField.selectionEnd) {
+        addressField.setSelectionRange(0, 0);
+      }
+    }
+    addressField.addEventListener("focus", positionStreetCaret);
+    addressField.addEventListener("click", positionStreetCaret);
     contactForm.addEventListener("reset", () => {
       chips.forEach((chip) => chip.setAttribute("aria-pressed", "false"));
       policyLines.forEach((line) => { line.hidden = true; });
@@ -1033,6 +1054,42 @@ if (contactForm) {
   });
 
   const contactService = document.getElementById("contactService");
+  // Switch an open estimate to the other language using only public choices.
+  // Never forward free text, contact fields or arbitrary query parameters.
+  const languageLinks = document.querySelectorAll("#header .lang-link");
+  function syncQuoteLinks() {
+    const params = new URLSearchParams();
+    const service = contactService?.value;
+    const town = townStart?.querySelector('[data-town][aria-pressed="true"]')?.dataset.town;
+    if (service && Object.hasOwn(SERVICE_PREFILLS, service)) params.set("service", service);
+    if (town) params.set("town", town.toLowerCase());
+    if (service === "leaf-removal") {
+      for (const option of quoteParams.getAll("cleanup")) {
+        if (["lawn", "beds", "haul"].includes(option)) params.append("cleanup", option);
+      }
+    }
+    if (document.querySelector("#yardSelectionNotice:not(.hidden)")) {
+      const areas = Array.from(document.querySelectorAll('[name="yard-zone"]:checked'), (input) => input.value);
+      if (areas.length) params.set("yard", areas.join(","));
+    }
+
+    languageLinks.forEach((link) => {
+      const query = params.size ? "?" + params : "";
+      link.setAttribute("href", link.pathname + (isQuoteFormHash() ? query + window.location.hash : ""));
+    });
+  }
+
+  syncQuoteLinks();
+  window.addEventListener("hashchange", syncQuoteLinks);
+  contactForm.addEventListener("change", syncQuoteLinks);
+  contactForm.addEventListener("reset", () => queueMicrotask(syncQuoteLinks));
+  // In-page service and yard links use replaceState, which emits no hashchange.
+  document.addEventListener("click", (event) => {
+    if (event.target.closest?.("[data-prefill-service], [data-yard-cta], [data-yard-clear], [data-town], .lang-link")) {
+      syncQuoteLinks();
+    }
+  });
+
   const selectedServiceDisplay = document.getElementById("selectedServiceDisplay");
   const renderSelectedService = () => {
     if (!contactService || !selectedServiceDisplay) return;

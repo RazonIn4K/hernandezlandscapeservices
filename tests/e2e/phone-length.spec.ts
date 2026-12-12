@@ -65,10 +65,12 @@ for (const [width, height] of [[390, 844], [1440, 900]] as const) {
   });
 }
 
-test('"Every ring, a season" tag passes contrast (white on clay-deep)', async ({ page }) => {
+test('primary quote button keeps high-contrast forest text on lime', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('.hero-ring-tag')).toHaveCSS('background-color', 'rgb(154, 74, 36)');
+  const quote = page.locator('#home .primary-cta');
+  await expect(quote).toHaveCSS('color', 'rgb(16, 59, 45)');
+  await expect(quote).toHaveCSS('background-color', 'rgb(212, 237, 135)');
 });
 
 test('the tape measure is desktop-only and sits on the top edge, away from the season stripe', async ({ page }) => {
