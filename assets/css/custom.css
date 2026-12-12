@@ -591,7 +591,8 @@ footer .bg-gray-800 {
     font-size: 0.92rem;
   }
 
-  section {
+  /* Media introductions include the fixed header in their own top padding. */
+  :where(body:not(.media-page)) section {
     padding-top: 3.25rem !important;
     padding-bottom: 3.25rem !important;
   }

@@ -4,7 +4,7 @@
 // hand-written layers into assets/css/site.css. Edit the sources, never site.css:
 //   npm run build   (Tailwind, then this bundle)
 //   node scripts/bundle-css.mjs --check   (test:ci: fails if site.css is stale)
-// Gallery and videos keep their own <link>s (they load gallery.css, not custom.css).
+// The bilingual galleries and video libraries reuse this same cached bundle.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

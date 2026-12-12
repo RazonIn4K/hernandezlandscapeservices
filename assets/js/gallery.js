@@ -1,4 +1,4 @@
-import { initFilters } from './media-filters.js?v=20261212m';
+import { initFilters } from './media-filters.js?v=20261212n';
 import { photoNavigation, photoTransition } from './photo-navigation.js?v=20261212m';
 
 const library = document.querySelector('#recent-projects');
@@ -9,7 +9,9 @@ initFilters(library, 'photo');
 if (viewer?.showModal) {
   const cards = [...library.querySelectorAll('[data-photo]')];
   const stage = viewer.querySelector('.viewer-stage');
-  const original = viewer.querySelector('.viewer-original');
+  const originalLabel = viewer.querySelector('[data-viewer-original]');
+  const original = document.createElement('a');
+  original.className = 'viewer-original';
   const caption = viewer.querySelector('.viewer-caption');
   const transition = photoTransition(stage);
   const spanish = document.documentElement.lang === 'es';
@@ -28,6 +30,10 @@ if (viewer?.showModal) {
     image.src = link.href;
     stage.setAttribute('aria-busy', 'true');
     original.href = link.href;
+    if (!original.isConnected) {
+      originalLabel.replaceWith(original);
+      original.append(originalLabel);
+    }
     const number = `${index + 1} ${spanish ? 'de' : 'of'} ${group.length}`;
     const text = `${number} · ${card.querySelector('h3').textContent}`;
     // Reuse the thumbnail on first open. Never stretch or crop the original.

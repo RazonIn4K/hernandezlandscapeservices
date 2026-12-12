@@ -90,7 +90,7 @@ export function projectVideoPage(item, next, lang, site) {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#103b2d">
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261212m">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212n">
     <link rel="preload" as="image" href="/${item.poster}">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin>

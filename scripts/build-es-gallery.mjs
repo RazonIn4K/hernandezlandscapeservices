@@ -2,7 +2,7 @@
 // Build both Spanish libraries from their English pages. The two languages
 // use the same job photos, clips, captions, comparison control and footer.
 import { shareDimensions } from './image-size.mjs';
-import { renderVideoCards, renderVideoSchema } from './video-library.mjs';
+import { renderLeadPoster, renderVideoCards, renderVideoSchema } from './video-library.mjs';
 import { renderPhotoSchema } from './photo-library.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -135,6 +135,8 @@ function buildPage(page, { title, description, image, alt, nav }) {
     // Lead with the Spanish cut for Spanish visitors. Keep every other clip in order.
     const clips = items('videosPage').sort((a, b) => Number(b.lang === 'es') - Number(a.lang === 'es'));
     const cards = renderVideoCards(clips, 'es');
+    html = html.replace(/(<!-- LEAD-POSTER:GENERATED:START -->\n)[\s\S]*?(\n +<!-- LEAD-POSTER:GENERATED:END -->)/,
+      (_, open, close) => open + renderLeadPoster(clips[0]) + close);
     const schema = renderVideoSchema(items('sitemapVideos'), 'es', site);
     html = html.replace(/(<!-- VIDEOS:GENERATED:START -->\n)[\s\S]*?(\n +<!-- VIDEOS:GENERATED:END -->)/,
       (_, open, close) => open + cards + close);

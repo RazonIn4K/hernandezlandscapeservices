@@ -36,6 +36,10 @@ export function captionTracks(item, lang) {
   });
 }
 
+export function renderLeadPoster(item) {
+  return `    <link rel="preload" as="image" href="/${escape(item.posterSmall || item.poster)}" fetchpriority="high">`;
+}
+
 function renderCard(item, index, lang) {
   const es = lang === 'es';
   const category = videoCategory(item);

@@ -47,6 +47,11 @@ for (const width of widths) {
         expect(brand!.x, route).toBeGreaterThanOrEqual(0);
         expect(brand!.x + brand!.width, `${route}: overlapping header`).toBeLessThanOrEqual(controls!.x + 1);
         expect(controls!.x + controls!.width, `${route}: clipped header controls`).toBeLessThanOrEqual(width + 1);
+        if (route.endsWith('/gallery/') || route.endsWith('/videos/')) {
+          const gap = await page.locator('.media-intro .field-label').evaluate(label =>
+            label.getBoundingClientRect().top - document.querySelector('#header')!.getBoundingClientRect().bottom);
+          expect(gap, `${route}: location behind fixed navigation`).toBeGreaterThanOrEqual(0);
+        }
       }
     }
   });

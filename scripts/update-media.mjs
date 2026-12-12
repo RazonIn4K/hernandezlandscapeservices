@@ -31,7 +31,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { withIconSprite } from './icons.mjs';
-import { LANG_NAMES, renderVideoCards, renderVideoSchema, videoCategory, watchPath } from './video-library.mjs';
+import { LANG_NAMES, renderLeadPoster, renderVideoCards, renderVideoSchema, videoCategory, watchPath } from './video-library.mjs';
 import { projectVideoPage } from './project-video-page.mjs';
 import { renderPhotoSchema } from './photo-library.mjs';
 import { imageSize } from './image-size.mjs';
@@ -58,6 +58,7 @@ const MARKERS = {
   photoSchema: { start: '<!-- PHOTO-SCHEMA:GENERATED:START -->', end: '<!-- PHOTO-SCHEMA:GENERATED:END -->' },
   videoSchema: { start: '<!-- VIDEO-SCHEMA:GENERATED:START -->', end: '<!-- VIDEO-SCHEMA:GENERATED:END -->' },
   videosPage: { start: '<!-- VIDEOS:GENERATED:START -->', end: '<!-- VIDEOS:GENERATED:END -->' },
+  leadPoster: { start: '<!-- LEAD-POSTER:GENERATED:START -->', end: '<!-- LEAD-POSTER:GENERATED:END -->' },
   homeGallery: { start: '// GALLERY-DATA:GENERATED:START', end: '// GALLERY-DATA:GENERATED:END' },
   sitemapImagesEs: { start: '<!-- GALLERY-IMAGES-ES:GENERATED:START -->', end: '<!-- GALLERY-IMAGES-ES:GENERATED:END -->' },
   sitemapVideosEs: { start: '<!-- GALLERY-VIDEOS-ES:GENERATED:START -->', end: '<!-- GALLERY-VIDEOS-ES:GENERATED:END -->' },
@@ -489,6 +490,7 @@ updateFile('gallery/index.html', [
   { marker: MARKERS.photoSchema, body: renderPhotoSchema('en', dictionary.en) },
 ]);
 updateFile('videos/index.html', [
+  { marker: MARKERS.leadPoster, body: renderLeadPoster(videosPageItems[0]) },
   { marker: MARKERS.videosPage, body: renderVideoCards(videosPageItems, 'en') },
   { marker: MARKERS.videoSchema, body: renderVideoSchema(sitemapVideoItems, 'en', baseUrl) },
 ]);

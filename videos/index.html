@@ -41,14 +41,14 @@
     <meta name="theme-color" content="#153b2f">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212n">
+    <!-- LEAD-POSTER:GENERATED:START -->
+    <link rel="preload" as="image" href="/hernandez_images/w/crew-promo-2026-en-poster-480.webp" fetchpriority="high">
+    <!-- LEAD-POSTER:GENERATED:END -->
 
-    <link rel="stylesheet" href="/assets/css/gallery.css?v=20261212m">
-    <link rel="stylesheet" href="/assets/css/video.css?v=20261212m">
-    <!-- Growth Rings: self-hosted fonts and icons, then the design layer -->
+    <!-- Self-hosted fonts for the first screen -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/rings.css?v=20261212m" />
 </head>
 <body class="bg-gray-50 media-page">
     <!-- @icons: scripts/icons.mjs (symbols this page uses; generated) -->
@@ -125,7 +125,7 @@
     <section class="project-library">
         <div>
             <h2 id="video-filter-label" class="sr-only" data-i18n-key="video.filter.label">Filter videos by service</h2>
-            <div class="video-filters" hidden>
+            <div class="video-filters" inert>
                 <div role="group" aria-labelledby="video-filter-label">
                     <button type="button" data-filter="all" aria-pressed="true" data-i18n-key="video.filter.all">All videos</button>
                     <button id="service-tree-service" type="button" data-filter="tree-service" aria-pressed="false" data-i18n-key="video.filter.tree">Tree work</button>
@@ -740,7 +740,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
                 <!-- Column 1: Brand & About -->
                 <div class="space-y-4">
-                    <img src="/hernandez_images/web_Logo_New_256.png" alt="Hernandez Landscape Logo" width="256" height="192" class="h-16 w-auto mb-4 bg-white/10 rounded-lg p-2 filter brightness-110">
+                    <img loading="lazy" src="/hernandez_images/web_Logo_New_256.png" alt="Hernandez Landscape Logo" width="256" height="192" class="h-16 w-auto mb-4 bg-white/10 rounded-lg p-2 filter brightness-110">
                     <p class="text-gray-400 text-sm leading-relaxed" data-i18n-key="footer.about">
                         Transforming outdoor spaces in DeKalb County with professional craftsmanship and family values.
                     </p>
@@ -1759,7 +1759,7 @@
 
     <!-- Scripts -->
     <script src="/assets/js/i18n.js?v=20261212m" defer></script>
-    <script type="module" src="/assets/js/video-gallery.js?v=20261212m"></script>
+    <script type="module" src="/assets/js/video-gallery.js?v=20261212n"></script>
     <script src="/assets/js/project-video.js?v=20261212m" defer></script>
     <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
     <script src="/assets/js/main.js?v=20261212m" defer></script>

@@ -1,4 +1,4 @@
-import { initFilters } from './media-filters.js?v=20261212m';
+import { initFilters } from './media-filters.js?v=20261212n';
 
 (() => {
   const library = document.querySelector('.project-library');

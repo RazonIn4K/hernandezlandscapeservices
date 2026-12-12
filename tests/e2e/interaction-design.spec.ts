@@ -7,6 +7,7 @@ for (const base of ['/', '/es/']) {
 
   test(`${base}gallery/ search metadata describes every visible photo in order`, async ({ page }) => {
     await page.goto(base + 'gallery/');
+    await expect(page.locator('a:not([href]), a[href=""]')).toHaveCount(0);
     const data = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts =>
       scripts.map(el => JSON.parse(el.textContent!)).find(json => json['@type'] === 'ImageGallery'));
     expect(data.inLanguage).toBe(es ? 'es' : 'en');
@@ -20,6 +21,47 @@ for (const base of ['/', '/es/']) {
       name, caption, url: new URL(url).pathname + new URL(url).hash, contentUrl: new URL(contentUrl).pathname,
     }))).toEqual(cards);
   });
+
+  for (const section of ['gallery', 'videos']) {
+    test(`${base}${section}/ mobile filters keep the grid in place while scripts load`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      let release!: () => void;
+      const gate = new Promise<void>(resolve => { release = resolve; });
+      await page.route('**/media-filters.js*', async route => {
+        await gate;
+        await route.continue();
+      });
+      const filters = page.locator('.video-filters');
+      // Measure relative to the filters so changes above the library cannot mask a shift.
+      const gridOffset = () => filters.evaluate(el =>
+        el.nextElementSibling!.getBoundingClientRect().top - el.getBoundingClientRect().top);
+      let before: number;
+      try {
+        await page.goto(base + section + '/', { waitUntil: 'commit' });
+        await page.waitForFunction(() => document.readyState !== 'loading' &&
+          Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')).every(link => link.sheet));
+        // WebKit waits for the blocked module before resolving document.fonts.ready.
+        // Only the button typeface affects how many rows the filters occupy.
+        await filters.locator('button').first().evaluate(async button => {
+          const style = getComputedStyle(button);
+          await document.fonts.load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`);
+        });
+        await expect(filters).toBeHidden();
+        before = await gridOffset();
+        expect(before).toBeGreaterThan(44);
+      } finally {
+        release();
+      }
+      await expect(filters.getByRole('status')).toBeVisible();
+      expect(Math.abs(await gridOffset() - before)).toBeLessThanOrEqual(1);
+      await expect(page.locator('head link[rel="stylesheet"]:not([data-late-fonts])'))
+        .toHaveAttribute('href', /^\/assets\/css\/site\.css\?v=/);
+      if (section === 'videos') {
+        const poster = await page.locator('.video-grid video').first().getAttribute('poster');
+        await expect(page.locator('link[rel="preload"][as="image"]')).toHaveAttribute('href', poster!);
+      }
+    });
+  }
 
   test(`${base}gallery/ filters, announces the full photo and returns to the selected group`, async ({ page }) => {
     await page.goto(base + 'gallery/');

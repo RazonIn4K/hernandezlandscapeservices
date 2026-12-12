@@ -779,7 +779,7 @@ html.js-rings .yard-nojs { display: none; }
     color: white;
     overflow-wrap: anywhere;
 }
-.media-intro .field-label { color: var(--lime); font-size: 0.72rem; }
+.media-intro .field-label { color: var(--lime); font-size: 0.72rem; text-wrap: balance; }
 .media-page .media-intro h1, .media-page #main-content h2:not(.sr-only) {
     font-family: var(--title-face) !important;
     letter-spacing: -0.04em;
@@ -811,8 +811,13 @@ html.js-rings .yard-nojs { display: none; }
     background: var(--canvas);
     color: var(--forest);
 }
-.video-filters:not([hidden]), .video-filters [role="group"] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.video-filters, .video-filters [role="group"] { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
 .video-filters { justify-content: space-between; }
+/* Reserve the exact wrapped rows while the library loads. Skip them without JavaScript. */
+.video-filters[inert] { display: none; }
+@media (scripting: enabled) {
+    .video-filters[inert] { display: flex; visibility: hidden; }
+}
 .video-filters button {
     padding: 0.6rem 1rem;
     border-radius: 2rem;
@@ -825,7 +830,14 @@ html.js-rings .yard-nojs { display: none; }
 }
 .video-filters button:hover { border-color: var(--forest); }
 .video-filters button[aria-pressed="true"] { background: var(--forest); color: white; border-color: var(--forest); }
-.video-filters [role="status"] { color: #466654; font-size: 0.95rem; font-weight: 600; }
+.video-filters [role="status"] {
+    color: #466654;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    min-block-size: 1.5em;
+    min-inline-size: min(8.5rem, 100%);
+}
 .project-library .video-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -863,7 +875,7 @@ html.js-rings .yard-nojs { display: none; }
     .video-filters button { font-size: 0.9rem; padding-inline: 0.87rem; }
 }
 @media (max-width: 520px) {
-    .video-filters:not([hidden]), .video-filters [role="group"] { gap: 0.42rem; }
+    .video-filters, .video-filters [role="group"] { gap: 0.42rem; }
     .video-filters [role="status"] { margin-top: 0.32rem; }
     .media-intro a { padding: 0.65rem 1rem; min-height: 44px; }
 }

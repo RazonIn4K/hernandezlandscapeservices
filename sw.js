@@ -7,7 +7,7 @@ const CACHE_NAME = 'hernandez-landscape-v55';
 const URLS_TO_CACHE = [
   '/',
   '/es/',
-  '/assets/css/site.css?v=20261212m',
+  '/assets/css/site.css?v=20261212n',
   '/assets/css/fonts-late.css?v=20260924l',
   '/assets/js/i18n.js?v=20261212m',
   '/assets/js/main.js?v=20261212m',

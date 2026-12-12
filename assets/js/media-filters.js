@@ -62,5 +62,5 @@ export function initFilters(library, kind) {
   }
   readSelection();
   window.addEventListener('hashchange', readSelection);
-  filters.hidden = false;
+  filters.removeAttribute('inert');
 }

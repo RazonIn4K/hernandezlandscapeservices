@@ -125,6 +125,27 @@ function decodeEntities(text) {
     .replace(/&nbsp;/gi, ' ');
 }
 
+// Validate the questions that are published in structured data. A visible
+// FAQ is useful to customers even on pages with no FAQ schema.
+function checkFaq(file, body, graph = []) {
+  const questions = graph.filter(node => node['@type'] === 'FAQPage').flatMap(node => node.mainEntity);
+  if (!questions.length) return;
+  const normalize = (value = '') => decodeEntities(value.replace(/<[^>]*>/g, ''))
+    .replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+  const visible = new Map();
+  for (const [, group] of body.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/gi)) {
+    const match = group.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*)/i);
+    if (match) visible.set(normalize(match[1]), normalize(match[2]));
+  }
+  for (const question of questions) {
+    const name = normalize(question?.name);
+    const answer = normalize(question?.acceptedAnswer?.text);
+    if (!name || !answer || visible.get(name) !== answer) {
+      fail(`${file}: FAQ structured data differs from the visible answer for "${name}"`);
+    }
+  }
+}
+
 function checkPlaceholderHrefs(relPath, html) {
   const lines = html.split('\n');
   for (let i = 0; i < lines.length; i++) {
@@ -276,23 +297,33 @@ for (const relPath of htmlFiles) {
 // alone is not an entry point for a visitor looking for a service or town.
 const pages = new Map();
 const titles = new Map();
+const descriptions = new Map();
 const pairedRoutes = ['/', ...TWINS];
 for (const [canonical, file] of indexableCanonicals) {
   const html = read(file);
   const title = decodeEntities(extractTitle(html));
   if (titles.has(title)) fail(`${file}: same title as ${titles.get(title)}`);
   titles.set(title, file);
+  const description = decodeEntities(extractMeta(html, 'description'));
+  if (descriptions.has(description)) fail(`${file}: same description as ${descriptions.get(description)}`);
+  descriptions.set(description, file);
   if (canonical !== SITE_ORIGIN + '/' + file.replace(/index\.html$/, '')) {
     fail(`${file}: canonical URL does not match its public path`);
   }
   const body = html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  checkFaq(file, body, graphs.get(canonical));
   const ids = new Set([...body.matchAll(/\sid=["']([^"']+)["']/gi)].map((m) => m[1]));
   const links = new Set();
-  for (const match of body.matchAll(/<a\b[^>]*\shref=["']([^"']+)["'][^>]*>/gi)) {
-    const link = new URL(decodeEntities(match[1]), canonical);
+  for (const [tag] of body.matchAll(/<a(?=\s|>)[^>]*>/gi)) {
+    const href = tag.match(/\shref\s*=\s*["']([^"']+)["']/i)?.[1]?.trim();
+    if (!href) {
+      fail(`${file}: anchor needs a destination: ${tag}`);
+      continue;
+    }
+    const link = new URL(decodeEntities(href), canonical);
     if (link.origin !== SITE_ORIGIN) continue;
     if (file.startsWith('es/') && pairedRoutes.includes(link.pathname) &&
-        !/\s(?:href)?lang=["']en["']/i.test(match[0])) {
+        !/\s(?:href)?lang=["']en["']/i.test(tag)) {
       fail(`${file}: use /es${link.pathname} or mark the language switch explicitly`);
     }
     links.add(link.href);
