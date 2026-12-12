@@ -150,6 +150,11 @@
       if (!nextUrl.searchParams.has('yard')) return;
       if (values.length) nextUrl.searchParams.set('yard', values.join(','));
       else nextUrl.searchParams.delete('yard');
+      if (values.length && visitorChangedService) {
+        nextUrl.searchParams.set('yardMode', 'manual');
+        if (service.value) nextUrl.searchParams.set('service', service.value);
+        else nextUrl.searchParams.delete('service');
+      } else nextUrl.searchParams.delete('yardMode');
       if (nextUrl.href !== window.location.href) window.history.replaceState(window.history.state, '', nextUrl);
     }
     function renderAppliedYard(announce) {
@@ -160,6 +165,14 @@
       if (yardSummary) yardSummary.textContent = labels.join(', ');
       if (yardStatus && (announce || yardStatus.textContent)) yardStatus.textContent = labels.length ? t.applied.replace('{areas}', labels.join(', ')) : t.cleared;
       if (yardNotice) yardNotice.classList.toggle('hidden', !labels.length);
+      // Pass only the applied option values, never localized text or a form draft.
+      if (form) form.dispatchEvent(new CustomEvent('yardchange', {
+        detail: yardApplied ? {
+          areas: lastPicked.map(function (input) { return input.value; }),
+          baseService: yardOwnsService ? baseService : null,
+          manual: visitorChangedService
+        } : null
+      }));
       if (details) {
         details.required = !labels.length;
         if (labels.length) {
@@ -281,10 +294,10 @@
     if (service) service.addEventListener('change', function () {
       if (settingService) return;
       yardOwnsService = false;
-      if (yardApplied) visitorChangedService = true;
-      // The visitor chose a service by hand: the field says it now.
-      if (namedService) {
+      if (yardApplied) {
+        visitorChangedService = true;
         namedService = '';
+        syncTransferredYard(selectedValues());
         renderAppliedYard();
       }
     });
@@ -305,10 +318,12 @@
     });
     sync();
     // A selection made on /es/ can be carried into the main site's Spanish form.
-    var transferred = new URLSearchParams(window.location.search).get('yard');
+    var params = new URLSearchParams(window.location.search);
+    var transferred = params.get('yard');
     if (transferred && service) {
       var requested = transferred.split(',');
       inputs.forEach(function (input) { input.checked = requested.indexOf(input.value) !== -1; });
+      visitorChangedService = params.get('yardMode') === 'manual' && chosen().length > 0;
       sync();
       applyYardSelection();
       sync();
