@@ -1,145 +1,65 @@
-(function () {
-  "use strict";
-
-  var header = document.querySelector(".site-header");
-  var main = document.querySelector("main");
+// Shared across the home, project, service and town pages in both languages.
+(() => {
+  const header = document.querySelector('.site-header');
+  const main = document.querySelector('main');
   if (!header || !main) return;
 
-  header.id = header.id || "header";
-  main.id = main.id || "main-content";
-
+  const spanish = document.documentElement.lang.startsWith('es');
+  main.id ||= 'main-content';
   if (!document.querySelector('a.skip-link[href="#main-content"]')) {
-    var skipLink = document.createElement("a");
-    skipLink.className = "skip-link";
-    skipLink.href = "#main-content";
-    skipLink.textContent = document.documentElement.lang.startsWith("es")
-      ? "Saltar al contenido principal"
-      : "Skip to main content";
-    document.body.insertBefore(skipLink, document.body.firstChild);
+    const link = document.createElement('a');
+    link.className = 'skip-link';
+    link.href = '#main-content';
+    link.textContent = spanish ? 'Saltar al contenido principal' : 'Skip to main content';
+    document.body.prepend(link);
   }
 
-  var nav = header.querySelector("nav");
-  if (!nav) return;
+  const button = header.querySelector('#mobileMenuButton');
+  const menu = header.querySelector('#mobileMenu');
+  if (!button || !menu) return;
 
-  var isSpanish = document.documentElement.lang.startsWith("es");
-  var labels = isSpanish
-    ? {
-        open: "Abrir menú de navegación",
-        close: "Cerrar menú de navegación",
-        navigation: "Navegación móvil",
-        services: "Servicios",
-        work: "Nuestro trabajo",
-        videos: "Videos",
-        areas: "Áreas de servicio",
-        quote: "Cotización gratis",
-      }
-    : {
-        open: "Open navigation menu",
-        close: "Close navigation menu",
-        navigation: "Mobile navigation",
-        services: "Services",
-        work: "Our Work",
-        videos: "Videos",
-        areas: "Service Areas",
-        quote: "Get Free Quote",
-      };
+  const desktop = matchMedia('(min-width: 1024px)');
+  const label = button.getAttribute('aria-label');
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
 
-  var button = document.getElementById("mobileMenuButton");
-  var menu = document.getElementById("mobileMenu");
-  // Round 4: the shared header (scripts/site-header.mjs) sizes its own brand copy;
-  // rings.css hides the name below 400px, so nothing is hidden here.
-
-  if (!button || !menu) {
-    var originalChildren = Array.prototype.slice.call(nav.children, 1);
-    originalChildren.forEach(function (child) {
-      child.classList.add("hidden", "lg:flex");
-    });
-
-    button = document.createElement("button");
-    button.id = "mobileMenuButton";
-    button.type = "button";
-    button.className =
-      "lg:hidden flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl text-gray-700 hover:bg-green-50 hover:text-green-700";
-    button.setAttribute("aria-controls", "mobileMenu");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-label", labels.open);
-    button.textContent = "☰";
-    nav.appendChild(button);
-
-    menu = document.createElement("div");
-    menu.id = "mobileMenu";
-    menu.className =
-      "hidden absolute w-full border-t bg-white shadow-lg lg:hidden";
-    menu.setAttribute("aria-hidden", "true");
-
-    var mobileNav = document.createElement("nav");
-    mobileNav.className = "container mx-auto space-y-1 px-4 py-4";
-    mobileNav.setAttribute("aria-label", labels.navigation);
-
-    [
-      [isSpanish ? "/es/#services" : "/#services", labels.services, ""],
-      [isSpanish ? "/es/gallery/" : "/gallery/", labels.work, ""],
-      [isSpanish ? "/es/videos/" : "/videos/", labels.videos, ""],
-      [isSpanish ? "/es/service-areas/" : "/service-areas/", labels.areas, ""],
-      [isSpanish ? "/es/#quote" : "/#quote", labels.quote, "quote"],
-    ].forEach(function (item) {
-      var link = document.createElement("a");
-      link.href = item[0];
-      link.textContent = item[1];
-      link.className = item[2]
-        ? "mt-2 block rounded-lg bg-green-600 px-3 py-3 text-center font-bold text-white hover:bg-green-700"
-        : "block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50";
-      mobileNav.appendChild(link);
-    });
-
-    menu.appendChild(mobileNav);
-    header.appendChild(menu);
-  }
-
-  function setOpen(isOpen, returnFocus) {
-    menu.classList.toggle("hidden", !isOpen);
-    menu.setAttribute("aria-hidden", String(!isOpen));
-    button.setAttribute("aria-expanded", String(isOpen));
-    button.setAttribute("aria-label", isOpen ? labels.close : labels.open);
-    button.textContent = isOpen ? "×" : "☰";
-
-    if (isOpen) {
-      var firstLink = menu.querySelector("a");
-      if (firstLink) firstLink.focus();
-    } else if (returnFocus) {
-      button.focus();
+  function setOpen(open, { pointer = false, restore = false } = {}) {
+    header.classList.toggle('menu-pointer', pointer);
+    button.setAttribute('aria-expanded', String(open));
+    // The homepage uses a translated, state-independent "toggle" label.
+    if (!button.hasAttribute('data-i18n-aria-label')) {
+      const close = spanish ? 'Cerrar menú de navegación' : 'Close navigation menu';
+      button.setAttribute('aria-label', open ? close : label);
+    }
+    if (restore) button.focus({ preventScroll: true });
+    menu.inert = !open;
+    menu.classList.toggle('hidden', !open);
+    menu.setAttribute('aria-hidden', String(!open));
+    if (open) {
+      menu.scrollTop = 0;
+      menu.querySelector('a')?.focus({ preventScroll: true });
     }
   }
 
-  button.addEventListener("click", function () {
-    setOpen(button.getAttribute("aria-expanded") !== "true", false);
+  function toggle(event) {
+    setOpen(!isOpen(), { pointer: event?.detail > 0, restore: isOpen() });
+  }
+
+  window.toggleMobileMenu = toggle;
+  setOpen(false);
+  button.addEventListener('click', toggle);
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
   });
-  menu.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      setOpen(false, false);
-    });
+  function dismissOutside({ target }) {
+    if (isOpen() && !menu.contains(target) && !button.contains(target)) setOpen(false);
+  }
+  document.addEventListener('click', dismissOutside);
+  document.addEventListener('focusin', dismissOutside);
+  document.addEventListener('keydown', (event) => {
+    if (isOpen() && event.key === 'Escape') setOpen(false, { restore: true });
   });
-  document.addEventListener("click", function (event) {
-    var eventPath = event.composedPath ? event.composedPath() : [];
-    if (
-      button.getAttribute("aria-expanded") === "true" &&
-      !eventPath.includes(menu) &&
-      !eventPath.includes(button) &&
-      !menu.contains(event.target) &&
-      !button.contains(event.target)
-    ) {
-      setOpen(false, false);
-    }
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && isOpen()) setOpen(false);
   });
-  document.addEventListener("keydown", function (event) {
-    if (
-      event.key === "Escape" &&
-      button.getAttribute("aria-expanded") === "true"
-    ) {
-      setOpen(false, true);
-    }
-  });
-  window.addEventListener("resize", function () {
-    if (window.innerWidth >= 1024) setOpen(false, false);
-  });
+  window.addEventListener('pagehide', () => setOpen(false));
 })();

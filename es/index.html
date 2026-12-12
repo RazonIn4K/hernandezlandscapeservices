@@ -11,6 +11,8 @@
     <meta property="og:title" content="Jardinería y cuidado de árboles en DeKalb | Hernandez" />
     <meta property="og:description" content="Corte de césped, diseño de jardines, poda y retiro de árboles en DeKalb, Sycamore y alrededores. Pida una cotización gratis en español al (815) 501-1478." />
     <meta property="og:image" content="https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="900" />
     <meta property="og:image:alt" content="Camionetas y remolques de Hernandez Landscape en el condado de DeKalb" />
     <meta property="og:url" content="https://hernandezlandscapeservices.com/es/" />
     <meta property="og:type" content="website" />
@@ -29,7 +31,7 @@
     <link rel="alternate" hreflang="x-default" href="https://hernandezlandscapeservices.com/" />
 
     <!-- LCP hero: request the blocking styles before competing image and font downloads. -->
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261212" />
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212m" />
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 899px)" href="/hernandez_images/w/hernandez-tree-crew-mobile-720.avif" imagesrcset="/hernandez_images/w/hernandez-tree-crew-mobile-480.avif 480w, /hernandez_images/w/hernandez-tree-crew-mobile-720.avif 720w" imagesizes="100vw" />
     <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 900px)" href="/hernandez_images/w/hernandez-tree-crew-900.avif" imagesrcset="/hernandez_images/w/hernandez-tree-crew-480.avif 480w, /hernandez_images/w/hernandez-tree-crew-900.avif 900w" imagesizes="48vw" />
     <!-- Favicon links -->
@@ -184,6 +186,7 @@
             <button type="button" data-step="-1" aria-label="Proyecto anterior" data-i18n-aria-label="hero.previous"><svg class="icon icon-arrow-right" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg></button>
             <button type="button" data-step="1" aria-label="Proyecto siguiente" data-i18n-aria-label="hero.next"><svg class="icon icon-arrow-right" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg></button>
           </div>
+          <div class="project-position" aria-hidden="true"></div>
         </div>
       </div>
       <div class="hero-trust-grid">
@@ -381,7 +384,7 @@
         <div class="proof-head reveal">
           <p class="ring-label" data-i18n-key="proof.label">Desde el lugar de trabajo</p>
           <h2 id="proof-title" data-i18n-key="gallery.heading">Nuestro trabajo en el condado de DeKalb</h2>
-          <p data-i18n-key="gallery.subheading">Mueva el control para comparar el mismo jardín antes y después de la limpieza.</p>
+          <p data-i18n-key="gallery.subheading">Vea el mismo jardín lateral antes y después de la limpieza.</p>
         </div>
         <div class="proof-grid">
           <div class="proof-compare reveal">
@@ -393,8 +396,7 @@
               <div class="slider-handle" id="sliderHandle" role="slider" tabindex="0" aria-label="Mostrar la foto del después" data-i18n-aria-label="gallery.slider.label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Divisor de comparación al 50%" data-i18n-aria-valuetext="gallery.slider.value" aria-describedby="homepageComparisonInstructions"></div>
             </div>
           </div>
-          <p class="before-after-story" data-i18n-key="gallery.featured.story"><strong>Antes y después</strong> — compare las fotos del jardín usando el control deslizante.</p>
-          <p id="homepageComparisonInstructions" class="text-center text-sm text-gray-500 mt-3" data-i18n-key="gallery.featured.instructions">Arrastre el control o use las flechas del teclado para comparar las fotos de antes y después.</p>
+          <p id="homepageComparisonInstructions" class="text-center text-sm text-gray-500 mt-3" data-i18n-key="gallery.featured.instructions">Toque la foto, arrastre el separador o use las flechas del teclado.</p>
         </div>
           </div>
           <div id="videos" class="proof-videos" data-strip>
@@ -411,53 +413,45 @@
           <!-- Crew promo: data-es-* swaps in the Spanish cut and captions on /es/ (scripts/build-es-home.mjs) -->
           <div class="video-card group is-portrait is-promo">
             <div class="video-wrapper relative" style="--ratio:177.7778%">
-              <video controls preload="none" data-poster="/hernandez_images/w/crew-promo-2026-es-poster-480.webp" aria-label="Conozca al equipo de Hernandez Landscape" data-i18n-aria-label="video.crewPromoLabel" class="w-full h-full object-cover">
+              <video controls playsinline preload="none" data-poster="/hernandez_images/w/crew-promo-2026-es-poster-480.webp" aria-label="Conozca al equipo de Hernandez Landscape" data-i18n-aria-label="video.crewPromoLabel" class="w-full h-full object-cover">
                 <source src="/hernandez_images/crew-promo-2026-es.mp4" type="video/mp4" />
                 <track kind="captions" src="/hernandez_images/crew-promo-2026-es.vtt" srclang="es" label="Español" default />
                 <span data-i18n-key="video.fallback">Su navegador no puede reproducir este video.</span>
               </video>
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg>
-              </div>
+              <button class="library-play" type="button" hidden><svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg></button>
             </div>
             <p class="video-meta"><time datetime="PT0M37S">0:37</time><span aria-hidden="true"> · </span><span data-i18n-key="video.crewPromo">Conozca al equipo</span></p>
           </div>
 
           <div class="video-card group is-portrait">
             <div class="video-wrapper relative" style="--ratio:177.7778%">
-              <video controls preload="none" data-poster="/hernandez_images/w/web_IMG_0434_poster-480.webp" playsinline aria-label="Recorrido del fogón a la entrada del patio" data-i18n-aria-label="video.job0434Label" class="w-full h-full object-cover">
+              <video controls playsinline preload="none" data-poster="/hernandez_images/w/web_IMG_0434_poster-480.webp" playsinline aria-label="Recorrido del fogón a la entrada del patio" data-i18n-aria-label="video.job0434Label" class="w-full h-full object-cover">
                 <source src="/hernandez_images/web_IMG_0434.mp4" type="video/mp4" />
                 <span data-i18n-key="video.fallback">Su navegador no puede reproducir este video.</span>
               </video>
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg>
-              </div>
+              <button class="library-play" type="button" hidden><svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg></button>
             </div>
             <p class="video-meta"><time datetime="PT1M41S">1:41</time><span aria-hidden="true"> · </span><span data-i18n-key="video.job0434">Recorrido por el patio</span></p>
           </div>
 
           <div class="video-card group is-portrait">
             <div class="video-wrapper relative" style="--ratio:177.7778%">
-              <video controls preload="none" data-poster="/hernandez_images/w/web_IMG_1095_poster-480.webp" playsinline aria-label="Construcción de un muro en el jardín delantero" data-i18n-aria-label="video.job1095Label" class="w-full h-full object-cover">
+              <video controls playsinline preload="none" data-poster="/hernandez_images/w/web_IMG_1095_poster-480.webp" playsinline aria-label="Construcción de un muro en el jardín delantero" data-i18n-aria-label="video.job1095Label" class="w-full h-full object-cover">
                 <source src="/hernandez_images/web_IMG_1095.mp4" type="video/mp4" />
                 <span data-i18n-key="video.fallback">Su navegador no puede reproducir este video.</span>
               </video>
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg>
-              </div>
+              <button class="library-play" type="button" hidden><svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg></button>
             </div>
             <p class="video-meta"><time datetime="PT0M27S">0:27</time><span aria-hidden="true"> · </span><span data-i18n-key="video.job1095">Muro de jardín</span></p>
           </div>
 
           <div class="video-card group is-portrait">
             <div class="video-wrapper relative" style="--ratio:133.2813%">
-              <video controls preload="none" data-poster="/hernandez_images/w/web_IMG_2055_poster-480.webp" playsinline aria-label="Colocación de bloques alrededor del fogón" data-i18n-aria-label="video.job2055Label" class="w-full h-full object-cover">
+              <video controls playsinline preload="none" data-poster="/hernandez_images/w/web_IMG_2055_poster-480.webp" playsinline aria-label="Colocación de bloques alrededor del fogón" data-i18n-aria-label="video.job2055Label" class="w-full h-full object-cover">
                 <source src="/hernandez_images/web_IMG_2055.mp4" type="video/mp4" />
                 <span data-i18n-key="video.fallback">Su navegador no puede reproducir este video.</span>
               </video>
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg>
-              </div>
+              <button class="library-play" type="button" hidden><svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle" /></svg></button>
             </div>
             <p class="video-meta"><time datetime="PT0M2S">0:02</time><span aria-hidden="true"> · </span><span data-i18n-key="video.job2055">Fogón</span></p>
           </div>
@@ -476,15 +470,15 @@
           </div>
           <div class="strip-track filmstrip-track" data-strip-track tabindex="0" role="region" aria-label="Fotos de nuestro trabajo" data-i18n-aria-label="strip.photos">
             <figure class="print print--static">
-              <img src="/hernandez_images/google-profile-2026-tree-climber-roofline.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-roofline-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-roofline-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-roofline.jpg 900w" sizes="232px" alt="Equipo de servicio de árboles trabajando cerca del techo de una casa en DeKalb County" data-i18n-alt="alt.print.roofline" width="900" height="1200" loading="lazy" decoding="async" />
+              <a href="/es/gallery/#photo-tree-climber-roofline" class="job-detail"><img src="/hernandez_images/google-profile-2026-tree-climber-roofline.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-roofline-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-roofline-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-roofline.jpg 900w" sizes="232px" alt="Equipo de servicio de árboles trabajando cerca del techo de una casa en DeKalb County" data-i18n-alt="alt.print.roofline" width="900" height="1200" loading="lazy" decoding="async" /></a>
               <figcaption><span data-i18n-key="gallery.card1.title">Trabajo de árboles cerca de casas</span><small data-i18n-key="gallery.card1.subtitle">Equipo del condado de DeKalb</small></figcaption>
             </figure>
             <figure class="print print--static">
-              <img src="/hernandez_images/google-profile-2026-branded-truck-trailers.jpg" srcset="/hernandez_images/w/google-profile-2026-branded-truck-trailers-480.webp 480w, /hernandez_images/w/google-profile-2026-branded-truck-trailers-800.webp 800w, /hernandez_images/google-profile-2026-branded-truck-trailers.jpg 1200w" sizes="232px" alt="Camioneta y remolques con la marca de Hernandez Landscape and Tree Service" data-i18n-alt="alt.print.truck" width="1400" height="1050" loading="lazy" decoding="async" />
+              <a href="/es/gallery/#photo-branded-truck-trailers" class="job-detail"><img src="/hernandez_images/google-profile-2026-branded-truck-trailers.jpg" srcset="/hernandez_images/w/google-profile-2026-branded-truck-trailers-480.webp 480w, /hernandez_images/w/google-profile-2026-branded-truck-trailers-800.webp 800w, /hernandez_images/google-profile-2026-branded-truck-trailers.jpg 1200w" sizes="232px" alt="Camioneta y remolques con la marca de Hernandez Landscape and Tree Service" data-i18n-alt="alt.print.truck" width="1400" height="1050" loading="lazy" decoding="async" /></a>
               <figcaption><span data-i18n-key="gallery.item.crew_equipment">Equipo identificado de la cuadrilla</span></figcaption>
             </figure>
             <figure class="print print--static">
-              <img src="/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-removal-cut-logs-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-removal-cut-logs-800.webp 800w, /hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg 900w" sizes="232px" alt="Troncos cortados después de un retiro seguro de árboles" data-i18n-alt="alt.print.logs" width="1050" height="1400" loading="lazy" decoding="async" />
+              <a href="/es/gallery/#photo-tree-removal-cut-logs" class="job-detail"><img src="/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-removal-cut-logs-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-removal-cut-logs-800.webp 800w, /hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg 900w" sizes="232px" alt="Troncos cortados después de un retiro seguro de árboles" data-i18n-alt="alt.print.logs" width="1050" height="1400" loading="lazy" decoding="async" /></a>
               <figcaption><span data-i18n-key="gallery.item.removal_cleanup">Troncos cortados en el sitio</span></figcaption>
             </figure>
             <p id="latest-uploads-empty" class="text-gray-500" data-i18n-key="gallery.placeholder">Aquí aparecerán más fotos de proyectos cuando se agreguen.</p>
@@ -1232,11 +1226,13 @@
       <svg class="icon icon-arrow-up" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-up" /></svg>
     </button>
 
-    <script src="/assets/js/i18n.js?v=20261212" defer></script>
-    <script src="/assets/js/main.js?v=20261211p" defer></script>
-    <script src="/assets/js/motion.js?v=20260927a" defer></script>
-    <script src="/assets/js/featured-projects.js?v=20261211" defer></script>
-    <script src="/assets/js/static-gallery.js?v=20260924w" defer></script>
+    <script src="/assets/js/i18n.js?v=20261212m" defer></script>
+    <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
+    <script src="/assets/js/main.js?v=20261212m" defer></script>
+    <script src="/assets/js/motion.js?v=20261212m" defer></script>
+    <script type="module" src="/assets/js/featured-projects.js?v=20261212m"></script>
+    <script src="/assets/js/project-video.js?v=20261212m" defer></script>
+    <script src="/assets/js/static-gallery.js?v=20261212m" defer></script>
 
     <script type="application/ld+json">
       {
@@ -1526,8 +1522,8 @@
       }
     </script>
   <script src="/assets/js/analytics.js?v=20261211" defer></script>
-  <script src="/assets/js/mobile-call-cta.js?v=20261211" defer></script>
+  <script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
   <script src="/assets/js/price-range-placeholder.js" defer></script>
-  <script src="/assets/js/rings.js?v=20261211p" defer></script>
+  <script src="/assets/js/rings.js?v=20261212m" defer></script>
   </body>
 </html>

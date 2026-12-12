@@ -29,7 +29,7 @@
         pointer-events: none;
         position: fixed;
         right: max(10px, env(safe-area-inset-right));
-        transform: translateY(calc(100% + 28px));
+        transform: translateY(12px);
         visibility: hidden;
         z-index: 1000;
       }
@@ -106,10 +106,14 @@
     @media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
       .mobile-call-cta {
         transition:
-          opacity 180ms ease,
-          transform 180ms ease,
-          visibility 180ms ease;
+          opacity 150ms ease-out,
+          transform 200ms var(--ease, ease-out),
+          visibility 150ms;
       }
+    }
+
+    body:has(#mobileMenuButton[aria-expanded="true"]) .mobile-call-cta {
+      display: none;
     }
 
     @media print {
@@ -212,14 +216,14 @@
       attributeFilter: ["lang"],
     });
 
-    const hero = document.querySelector(".site-hero, [data-weather-hero]");
+    const hero = document.querySelector(".site-hero, [data-weather-hero], .media-intro");
     // Round 4: the hero has its own Call (815) 501-1478 button on phones now.
     const heroCall = document.querySelector("[data-hero-call]");
     const quote =
       document.getElementById("quote") ||
       document.getElementById("instant-quote") ||
       document.getElementById("cotizacion");
-    const contactPanels = [...document.querySelectorAll(".service-cta, #emergency-dispatch")];
+    const contactPanels = [...document.querySelectorAll(".service-cta, #emergency-dispatch, .comparison-tool")];
     const footer = document.querySelector("footer");
     const mobileQuery = window.matchMedia("(max-width: 767px)");
     const shortLandscapeQuery = window.matchMedia(
@@ -234,6 +238,7 @@
       // the hero's call button (or the hero) is on screen, or still below it
       heroAhead: Boolean(heroCall || hero),
       conversion: { quote: false, footer: false },
+      playing: false,
       visibleContactPanels: new Set(),
     };
 
@@ -242,6 +247,7 @@
         mobileQuery.matches &&
         !shortLandscapeQuery.matches &&
         !state.heroAhead &&
+        !state.playing &&
         !state.conversion.quote &&
         state.visibleContactPanels.size === 0 &&
         !state.conversion.footer;
@@ -303,6 +309,17 @@
 
     mobileQuery.addEventListener?.("change", render);
     shortLandscapeQuery.addEventListener?.("change", render);
+    // Keep the bottom of the native video player free for seeking and captions.
+    const players = [...document.querySelectorAll("main video")];
+    function updatePlayback() {
+      state.playing = players.some((player) => !player.paused && !player.ended);
+      render();
+    }
+    for (const player of players) {
+      player.addEventListener("play", updatePlayback);
+      player.addEventListener("pause", updatePlayback);
+      player.addEventListener("ended", updatePlayback);
+    }
 
     bar.querySelector("[data-mobile-call-cta-call]")?.addEventListener("click", () => {
       if (typeof window.hlsTrack === "function") {

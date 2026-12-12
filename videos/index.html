@@ -11,9 +11,12 @@
     <meta property="og:title" content="Project Videos in DeKalb County | Hernandez Landscape">
     <meta property="og:description" content="Watch the Hernandez crew in action on DeKalb County landscaping, lawn care, cleanup, and tree service projects.">
     <meta property="og:image" content="https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-en-poster.jpg">
+    <meta property="og:image:width" content="720" />
+    <meta property="og:image:height" content="1280" />
     <meta property="og:image:alt" content="Hernandez Landscape crew promo: the branded truck and trailer with the headline Your lawn, handled.">
     <meta property="og:url" content="https://hernandezlandscapeservices.com/videos/">
     <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="es_US" />
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hernandez Landscape & Tree Service LLC">
 
@@ -38,14 +41,14 @@
     <meta name="theme-color" content="#153b2f">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20261211p">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m">
 
-    <link rel="stylesheet" href="/assets/css/gallery.css?v=20261211">
-    <link rel="stylesheet" href="/assets/css/video.css">
+    <link rel="stylesheet" href="/assets/css/gallery.css?v=20261212m">
+    <link rel="stylesheet" href="/assets/css/video.css?v=20261212m">
     <!-- Growth Rings: self-hosted fonts and icons, then the design layer -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/rings.css?v=20261211p" />
+    <link rel="stylesheet" href="/assets/css/rings.css?v=20261212m" />
 </head>
 <body class="bg-gray-50 media-page">
     <!-- @icons: scripts/icons.mjs (symbols this page uses; generated) -->
@@ -125,10 +128,10 @@
             <div class="video-filters" hidden>
                 <div role="group" aria-labelledby="video-filter-label">
                     <button type="button" data-filter="all" aria-pressed="true" data-i18n-key="video.filter.all">All videos</button>
-                    <button type="button" data-filter="tree-service" aria-pressed="false" data-i18n-key="video.filter.tree">Tree work</button>
-                    <button type="button" data-filter="landscaping" aria-pressed="false" data-i18n-key="video.filter.landscape">Landscaping</button>
-                    <button type="button" data-filter="lawn-care" aria-pressed="false" data-i18n-key="video.filter.lawn">Lawn care</button>
-                    <button type="button" data-filter="leaf-removal" aria-pressed="false" data-i18n-key="video.filter.leaves">Leaf removal</button>
+                    <button id="service-tree-service" type="button" data-filter="tree-service" aria-pressed="false" data-i18n-key="video.filter.tree">Tree work</button>
+                    <button id="service-landscaping" type="button" data-filter="landscaping" aria-pressed="false" data-i18n-key="video.filter.landscape">Landscaping</button>
+                    <button id="service-lawn-care" type="button" data-filter="lawn-care" aria-pressed="false" data-i18n-key="video.filter.lawn">Lawn care</button>
+                    <button id="service-leaf-removal" type="button" data-filter="leaf-removal" aria-pressed="false" data-i18n-key="video.filter.leaves">Leaf removal</button>
                 </div>
                 <p role="status" aria-live="polite" aria-atomic="true"></p>
             </div>
@@ -143,9 +146,7 @@
                             <track kind="captions" src="/hernandez_images/crew-promo-2026-en.vtt" srclang="en" label="English" default>
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Meet the Hernandez Landscape crew"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Meet the Hernandez Landscape crew</h3>
                     <p class="video-meta"><time datetime="PT37S">0:37</time><span aria-hidden="true"> · </span><a href="/lawn-care/">Lawn care</a><span aria-hidden="true"> · </span><span class="video-lang" lang="en">English</span></p>
@@ -158,9 +159,7 @@
                             <track kind="captions" src="/hernandez_images/crew-promo-2026-es.vtt" srclang="es" label="Español" default>
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Meet the crew in Spanish"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Meet the crew in Spanish</h3>
                     <p class="video-meta"><time datetime="PT37S">0:37</time><span aria-hidden="true"> · </span><a href="/lawn-care/">Lawn care</a><span aria-hidden="true"> · </span><span class="video-lang" lang="es">Español</span></p>
@@ -174,9 +173,7 @@
                             <track kind="captions" src="/hernandez_images/evergreen-removal-es.vtt" srclang="es" label="Español">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Climber taking down a tall evergreen"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/videos/evergreen-removal/">Climber taking down a tall evergreen<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT90S">1:30</time><span aria-hidden="true"> · </span><a href="/tree-removal/">Tree removal</a></p>
@@ -190,9 +187,7 @@
                             <track kind="captions" src="/hernandez_images/pine-stump-grinding-es.vtt" srclang="es" label="Español">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Grinding the stump of a tall evergreen"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/videos/pine-stump-grinding/">Grinding the stump of a tall evergreen<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT81S">1:21</time><span aria-hidden="true"> · </span><a href="/tree-trimming-stump-grinding/">Stump grinding</a></p>
@@ -206,9 +201,7 @@
                             <track kind="captions" src="/hernandez_images/stump-and-brush-cleanup-es.vtt" srclang="es" label="Español">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Stump grinding and brush cleanup"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/videos/stump-and-brush-cleanup/">Stump grinding and brush cleanup<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT39S">0:39</time><span aria-hidden="true"> · </span><a href="/tree-trimming-stump-grinding/">Stump grinding</a></p>
@@ -220,9 +213,7 @@
                             <source src="/hernandez_images/web_FD6C2970.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Stump grinding up close"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Stump grinding up close</h3>
                     <p class="video-meta"><time datetime="PT39S">0:39</time><span aria-hidden="true"> · </span><a href="/tree-trimming-stump-grinding/">Stump grinding</a></p>
@@ -234,9 +225,7 @@
                             <source src="/hernandez_images/web_IMG_3736.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Grinding a stump after tree removal"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Grinding a stump after tree removal</h3>
                     <p class="video-meta"><time datetime="PT62S">1:02</time><span aria-hidden="true"> · </span><a href="/tree-trimming-stump-grinding/">Stump grinding</a></p>
@@ -248,9 +237,7 @@
                             <source src="/hernandez_images/web_IMG_3730.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Grinding a stump along a fence"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Grinding a stump along a fence</h3>
                     <p class="video-meta"><time datetime="PT56S">0:56</time><span aria-hidden="true"> · </span><a href="/tree-trimming-stump-grinding/">Stump grinding</a></p>
@@ -262,9 +249,7 @@
                             <source src="/hernandez_images/web_IMG_6123.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Clearing trees and brush beside a house"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Clearing trees and brush beside a house</h3>
                     <p class="video-meta"><time datetime="PT73S">1:13</time><span aria-hidden="true"> · </span><a href="/tree-removal/">Tree removal</a></p>
@@ -276,9 +261,7 @@
                             <source src="/hernandez_images/web_IMG_6128.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play The yard after brush removal"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>The yard after brush removal</h3>
                     <p class="video-meta"><time datetime="PT68S">1:08</time><span aria-hidden="true"> · </span><a href="/tree-removal/">Tree removal</a></p>
@@ -290,9 +273,7 @@
                             <source src="/hernandez_images/stone-bed-refresh-reel.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Stone beds and clean borders"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/videos/stone-garden-beds/">Stone beds and clean borders<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT18S">0:18</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -304,9 +285,7 @@
                             <source src="/hernandez_images/landscape-cleanup-reel.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Clearing a planting bed by the garage"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/videos/garden-bed-cleanup/">Clearing a planting bed by the garage<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT18S">0:18</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -318,9 +297,7 @@
                             <source src="/hernandez_images/web_IMG_0434.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Backyard tour from the fire pit to the gate"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Backyard tour from the fire pit to the gate</h3>
                     <p class="video-meta"><time datetime="PT101S">1:41</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -332,9 +309,7 @@
                             <source src="/hernandez_images/web_IMG_1095.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Building a front garden wall"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Building a front garden wall</h3>
                     <p class="video-meta"><time datetime="PT27S">0:27</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -346,9 +321,7 @@
                             <source src="/hernandez_images/web_IMG_2055.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Fitting the blocks around a fire pit"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Fitting the blocks around a fire pit</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -360,9 +333,7 @@
                             <source src="/hernandez_images/web_IMG_1139.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Finished stone wall and red mulch"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Finished stone wall and red mulch</h3>
                     <p class="video-meta"><time datetime="PT61S">1:01</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -374,9 +345,7 @@
                             <source src="/hernandez_images/web_IMG_1229.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Cutting back overgrown shrubs"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Cutting back overgrown shrubs</h3>
                     <p class="video-meta"><time datetime="PT166S">2:46</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -388,9 +357,7 @@
                             <source src="/hernandez_images/web_IMG_1268.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Mulched beds along the fence"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Mulched beds along the fence</h3>
                     <p class="video-meta"><time datetime="PT157S">2:37</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -402,9 +369,7 @@
                             <source src="/hernandez_images/web_IMG_1425.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Mowing a shaded backyard"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Mowing a shaded backyard</h3>
                     <p class="video-meta"><time datetime="PT18S">0:18</time><span aria-hidden="true"> · </span><a href="/lawn-care/">Lawn care</a></p>
@@ -416,9 +381,7 @@
                             <source src="/hernandez_images/web_IMG_1464.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Trimming tall hedges beside a house"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Trimming tall hedges beside a house</h3>
                     <p class="video-meta"><time datetime="PT12S">0:12</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -430,9 +393,7 @@
                             <source src="/hernandez_images/web_IMG_1878.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play A stump grinder clearing the roots"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>A stump grinder clearing the roots</h3>
                     <p class="video-meta"><time datetime="PT29S">0:29</time><span aria-hidden="true"> · </span><a href="/tree-trimming-stump-grinding/">Stump grinding</a></p>
@@ -444,9 +405,7 @@
                             <source src="/hernandez_images/web_IMG_1953.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Mowing crew arriving with the trailer"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Mowing crew arriving with the trailer</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/lawn-care/">Lawn care</a></p>
@@ -458,9 +417,7 @@
                             <source src="/hernandez_images/web_IMG_2031.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Setting a stone border around a planting bed"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Setting a stone border around a planting bed</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -472,9 +429,7 @@
                             <source src="/hernandez_images/web_IMG_2046.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Original fire pit before the rebuild"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Original fire pit before the rebuild</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -486,9 +441,7 @@
                             <source src="/hernandez_images/web_IMG_2047.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Lifting old blocks from a tree ring"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Lifting old blocks from a tree ring</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -500,9 +453,7 @@
                             <source src="/hernandez_images/web_IMG_2048.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Preparing a circular base for the fire pit"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Preparing a circular base for the fire pit</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -514,9 +465,7 @@
                             <source src="/hernandez_images/web_IMG_2049.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Leveling the fire pit base"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Leveling the fire pit base</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -528,9 +477,7 @@
                             <source src="/hernandez_images/web_IMG_2050.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Laying the first ring of blocks"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Laying the first ring of blocks</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -542,9 +489,7 @@
                             <source src="/hernandez_images/web_IMG_2051.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Aligning the fire pit blocks"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Aligning the fire pit blocks</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -556,9 +501,7 @@
                             <source src="/hernandez_images/web_IMG_2052.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play A clean circular edge around a tree"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>A clean circular edge around a tree</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -570,9 +513,7 @@
                             <source src="/hernandez_images/web_IMG_2056.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Finished fire pit and metal insert"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Finished fire pit and metal insert</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -584,9 +525,7 @@
                             <source src="/hernandez_images/web_IMG_2109.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Planning a stepping stone layout"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Planning a stepping stone layout</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -598,9 +537,7 @@
                             <source src="/hernandez_images/web_IMG_2110.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play A closer look at the path stones"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>A closer look at the path stones</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -612,9 +549,7 @@
                             <source src="/hernandez_images/web_IMG_2111.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Gravel base for a curved walkway"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Gravel base for a curved walkway</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -626,9 +561,7 @@
                             <source src="/hernandez_images/web_IMG_2112.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Finished stone path with gravel joints"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Finished stone path with gravel joints</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -640,9 +573,7 @@
                             <source src="/hernandez_images/web_IMG_2125.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Laying pavers at the shed door"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Laying pavers at the shed door</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -654,9 +585,7 @@
                             <source src="/hernandez_images/web_IMG_2134.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Removing shrubs from a front garden"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Removing shrubs from a front garden</h3>
                     <p class="video-meta"><time datetime="PT61S">1:01</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -668,9 +597,7 @@
                             <source src="/hernandez_images/web_IMG_2136.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Fresh mulch and edging along the house"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Fresh mulch and edging along the house</h3>
                     <p class="video-meta"><time datetime="PT55S">0:55</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -682,9 +609,7 @@
                             <source src="/hernandez_images/web_IMG_2154.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Checking the level of the new pavers"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Checking the level of the new pavers</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -696,9 +621,7 @@
                             <source src="/hernandez_images/web_IMG_2155.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Completed paver entrance to the shed"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Completed paver entrance to the shed</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -710,9 +633,7 @@
                             <source src="/hernandez_images/web_IMG_2315.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Trimming branches above a garage"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Trimming branches above a garage</h3>
                     <p class="video-meta"><time datetime="PT60S">1:00</time><span aria-hidden="true"> · </span><a href="/tree-trimming-stump-grinding/">Tree trimming</a></p>
@@ -724,9 +645,7 @@
                             <source src="/hernandez_images/web_IMG_2395.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Clearing leaves beside a shed"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Clearing leaves beside a shed</h3>
                     <p class="video-meta"><time datetime="PT35S">0:35</time><span aria-hidden="true"> · </span><a href="/leaf-removal/">Leaf removal</a></p>
@@ -738,9 +657,7 @@
                             <source src="/hernandez_images/web_IMG_7968.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Black mulch along the foundation"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Black mulch along the foundation</h3>
                     <p class="video-meta"><time datetime="PT60S">1:00</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -752,9 +669,7 @@
                             <source src="/hernandez_images/web_IMG_8116.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Curved garden beds and shrubs"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Curved garden beds and shrubs</h3>
                     <p class="video-meta"><time datetime="PT142S">2:22</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -766,9 +681,7 @@
                             <source src="/hernandez_images/web_aaac6c86-62fc-4487-b257-cf0f870922c2.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Mowing an open lawn and around trees"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Mowing an open lawn and around trees</h3>
                     <p class="video-meta"><time datetime="PT141S">2:21</time><span aria-hidden="true"> · </span><a href="/lawn-care/">Lawn care</a></p>
@@ -780,9 +693,7 @@
                             <source src="/hernandez_images/web_IMG_3587.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Gathering leaves along the tree line"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Gathering leaves along the tree line</h3>
                     <p class="video-meta"><time datetime="PT106S">1:46</time><span aria-hidden="true"> · </span><a href="/leaf-removal/">Leaf removal</a></p>
@@ -794,9 +705,7 @@
                             <source src="/hernandez_images/web_IMG_3597.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play A walk around the beds before mulching"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>A walk around the beds before mulching</h3>
                     <p class="video-meta"><time datetime="PT132S">2:12</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -808,9 +717,7 @@
                             <source src="/hernandez_images/web_IMG_3611.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Play Finished mulch beds from porch to curb"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Finished mulch beds from porch to curb</h3>
                     <p class="video-meta"><time datetime="PT147S">2:27</time><span aria-hidden="true"> · </span><a href="/landscaping-design/">Landscaping</a></p>
@@ -1851,12 +1758,14 @@
     <!-- VIDEO-SCHEMA:GENERATED:END -->
 
     <!-- Scripts -->
-    <script src="/assets/js/i18n.js?v=20261211" defer></script>
-    <script src="/assets/js/video-gallery.js?v=20261211" defer></script>
-    <script src="/assets/js/main.js?v=20261211" defer></script>
+    <script src="/assets/js/i18n.js?v=20261212m" defer></script>
+    <script type="module" src="/assets/js/video-gallery.js?v=20261212m"></script>
+    <script src="/assets/js/project-video.js?v=20261212m" defer></script>
+    <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
+    <script src="/assets/js/main.js?v=20261212m" defer></script>
 
 <script src="/assets/js/analytics.js?v=20261211" defer></script>
-<script src="/assets/js/mobile-call-cta.js?v=20261211" defer></script>
-  <script src="/assets/js/rings.js?v=20260927a" defer></script>
+<script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
+  <script src="/assets/js/rings.js?v=20261212m" defer></script>
 </body>
 </html>

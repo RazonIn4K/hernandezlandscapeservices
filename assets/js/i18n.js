@@ -279,7 +279,7 @@
       "hero.bilingual": "Se habla español",
       "instant.button.calculate": "Check price range",
       "gallery.featured.story":
-        "<strong>Before and after</strong> — compare the yard photos using the slider.",
+        "Follow the edge of the house to see how the overgrown side yard looks after cleanup.",
       "instant.button.send": "Send Free Estimate Request",
       "instant.label.name": "Your Name",
       "instant.label.phone": "Mobile Number",
@@ -452,7 +452,7 @@
       "services.extra.heading": "Seasonal and exterior care",
       "services.tree.item2": "Tree removal",
       "gallery.heading": "Our work in DeKalb County",
-      "gallery.subheading": "Move the slider to compare the same yard before and after cleanup.",
+      "gallery.subheading": "See the same side yard before and after lawn cleanup.",
     },
     es: {
       // Growth Rings (2026-09-23)
@@ -804,7 +804,7 @@
         "Completamos el trabajo buscando su satisfacción",
 
       "gallery.heading": "Nuestro trabajo en el condado de DeKalb",
-      "gallery.subheading": "Mueva el control para comparar el mismo jardín antes y después de la limpieza.",
+      "gallery.subheading": "Vea el mismo jardín lateral antes y después de la limpieza.",
       "gallery.moreHeading": "Más de nuestro trabajo",
       "gallery.card1.title": "Trabajo de árboles cerca de casas",
       "gallery.card1.subtitle": "Equipo del condado de DeKalb",
@@ -861,9 +861,18 @@
       "gallery.featured.eyebrow": "Cuidado del césped",
       "gallery.featured.heading": "Antes y después de la limpieza",
       "gallery.featured.instructions":
-        "Arrastre el control o use las flechas del teclado para comparar las fotos de antes y después.",
+        "Toque la foto, arrastre el separador o use las flechas del teclado.",
       "gallery.featured.story":
-        "<strong>Antes y después</strong> — compare las fotos del jardín usando el control deslizante.",
+        "Fíjese en el pasto junto a la casa para ver cómo quedó el jardín después de la limpieza.",
+      "gallery.browse": "Ver fotos de proyectos",
+      "gallery.open": "Seleccione una foto para verla completa.",
+      "gallery.filter": "Filtrar fotos por servicio",
+      "gallery.all": "Todas las fotos",
+      "gallery.cleanup": "Limpieza del jardín",
+      "gallery.original": "Ver tamaño original",
+      "gallery.close": "Cerrar foto",
+      "gallery.prev": "Foto anterior",
+      "gallery.next": "Foto siguiente",
       "gallery.slider.value": "Divisor de comparación al {{value}}%",
       "gallery.slider.label": "Mostrar la foto del después",
       "nav.menuToggle": "Abrir o cerrar el menú móvil",

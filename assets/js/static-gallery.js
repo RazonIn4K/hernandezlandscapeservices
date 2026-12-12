@@ -27,6 +27,7 @@
     const staticImages = [
       // GALLERY-DATA:GENERATED:START
       {
+        photo: 'dec-tree-removal-stump',
         src: 'hernandez_images/job-2026-12-tree-removal-stump.jpg',
         srcset: 'hernandez_images/w/job-2026-12-tree-removal-stump-480.webp 480w, hernandez_images/w/job-2026-12-tree-removal-stump-800.webp 800w, hernandez_images/job-2026-12-tree-removal-stump.jpg 900w',
         width: 900,
@@ -35,6 +36,7 @@
         caption: 'Down to the stump: a crew member with the saw on what is left of the tree'
       },
       {
+        photo: 'retaining-wall-finished',
         src: 'hernandez_images/job-2026-11-retaining-wall-finished.jpg',
         srcset: 'hernandez_images/w/job-2026-11-retaining-wall-finished-480.webp 480w, hernandez_images/w/job-2026-11-retaining-wall-finished-800.webp 800w, hernandez_images/job-2026-11-retaining-wall-finished.jpg 900w',
         width: 900,
@@ -43,6 +45,7 @@
         caption: 'Rebuilt patio retaining wall with stepped end, cap blocks and a new paver landing'
       },
       {
+        photo: 'fire-pit-lawn-finish',
         src: 'hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg',
         srcset: 'hernandez_images/w/facebook-2026-fire-pit-lawn-finish-480.webp 480w, hernandez_images/w/facebook-2026-fire-pit-lawn-finish-800.webp 800w, hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg 900w',
         width: 900,
@@ -51,6 +54,7 @@
         caption: 'Finished lawn and fire pit area with clean edging and fresh turf'
       },
       {
+        photo: 'side-yard-lawn-finish',
         src: 'hernandez_images/facebook-2026-side-yard-lawn-finish.jpg',
         srcset: 'hernandez_images/w/facebook-2026-side-yard-lawn-finish-480.webp 480w, hernandez_images/w/facebook-2026-side-yard-lawn-finish-800.webp 800w, hernandez_images/facebook-2026-side-yard-lawn-finish.jpg 900w',
         width: 900,
@@ -59,6 +63,7 @@
         caption: 'Fresh side yard lawn finish after cleanup and landscape work'
       },
       {
+        photo: 'brush-pile-removal',
         src: 'hernandez_images/google-photos-2026-brush-pile-removal.webp',
         srcset: 'hernandez_images/w/google-photos-2026-brush-pile-removal-480.webp 480w, hernandez_images/google-photos-2026-brush-pile-removal.webp 655w',
         width: 655,
@@ -67,6 +72,7 @@
         caption: 'Brush pile and tree debris staged for removal after yard cleanup'
       },
       {
+        photo: 'woodpile-yard-cleanup',
         src: 'hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp',
         srcset: 'hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-480.webp 480w, hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-800.webp 800w, hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp 1164w',
         width: 1164,
@@ -75,6 +81,7 @@
         caption: 'Woodpile and overgrown yard area cleared during a cleanup project'
       },
       {
+        photo: 'backyard-lawn-finish',
         src: 'hernandez_images/google-photos-2026-backyard-lawn-finish.webp',
         srcset: 'hernandez_images/w/google-photos-2026-backyard-lawn-finish-480.webp 480w, hernandez_images/w/google-photos-2026-backyard-lawn-finish-800.webp 800w, hernandez_images/google-photos-2026-backyard-lawn-finish.webp 1164w',
         width: 1164,
@@ -83,6 +90,7 @@
         caption: 'Fresh backyard lawn finish with clean mowing around trees and planting beds'
       },
       {
+        photo: 'mulch-bed-edging',
         src: 'hernandez_images/google-profile-2024-mulch-bed-edging.jpg',
         srcset: 'hernandez_images/w/google-profile-2024-mulch-bed-edging-480.webp 480w, hernandez_images/w/google-profile-2024-mulch-bed-edging-800.webp 800w, hernandez_images/google-profile-2024-mulch-bed-edging.jpg 901w',
         width: 901,
@@ -91,6 +99,7 @@
         caption: 'Fresh mulch bed, stone edging, and planting cleanup around a DeKalb County home'
       },
       {
+        photo: 'branded-truck-trailers',
         src: 'hernandez_images/google-profile-2026-branded-truck-trailers.jpg',
         srcset: 'hernandez_images/w/google-profile-2026-branded-truck-trailers-480.webp 480w, hernandez_images/w/google-profile-2026-branded-truck-trailers-800.webp 800w, hernandez_images/google-profile-2026-branded-truck-trailers.jpg 1200w',
         width: 1200,
@@ -99,6 +108,7 @@
         caption: 'Branded Hernandez crew trucks and trailers ready for field work'
       },
       {
+        photo: 'tree-climber-canopy',
         src: 'hernandez_images/google-profile-2026-tree-climber-canopy.jpg',
         srcset: 'hernandez_images/w/google-profile-2026-tree-climber-canopy-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-canopy-800.webp 800w, hernandez_images/google-profile-2026-tree-climber-canopy.jpg 900w',
         width: 900,
@@ -107,6 +117,7 @@
         caption: 'Tree climbing and canopy work for safe trimming and removal'
       },
       {
+        photo: 'tree-removal-cut-logs',
         src: 'hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg',
         srcset: 'hernandez_images/w/google-profile-2026-tree-removal-cut-logs-480.webp 480w, hernandez_images/w/google-profile-2026-tree-removal-cut-logs-800.webp 800w, hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg 900w',
         width: 900,
@@ -115,6 +126,7 @@
         caption: 'Tree removal cleanup with cut logs handled on site'
       },
       {
+        photo: 'tree-climber-roofline',
         src: 'hernandez_images/google-profile-2026-tree-climber-roofline.jpg',
         srcset: 'hernandez_images/w/google-profile-2026-tree-climber-roofline-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-roofline-800.webp 800w, hernandez_images/google-profile-2026-tree-climber-roofline.jpg 900w',
         width: 900,
@@ -123,6 +135,7 @@
         caption: 'Careful tree work around homes, roofs, and yard structures'
       },
       {
+        photo: 'tree-climber-full-tree',
         src: 'hernandez_images/google-profile-2026-tree-climber-full-tree.jpg',
         srcset: 'hernandez_images/w/google-profile-2026-tree-climber-full-tree-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-full-tree-800.webp 800w, hernandez_images/google-profile-2026-tree-climber-full-tree.jpg 900w',
         width: 900,
@@ -131,6 +144,7 @@
         caption: 'Full-tree service work for mature residential trees'
       },
       {
+        photo: 'completed-yard-equipment',
         src: 'hernandez_images/google-profile-2026-completed-yard-equipment.jpg',
         srcset: 'hernandez_images/w/google-profile-2026-completed-yard-equipment-480.webp 480w, hernandez_images/w/google-profile-2026-completed-yard-equipment-800.webp 800w, hernandez_images/google-profile-2026-completed-yard-equipment.jpg 900w',
         width: 900,
@@ -163,6 +177,7 @@
         caption: 'Newly completed curb appeal upgrade with crisp mulch lines'
       },
       {
+        photo: 'img-0434-poster',
         src: 'hernandez_images/web_IMG_0434_poster.jpg',
         srcset: 'hernandez_images/w/web_IMG_0434_poster-480.webp 480w, hernandez_images/web_IMG_0434_poster.jpg 720w',
         width: 720,
@@ -171,6 +186,7 @@
         caption: 'Modern outdoor living space transformation'
       },
       {
+        photo: 'img-1953',
         src: 'hernandez_images/web_IMG_1953.webp',
         srcset: 'hernandez_images/w/web_IMG_1953-480.webp 480w, hernandez_images/web_IMG_1953.webp 640w',
         width: 640,
@@ -179,6 +195,7 @@
         caption: 'Expert tree care and safety maintenance'
       },
       {
+        photo: 'img-1464-poster',
         src: 'hernandez_images/web_IMG_1464_poster.jpg',
         srcset: 'hernandez_images/w/web_IMG_1464_poster-480.webp 480w, hernandez_images/web_IMG_1464_poster.jpg 540w',
         width: 540,
@@ -300,7 +317,12 @@
         // Prints are ~232px wide (clamp(216px, 64vw, 250px) minus the mount).
         applyImageMetadata(img, image, '232px');
 
-        slide.appendChild(img);
+        const link = document.createElement('a');
+        link.className = 'job-detail';
+        const library = document.documentElement.lang === 'es' ? '/es/gallery/' : '/gallery/';
+        link.href = image.photo ? library + '#photo-' + image.photo : rooted(image.src);
+        link.append(img);
+        slide.append(link);
         const caption = captionFor(image.src);
         if (caption) slide.appendChild(caption);
         latestTrack.appendChild(slide);

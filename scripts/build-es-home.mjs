@@ -10,6 +10,7 @@
 //
 // Edit index.html or i18n.js, then run `node scripts/build-es-home.mjs`.
 // `--check` fails if es/index.html is out of date (runs in test:ci).
+import { shareDimensions } from './image-size.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -54,6 +55,7 @@ const HEAD = `    <title>${TITLE}</title>
     <meta property="og:title" content="${TITLE}" />
     <meta property="og:description" content="${DESCRIPTION}" />
     <meta property="og:image" content="${SHARE_PHOTO}" />
+    ${shareDimensions(new URL(SHARE_PHOTO).pathname)}
     <meta property="og:image:alt" content="${SHARE_ALT}" />
     <meta property="og:url" content="${URL_ES}" />
     <meta property="og:type" content="website" />

@@ -10,11 +10,14 @@
     <meta property="og:title" content="Videos de jardinería y árboles en DeKalb | Hernandez">
     <meta property="og:description" content="Vea videos de trabajos en el condado de DeKalb. Explore el retiro de árboles, la trituración de tocones, el corte de césped y la instalación de adoquines.">
     <meta property="og:image" content="https://hernandezlandscapeservices.com/hernandez_images/crew-promo-2026-es-poster.jpg">
+    <meta property="og:image:width" content="720" />
+    <meta property="og:image:height" content="1280" />
     <meta property="og:image:alt" content="Camioneta y remolque de Hernandez Landscape junto al césped">
     <meta property="og:url" content="https://hernandezlandscapeservices.com/es/videos/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hernandez Landscape &amp; Tree Service LLC">
     <meta property="og:locale" content="es_US">
+    <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Videos de jardinería y árboles en DeKalb | Hernandez">
     <meta name="twitter:description" content="Vea videos de trabajos en el condado de DeKalb. Explore el retiro de árboles, la trituración de tocones, el corte de césped y la instalación de adoquines.">
@@ -34,14 +37,14 @@
     <meta name="theme-color" content="#153b2f">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20261211p">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m">
 
-    <link rel="stylesheet" href="/assets/css/gallery.css?v=20261211">
-    <link rel="stylesheet" href="/assets/css/video.css">
+    <link rel="stylesheet" href="/assets/css/gallery.css?v=20261212m">
+    <link rel="stylesheet" href="/assets/css/video.css?v=20261212m">
     <!-- Growth Rings: self-hosted fonts and icons, then the design layer -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/rings.css?v=20261211p" />
+    <link rel="stylesheet" href="/assets/css/rings.css?v=20261212m" />
 </head>
 <body class="bg-gray-50 media-page">
     <!-- @icons: scripts/icons.mjs (symbols this page uses; generated) -->
@@ -121,10 +124,10 @@
             <div class="video-filters" hidden>
                 <div role="group" aria-labelledby="video-filter-label">
                     <button type="button" data-filter="all" aria-pressed="true" data-i18n-key="video.filter.all">Todos los videos</button>
-                    <button type="button" data-filter="tree-service" aria-pressed="false" data-i18n-key="video.filter.tree">Árboles</button>
-                    <button type="button" data-filter="landscaping" aria-pressed="false" data-i18n-key="video.filter.landscape">Jardinería</button>
-                    <button type="button" data-filter="lawn-care" aria-pressed="false" data-i18n-key="video.filter.lawn">Césped</button>
-                    <button type="button" data-filter="leaf-removal" aria-pressed="false" data-i18n-key="video.filter.leaves">Recolección de hojas</button>
+                    <button id="service-tree-service" type="button" data-filter="tree-service" aria-pressed="false" data-i18n-key="video.filter.tree">Árboles</button>
+                    <button id="service-landscaping" type="button" data-filter="landscaping" aria-pressed="false" data-i18n-key="video.filter.landscape">Jardinería</button>
+                    <button id="service-lawn-care" type="button" data-filter="lawn-care" aria-pressed="false" data-i18n-key="video.filter.lawn">Césped</button>
+                    <button id="service-leaf-removal" type="button" data-filter="leaf-removal" aria-pressed="false" data-i18n-key="video.filter.leaves">Recolección de hojas</button>
                 </div>
                 <p role="status" aria-live="polite" aria-atomic="true"></p>
             </div>
@@ -139,9 +142,7 @@
                             <track kind="captions" src="/hernandez_images/crew-promo-2026-es.vtt" srclang="es" label="Español" default>
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Conozca al equipo de Hernandez Landscape"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Conozca al equipo de Hernandez Landscape</h3>
                     <p class="video-meta"><time datetime="PT37S">0:37</time><span aria-hidden="true"> · </span><a href="/es/lawn-care/">Cuidado del césped</a><span aria-hidden="true"> · </span><span class="video-lang" lang="es">Español</span></p>
@@ -154,9 +155,7 @@
                             <track kind="captions" src="/hernandez_images/crew-promo-2026-en.vtt" srclang="en" label="English" default>
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Conozca al equipo de Hernandez Landscape en inglés"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Conozca al equipo de Hernandez Landscape en inglés</h3>
                     <p class="video-meta"><time datetime="PT37S">0:37</time><span aria-hidden="true"> · </span><a href="/es/lawn-care/">Cuidado del césped</a><span aria-hidden="true"> · </span><span class="video-lang" lang="en">English</span></p>
@@ -170,9 +169,7 @@
                             <track kind="captions" src="/hernandez_images/evergreen-removal-es.vtt" srclang="es" label="Español" default>
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Retiro de un pino alto por secciones"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/es/videos/evergreen-removal/">Retiro de un pino alto por secciones<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT90S">1:30</time><span aria-hidden="true"> · </span><a href="/es/tree-removal/">Retiro de árboles</a></p>
@@ -186,9 +183,7 @@
                             <track kind="captions" src="/hernandez_images/pine-stump-grinding-es.vtt" srclang="es" label="Español" default>
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Trituración del tocón de un pino"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/es/videos/pine-stump-grinding/">Trituración del tocón de un pino<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT81S">1:21</time><span aria-hidden="true"> · </span><a href="/es/tree-trimming-stump-grinding/">Trituración de tocones</a></p>
@@ -202,9 +197,7 @@
                             <track kind="captions" src="/hernandez_images/stump-and-brush-cleanup-es.vtt" srclang="es" label="Español" default>
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Trituración del tocón y limpieza de ramas"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/es/videos/stump-and-brush-cleanup/">Trituración del tocón y limpieza de ramas<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT39S">0:39</time><span aria-hidden="true"> · </span><a href="/es/tree-trimming-stump-grinding/">Trituración de tocones</a></p>
@@ -216,9 +209,7 @@
                             <source src="/hernandez_images/web_FD6C2970.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Cómo se tritura un tocón de cerca"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Cómo se tritura un tocón de cerca</h3>
                     <p class="video-meta"><time datetime="PT39S">0:39</time><span aria-hidden="true"> · </span><a href="/es/tree-trimming-stump-grinding/">Trituración de tocones</a></p>
@@ -230,9 +221,7 @@
                             <source src="/hernandez_images/web_IMG_3736.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Trituración del tocón después de la tala"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Trituración del tocón después de la tala</h3>
                     <p class="video-meta"><time datetime="PT62S">1:02</time><span aria-hidden="true"> · </span><a href="/es/tree-trimming-stump-grinding/">Trituración de tocones</a></p>
@@ -244,9 +233,7 @@
                             <source src="/hernandez_images/web_IMG_3730.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Retiro de un tocón junto a la cerca"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Retiro de un tocón junto a la cerca</h3>
                     <p class="video-meta"><time datetime="PT56S">0:56</time><span aria-hidden="true"> · </span><a href="/es/tree-trimming-stump-grinding/">Trituración de tocones</a></p>
@@ -258,9 +245,7 @@
                             <source src="/hernandez_images/web_IMG_6123.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Retiro de árboles y maleza junto a una casa"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Retiro de árboles y maleza junto a una casa</h3>
                     <p class="video-meta"><time datetime="PT73S">1:13</time><span aria-hidden="true"> · </span><a href="/es/tree-removal/">Retiro de árboles</a></p>
@@ -272,9 +257,7 @@
                             <source src="/hernandez_images/web_IMG_6128.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir El patio después de retirar la maleza"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>El patio después de retirar la maleza</h3>
                     <p class="video-meta"><time datetime="PT68S">1:08</time><span aria-hidden="true"> · </span><a href="/es/tree-removal/">Retiro de árboles</a></p>
@@ -286,9 +269,7 @@
                             <source src="/hernandez_images/stone-bed-refresh-reel.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Jardineras de piedra con bordes definidos"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/es/videos/stone-garden-beds/">Jardineras de piedra con bordes definidos<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT18S">0:18</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -300,9 +281,7 @@
                             <source src="/hernandez_images/landscape-cleanup-reel.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Limpieza de una jardinera junto al garaje"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3><a href="/es/videos/garden-bed-cleanup/">Limpieza de una jardinera junto al garaje<svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></h3>
                     <p class="video-meta"><time datetime="PT18S">0:18</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -314,9 +293,7 @@
                             <source src="/hernandez_images/web_IMG_0434.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Recorrido del fogón a la entrada del patio"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Recorrido del fogón a la entrada del patio</h3>
                     <p class="video-meta"><time datetime="PT101S">1:41</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -328,9 +305,7 @@
                             <source src="/hernandez_images/web_IMG_1095.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Construcción de un muro en el jardín delantero"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Construcción de un muro en el jardín delantero</h3>
                     <p class="video-meta"><time datetime="PT27S">0:27</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -342,9 +317,7 @@
                             <source src="/hernandez_images/web_IMG_2055.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Colocación de bloques alrededor del fogón"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Colocación de bloques alrededor del fogón</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -356,9 +329,7 @@
                             <source src="/hernandez_images/web_IMG_1139.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Muro de piedra terminado con mantillo rojo"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Muro de piedra terminado con mantillo rojo</h3>
                     <p class="video-meta"><time datetime="PT61S">1:01</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -370,9 +341,7 @@
                             <source src="/hernandez_images/web_IMG_1229.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Recorte de arbustos crecidos"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Recorte de arbustos crecidos</h3>
                     <p class="video-meta"><time datetime="PT166S">2:46</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -384,9 +353,7 @@
                             <source src="/hernandez_images/web_IMG_1268.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Jardineras con mantillo junto a la cerca"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Jardineras con mantillo junto a la cerca</h3>
                     <p class="video-meta"><time datetime="PT157S">2:37</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -398,9 +365,7 @@
                             <source src="/hernandez_images/web_IMG_1425.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Corte de césped en un patio con sombra"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Corte de césped en un patio con sombra</h3>
                     <p class="video-meta"><time datetime="PT18S">0:18</time><span aria-hidden="true"> · </span><a href="/es/lawn-care/">Cuidado del césped</a></p>
@@ -412,9 +377,7 @@
                             <source src="/hernandez_images/web_IMG_1464.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Recorte de setos altos junto a una casa"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Recorte de setos altos junto a una casa</h3>
                     <p class="video-meta"><time datetime="PT12S">0:12</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -426,9 +389,7 @@
                             <source src="/hernandez_images/web_IMG_1878.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Trituración de raíces junto al tocón"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Trituración de raíces junto al tocón</h3>
                     <p class="video-meta"><time datetime="PT29S">0:29</time><span aria-hidden="true"> · </span><a href="/es/tree-trimming-stump-grinding/">Trituración de tocones</a></p>
@@ -440,9 +401,7 @@
                             <source src="/hernandez_images/web_IMG_1953.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Llegada del equipo de corte con el remolque"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Llegada del equipo de corte con el remolque</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/lawn-care/">Cuidado del césped</a></p>
@@ -454,9 +413,7 @@
                             <source src="/hernandez_images/web_IMG_2031.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Colocación de un borde de piedra en la jardinera"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Colocación de un borde de piedra en la jardinera</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -468,9 +425,7 @@
                             <source src="/hernandez_images/web_IMG_2046.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir El fogón antes de la renovación"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>El fogón antes de la renovación</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -482,9 +437,7 @@
                             <source src="/hernandez_images/web_IMG_2047.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Retiro del borde de bloques de un árbol"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Retiro del borde de bloques de un árbol</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -496,9 +449,7 @@
                             <source src="/hernandez_images/web_IMG_2048.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Preparación de la base circular del fogón"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Preparación de la base circular del fogón</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -510,9 +461,7 @@
                             <source src="/hernandez_images/web_IMG_2049.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Nivelación de la base del fogón"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Nivelación de la base del fogón</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -524,9 +473,7 @@
                             <source src="/hernandez_images/web_IMG_2050.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Colocación del primer círculo de bloques"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Colocación del primer círculo de bloques</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -538,9 +485,7 @@
                             <source src="/hernandez_images/web_IMG_2051.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Alineación de los bloques del fogón"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Alineación de los bloques del fogón</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -552,9 +497,7 @@
                             <source src="/hernandez_images/web_IMG_2052.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Borde circular alrededor de un árbol"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Borde circular alrededor de un árbol</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -566,9 +509,7 @@
                             <source src="/hernandez_images/web_IMG_2056.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Fogón terminado con aro de metal"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Fogón terminado con aro de metal</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -580,9 +521,7 @@
                             <source src="/hernandez_images/web_IMG_2109.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Distribución de las piedras del sendero"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Distribución de las piedras del sendero</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -594,9 +533,7 @@
                             <source src="/hernandez_images/web_IMG_2110.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Detalle de las piedras del sendero"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Detalle de las piedras del sendero</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -608,9 +545,7 @@
                             <source src="/hernandez_images/web_IMG_2111.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Base de grava para un sendero curvo"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Base de grava para un sendero curvo</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -622,9 +557,7 @@
                             <source src="/hernandez_images/web_IMG_2112.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Sendero de piedra con juntas de grava"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Sendero de piedra con juntas de grava</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -636,9 +569,7 @@
                             <source src="/hernandez_images/web_IMG_2125.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Instalación de adoquines frente al cobertizo"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Instalación de adoquines frente al cobertizo</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -650,9 +581,7 @@
                             <source src="/hernandez_images/web_IMG_2134.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Retiro de arbustos en el jardín delantero"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Retiro de arbustos en el jardín delantero</h3>
                     <p class="video-meta"><time datetime="PT61S">1:01</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -664,9 +593,7 @@
                             <source src="/hernandez_images/web_IMG_2136.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Mantillo nuevo y bordes junto a la casa"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Mantillo nuevo y bordes junto a la casa</h3>
                     <p class="video-meta"><time datetime="PT55S">0:55</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -678,9 +605,7 @@
                             <source src="/hernandez_images/web_IMG_2154.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Revisión del nivel de los adoquines"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Revisión del nivel de los adoquines</h3>
                     <p class="video-meta"><time datetime="PT2S">0:02</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -692,9 +617,7 @@
                             <source src="/hernandez_images/web_IMG_2155.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Entrada adoquinada del cobertizo terminada"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Entrada adoquinada del cobertizo terminada</h3>
                     <p class="video-meta"><time datetime="PT3S">0:03</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -706,9 +629,7 @@
                             <source src="/hernandez_images/web_IMG_2315.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Poda de ramas sobre un garaje"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Poda de ramas sobre un garaje</h3>
                     <p class="video-meta"><time datetime="PT60S">1:00</time><span aria-hidden="true"> · </span><a href="/es/tree-trimming-stump-grinding/">Poda de árboles</a></p>
@@ -720,9 +641,7 @@
                             <source src="/hernandez_images/web_IMG_2395.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Limpieza de hojas junto al cobertizo"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Limpieza de hojas junto al cobertizo</h3>
                     <p class="video-meta"><time datetime="PT35S">0:35</time><span aria-hidden="true"> · </span><a href="/es/leaf-removal/">Recolección de hojas</a></p>
@@ -734,9 +653,7 @@
                             <source src="/hernandez_images/web_IMG_7968.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Mantillo negro alrededor de la casa"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Mantillo negro alrededor de la casa</h3>
                     <p class="video-meta"><time datetime="PT60S">1:00</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -748,9 +665,7 @@
                             <source src="/hernandez_images/web_IMG_8116.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Jardineras curvas y arbustos"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Jardineras curvas y arbustos</h3>
                     <p class="video-meta"><time datetime="PT142S">2:22</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -762,9 +677,7 @@
                             <source src="/hernandez_images/web_aaac6c86-62fc-4487-b257-cf0f870922c2.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Corte de césped en áreas abiertas y entre árboles"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Corte de césped en áreas abiertas y entre árboles</h3>
                     <p class="video-meta"><time datetime="PT141S">2:21</time><span aria-hidden="true"> · </span><a href="/es/lawn-care/">Cuidado del césped</a></p>
@@ -776,9 +689,7 @@
                             <source src="/hernandez_images/web_IMG_3587.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Recolección de hojas a lo largo de los árboles"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Recolección de hojas a lo largo de los árboles</h3>
                     <p class="video-meta"><time datetime="PT106S">1:46</time><span aria-hidden="true"> · </span><a href="/es/leaf-removal/">Recolección de hojas</a></p>
@@ -790,9 +701,7 @@
                             <source src="/hernandez_images/web_IMG_3597.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Recorrido por las jardineras antes de poner mantillo"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Recorrido por las jardineras antes de poner mantillo</h3>
                     <p class="video-meta"><time datetime="PT132S">2:12</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -804,9 +713,7 @@
                             <source src="/hernandez_images/web_IMG_3611.mp4" type="video/mp4">
                             Su navegador no puede reproducir este video.
                         </video>
-                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">
-                            <svg class="icon icon-play-circle text-white text-5xl opacity-80" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg>
-                        </div>
+                        <button class="library-play" type="button" hidden aria-label="Reproducir Jardineras con mantillo desde el porche hasta la calle"><svg class="icon icon-play-circle" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-play-circle"/></svg></button>
                     </div>
                     <h3>Jardineras con mantillo desde el porche hasta la calle</h3>
                     <p class="video-meta"><time datetime="PT147S">2:27</time><span aria-hidden="true"> · </span><a href="/es/landscaping-design/">Jardinería</a></p>
@@ -1845,12 +1752,14 @@
     <!-- VIDEO-SCHEMA:GENERATED:END -->
 
     <!-- Scripts -->
-    <script src="/assets/js/i18n.js?v=20261211" defer></script>
-    <script src="/assets/js/video-gallery.js?v=20261211" defer></script>
-    <script src="/assets/js/main.js?v=20261211" defer></script>
+    <script src="/assets/js/i18n.js?v=20261212m" defer></script>
+    <script type="module" src="/assets/js/video-gallery.js?v=20261212m"></script>
+    <script src="/assets/js/project-video.js?v=20261212m" defer></script>
+    <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
+    <script src="/assets/js/main.js?v=20261212m" defer></script>
 
 <script src="/assets/js/analytics.js?v=20261211" defer></script>
-<script src="/assets/js/mobile-call-cta.js?v=20261211" defer></script>
-  <script src="/assets/js/rings.js?v=20260927a" defer></script>
+<script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
+  <script src="/assets/js/rings.js?v=20261212m" defer></script>
 </body>
 </html>

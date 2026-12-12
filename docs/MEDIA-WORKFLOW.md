@@ -28,10 +28,14 @@ regenerates all the places that media appears, so the pages never drift apart.
    - For an alternate encoding of a photo already in public use, keep
      `alternateOf` set to the published item's ID and omit it from the
      surface lists so visitors see the photo once.
-   - Optional per-surface fields: `gallery` (`title`, optional `titleKey`
-     i18n key for the EN/ES toggle, optional `alt` override for the gallery
-     page) and `sitemap` (`description`, `descriptionEs` and a verified
-     `publicationDate` for videos). Use the earliest confirmed public release
+   - For gallery photos, set `size` to the original width and height in pixels,
+     add the relevant `tags`, and enter `gallery.title` in English. Give
+     `gallery.titleKey` a Spanish translation in `assets/js/i18n.js`.
+     Add an accurate description in both languages at `gallery.note.<id>`,
+     replacing the ID's hyphens with underscores. The captions, alternative
+     text and image metadata use those translations.
+   - Give each video a `sitemap` entry with `description`, `descriptionEs`
+     and a verified `publicationDate`. Use the earliest confirmed public release
      of that clip, with the UTC offset. Keep evidence from the successful
      deployment. A later re-encode keeps the original publication date.
    - For a dedicated project page, use the `watch` object on `video-6348` as
@@ -46,7 +50,10 @@ regenerates all the places that media appears, so the pages never drift apart.
      by playing each track alongside the original sound.
    - Add the item's `id` to the `surfaces` lists where it should appear
      (ordered; first entry renders first):
-     - `galleryPage` → photo cards on `gallery/index.html`
+     - `galleryPage` → photo cards and image structured data in both galleries.
+       Keep published IDs stable so links like `/es/gallery/#photo-dec-tree-removal-stump`
+       continue to open the full image. The service filters use `tree-service`,
+       `landscaping`, `lawn-care` and `cleanup`. A photo can match several filters.
      - `homeGallery` → `staticImages` in `assets/js/static-gallery.js`
        (the homepage "Latest Uploads" carousel shows the first 6)
      - `videosPage` → video cards on `videos/index.html`

@@ -15,21 +15,15 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#153b2f" />
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20260519" />
-    <link rel="stylesheet" href="assets/css/pricing.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m" />
+    <link rel="stylesheet" href="assets/css/pricing.css?v=20261212m" />
     <link rel="stylesheet" href="/assets/css/storm.css?v=20260923" />
   </head>
-  <body>
-    <div class="container">
-      <div style="margin-bottom: 2rem;">
-        <a href="/" style="color: #16a34a; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 0.5rem;">
-                <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
-            </svg>
-            Back to Home
-        </a>
-      </div>
-
+  <body class="support-page">
+    <header class="support-top">
+      <a class="support-brand" href="/">
+        <img alt="" width="56" height="44" src="/hernandez_images/w/hernandez-logo.webp" />Hernandez Landscape
+      </a>
       <div class="language-toggle">
         <button
           type="button"
@@ -49,14 +43,12 @@
         </button>
       </div>
 
-      <div class="updated-notice" data-lang-content="en">
-        ✅ UPDATED PRICING - Industry-aligned rates for static site maintenance
-      </div>
-      <div class="updated-notice hidden" data-lang-content="es">
-        ✅ PRECIOS ACTUALIZADOS - Tarifas alineadas con la industria para
-        mantenimiento de sitios estáticos
-      </div>
-
+    </header>
+    <main class="plans">
+      <p class="field-label">
+        <span data-lang-content="en">Plan comparison</span>
+        <span class="hidden" data-lang-content="es">Comparación de planes</span>
+      </p>
       <h1>
         <span data-lang-content="en">Website Care & Maintenance Plans</span>
         <span class="hidden" data-lang-content="es">
@@ -65,40 +57,26 @@
       </h1>
 
       <p class="subtitle" data-lang-content="en">
-        Professional maintenance for hernandezlandscapeservices.com
+        Compare support options for hernandezlandscapeservices.com. Choose a billing schedule below your plan to open Stripe.
       </p>
       <p class="subtitle hidden" data-lang-content="es">
-        Mantenimiento profesional para hernandezlandscapeservices.com
+        Compare las opciones para hernandezlandscapeservices.com. Elija la frecuencia de pago de su plan para continuar a Stripe.
       </p>
 
-      <!-- Oil Change Analogy Box -->
-      <div style="background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;" data-lang-content="en">
-        <p style="font-size: 1.1rem; color: #166534; text-align: center; margin: 0;">
-          <strong>🔧 Think of it like equipment maintenance:</strong><br>
-          <span style="font-size: 0.95rem;">Your website needs regular "oil changes" to stay running. Skip them, and small problems become expensive repairs.</span>
-        </p>
-      </div>
-      <div style="background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;" class="hidden" data-lang-content="es">
-        <p style="font-size: 1.1rem; color: #166534; text-align: center; margin: 0;">
-          <strong>🔧 Piénsalo como mantenimiento de equipo:</strong><br>
-          <span style="font-size: 0.95rem;">Tu sitio web necesita "cambios de aceite" regulares. Si los ignoras, los problemas pequeños se vuelven reparaciones caras.</span>
-        </p>
-      </div>
-
-      <div class="pricing-grid grid gap-8 mt-10">
+      <div class="pricing-grid">
         <!-- Keep-Lights-On Plan - English -->
         <article class="plan-card" data-lang-content="en">
-          <h3 class="text-xl font-semibold">Keep-Lights-On</h3>
+          <h2>Keep-Lights-On</h2>
           <p class="text-sm text-gray-600 mb-2">
             Renewals, SSL, uptime alerts.
           </p>
-          <p style="background: #fef3c7; padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; color: #92400e; margin-bottom: 1rem;">
+          <p class="plan-audience">
             <strong>Best for:</strong> Staying online + protected (like truck registration + basic safety checks)
           </p>
           <ul class="space-y-2 text-sm text-gray-700">
-            <li>✅ Domain & SSL renewals handled</li>
-            <li>✅ Emergency security patches</li>
-            <li>✅ 24h response for outages</li>
+            <li>Domain & SSL renewals handled</li>
+            <li>Emergency security patches</li>
+            <li>24h response for outages</li>
           </ul>
           <div class="mt-6 space-y-2">
             <a
@@ -126,17 +104,17 @@
 
         <!-- Keep-Lights-On Plan - Spanish -->
         <article class="plan-card hidden" data-lang-content="es">
-          <h3 class="text-xl font-semibold">Plan Básico</h3>
+          <h2>Plan Básico</h2>
           <p class="text-sm text-gray-600 mb-2">
             Renovaciones, SSL, alertas de tiempo de actividad.
           </p>
-          <p style="background: #fef3c7; padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; color: #92400e; margin-bottom: 1rem;">
+          <p class="plan-audience">
             <strong>Ideal para:</strong> Mantener el sitio en línea + protegido (como registro de la troca + inspección básica)
           </p>
           <ul class="space-y-2 text-sm text-gray-700">
-            <li>✅ Renovaciones de dominio y SSL gestionadas</li>
-            <li>✅ Parches de seguridad de emergencia</li>
-            <li>✅ Respuesta de 24h para interrupciones</li>
+            <li>Renovaciones de dominio y SSL gestionadas</li>
+            <li>Parches de seguridad de emergencia</li>
+            <li>Respuesta de 24h para interrupciones</li>
           </ul>
           <div class="mt-6 space-y-2">
             <a
@@ -164,18 +142,18 @@
 
         <!-- Basic Care Plan - English -->
         <article class="plan-card" data-lang-content="en">
-          <h3 class="text-xl font-semibold">Basic Care</h3>
+          <h2>Basic Care</h2>
           <p class="text-sm text-gray-600 mb-2">
             Quarterly updates + content edits.
           </p>
-          <p style="background: #dbeafe; padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; color: #1e40af; margin-bottom: 1rem;">
+          <p class="plan-audience">
             <strong>Best for:</strong> Keeping photos/services fresh every quarter (like scheduled oil changes)
           </p>
           <ul class="space-y-2 text-sm text-gray-700">
-            <li>✅ Everything in Keep-Lights-On</li>
-            <li>✅ Quarterly content refresh (English/Spanish)</li>
-            <li>✅ Photo gallery updates & new uploads</li>
-            <li>✅ New logo? New service? We update it.</li>
+            <li>Everything in Keep-Lights-On</li>
+            <li>Quarterly content refresh (English/Spanish)</li>
+            <li>Photo gallery updates & new uploads</li>
+            <li>New logo? New service? We update it.</li>
           </ul>
           <div class="mt-6 space-y-2">
             <a
@@ -203,18 +181,18 @@
 
         <!-- Basic Care Plan - Spanish -->
         <article class="plan-card hidden" data-lang-content="es">
-          <h3 class="text-xl font-semibold">Plan Estándar</h3>
+          <h2>Plan Estándar</h2>
           <p class="text-sm text-gray-600 mb-2">
             Actualizaciones trimestrales + ediciones de contenido.
           </p>
-          <p style="background: #dbeafe; padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; color: #1e40af; margin-bottom: 1rem;">
+          <p class="plan-audience">
             <strong>Ideal para:</strong> Mantener fotos/servicios frescos cada trimestre (como cambios de aceite programados)
           </p>
           <ul class="space-y-2 text-sm text-gray-700">
-            <li>✅ Todo lo del Plan Básico</li>
-            <li>✅ Actualización de contenido trimestral (Inglés/Español)</li>
-            <li>✅ Actualizaciones de galería de fotos</li>
-            <li>✅ ¿Nuevo logo? ¿Nuevo servicio? Lo actualizamos.</li>
+            <li>Todo lo del Plan Básico</li>
+            <li>Actualización de contenido trimestral (Inglés/Español)</li>
+            <li>Actualizaciones de galería de fotos</li>
+            <li>¿Nuevo logo? ¿Nuevo servicio? Lo actualizamos.</li>
           </ul>
           <div class="mt-6 space-y-2">
             <a
@@ -241,24 +219,23 @@
         </article>
 
         <!-- Full Care Plan - English -->
-        <article class="plan-card" data-lang-content="en" style="border: 2px solid #22c55e;">
-          <div style="background: #22c55e; color: white; text-align: center; padding: 0.25rem; margin: -1.75rem -1.75rem 1rem -1.75rem; border-radius: 0.875rem 0.875rem 0 0; font-size: 0.8rem; font-weight: 600;">⭐ MOST POPULAR</div>
-          <h3 class="text-xl font-semibold">Full Care</h3>
+        <article class="plan-card" data-lang-content="en">
+          <h2>Full Care</h2>
           <p class="text-sm text-gray-600 mb-2">
             Unlimited edits + quarterly strategy.
           </p>
-          <p style="background: #dcfce7; padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; color: #166534; margin-bottom: 1rem;">
+          <p class="plan-audience">
             <strong>Best for:</strong> Fast changes + improving visibility (like having a mechanic on-call)
           </p>
           <ul class="space-y-2 text-sm text-gray-700">
-            <li>✅ Everything in Basic Care</li>
+            <li>Everything in Basic Care</li>
             <li>
-              <strong>🛡️ Scam Protection:</strong> Blocks fake "out of country" leads
+              <strong>Scam Protection:</strong> Blocks fake "out of country" leads
             </li>
-            <li><strong>🚛 Route Policy:</strong> Shows your minimums so you don't waste gas</li>
-            <li><strong>📸 Photo Workflow:</strong> WhatsApp us photos → we upload them</li>
-            <li>📊 Analytics reporting & SEO tuning</li>
-            <li>📞 Quarterly growth strategy call</li>
+            <li><strong>Route Policy:</strong> Shows your minimums so you don't waste gas</li>
+            <li><strong>Photo Workflow:</strong> WhatsApp us photos → we upload them</li>
+            <li>Analytics reporting & SEO tuning</li>
+            <li>Quarterly growth strategy call</li>
           </ul>
           <div class="mt-6 space-y-2">
             <a
@@ -285,26 +262,25 @@
         </article>
 
         <!-- Full Care Plan - Spanish -->
-        <article class="plan-card hidden" data-lang-content="es" style="border: 2px solid #22c55e;">
-          <div style="background: #22c55e; color: white; text-align: center; padding: 0.25rem; margin: -1.75rem -1.75rem 1rem -1.75rem; border-radius: 0.875rem 0.875rem 0 0; font-size: 0.8rem; font-weight: 600;">⭐ MÁS POPULAR</div>
-          <h3 class="text-xl font-semibold">Plan Premium</h3>
+        <article class="plan-card hidden" data-lang-content="es">
+          <h2>Plan Premium</h2>
           <p class="text-sm text-gray-600 mb-2">
             Ediciones ilimitadas + estrategia trimestral.
           </p>
-          <p style="background: #dcfce7; padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; color: #166534; margin-bottom: 1rem;">
+          <p class="plan-audience">
             <strong>Ideal para:</strong> Cambios rápidos + mejorar visibilidad (como tener mecánico de guardia)
           </p>
           <ul class="space-y-2 text-sm text-gray-700">
-            <li>✅ Todo lo del Plan Estándar</li>
+            <li>Todo lo del Plan Estándar</li>
             <li>
-              <strong>🛡️ Protección Anti-Estafas:</strong> Bloquea leads falsos tipo "estoy fuera del país"
+              <strong>Protección Anti-Estafas:</strong> Bloquea leads falsos tipo "estoy fuera del país"
             </li>
             <li>
-              <strong>🚛 Política de Ruta:</strong> Muestra tus mínimos para no perder gasolina
+              <strong>Política de Ruta:</strong> Muestra tus mínimos para no perder gasolina
             </li>
-            <li><strong>📸 Flujo de Fotos:</strong> Nos mandas por WhatsApp → nosotros las subimos</li>
-            <li>📊 Reportes de análisis y ajuste de SEO</li>
-            <li>📞 Llamada de estrategia de crecimiento trimestral</li>
+            <li><strong>Flujo de Fotos:</strong> Nos mandas por WhatsApp → nosotros las subimos</li>
+            <li>Reportes de análisis y ajuste de SEO</li>
+            <li>Llamada de estrategia de crecimiento trimestral</li>
           </ul>
           <div class="mt-6 space-y-2">
             <a
@@ -351,7 +327,7 @@
           plan en cualquier momento.
         </p>
       </footer>
-    </div>
+    </main>
 
     <script>
       (function () {
@@ -359,7 +335,12 @@
 
         const STORAGE_KEY = "pricingLanguage";
         const langButtons = document.querySelectorAll(".lang-btn");
-        const savedLang = localStorage.getItem(STORAGE_KEY) || "en";
+        let savedLang = "en";
+        try {
+          if (localStorage.getItem(STORAGE_KEY) === "es") savedLang = "es";
+        } catch {
+          // Language controls also work without persistent storage.
+        }
 
         function switchLanguage(lang) {
           // Update content visibility
@@ -384,6 +365,7 @@
 
           // Update page lang attribute
           document.documentElement.setAttribute("lang", lang);
+          document.querySelector(".support-brand").href = lang === "es" ? "/es/" : "/";
         }
 
         // Set up click handlers
@@ -398,7 +380,6 @@
       })();
     </script>
   <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/mobile-call-cta.js?v=20261028nav" defer></script>
-  <script src="/assets/js/rings.js?v=20260927a" defer></script>
+  <script src="/assets/js/rings.js?v=20261212m" defer></script>
   </body>
 </html>

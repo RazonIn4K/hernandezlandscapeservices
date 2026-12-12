@@ -18,149 +18,12 @@
             color: #fff;
             font-weight: 700;
             transform: translateY(calc(-100% - 1rem));
-            transition: transform 0.15s ease;
         }
 
         .skip-link:focus {
             transform: translateY(0);
             outline: 3px solid #facc15;
             outline-offset: 2px;
-        }
-        
-        /* Before/After Slider Styles */
-        .before-after-container {
-            position: relative;
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            overflow: hidden;
-            border-radius: 0.5rem;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-        .before-after-slider {
-            position: relative;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 3;
-            min-height: 260px;
-            max-height: 560px;
-        }
-        @media (max-width: 768px) {
-            .before-after-slider {
-                aspect-ratio: 5 / 4;
-                min-height: 220px;
-            }
-        }
-        .before-after-slider img {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover;
-        }
-        .after-image {
-            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
-        }
-        .slider-handle {
-            position: absolute;
-            top: 0; left: 50%; width: 4px; height: 100%;
-            background: white;
-            cursor: ew-resize;
-            transform: translateX(-50%);
-            z-index: 10;
-            touch-action: none;
-        }
-
-        .slider-handle:focus-visible {
-            outline: 3px solid #166534;
-            outline-offset: 4px;
-        }
-        .slider-handle::before {
-            content: '\2194'; /* Horizontal arrows remain visible without an icon font. */
-            font-family: Arial, sans-serif;
-            font-size: 24px;
-            color: #22c55e;
-            position: absolute;
-            top: 50%; left: 50%;
-            width: 40px; height: 40px;
-            background: white;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-
-        /* Gallery cards keep their context visible at every input size. */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            padding: 1rem 0;
-        }
-
-        .gallery-item {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            border-radius: 1rem;
-            background: #fff;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        .gallery-photo {
-            aspect-ratio: 4 / 3;
-            overflow: hidden;
-        }
-
-        .gallery-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.35s ease;
-        }
-
-        .gallery-item:hover .gallery-photo img {
-            transform: scale(1.04);
-        }
-
-        .gallery-caption {
-            flex: 1;
-            min-height: 10.5rem;
-            padding: 1.1rem 1.25rem 1.35rem;
-        }
-
-        .gallery-caption h3 {
-            color: #153b2f;
-            font-family: var(--body, "Public Sans", system-ui, sans-serif);
-            font-size: 1.08rem;
-            font-weight: 800;
-            line-height: 1.3;
-        }
-
-        .gallery-caption p {
-            margin-top: 0.55rem;
-            color: #425466;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .skip-link,
-            .gallery-item,
-            .gallery-item img,
-            .gallery-overlay,
-            .gallery-overlay h3 {
-                transition: none;
-            }
-
-            .gallery-item:hover,
-            .gallery-item:hover img {
-                transform: none;
-            }
         }
 
         /* Nav specific */
@@ -212,17 +75,5 @@
             section h2:not(.sr-only) {
                 font-size: clamp(1.65rem, 8vw, 2rem) !important;
                 line-height: 1.12 !important;
-            }
-
-            .before-after-slider {
-                min-height: 200px;
-            }
-
-            .gallery-overlay {
-                padding: 1rem;
-            }
-
-            .gallery-overlay h3 {
-                font-size: 1rem;
             }
         }

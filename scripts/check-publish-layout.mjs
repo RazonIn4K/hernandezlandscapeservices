@@ -18,6 +18,7 @@ const OUT_DIR = path.join(ROOT, 'test-results', 'publish-layout-sweep');
 
 const EXTRA_ROUTES = [
   '/',
+  '/404.html',
   '/card.html',
   '/pricing.html',
   '/pay/success.html',
@@ -58,9 +59,12 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.mp4': 'video/mp4',
   '.png': 'image/png',
+  '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.xml': 'application/xml; charset=utf-8',
 };
 

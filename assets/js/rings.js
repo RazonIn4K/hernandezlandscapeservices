@@ -21,7 +21,7 @@
 
   var root = document.documentElement;
   root.classList.add('js-rings');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var lang = function () { return window.siteI18n && window.siteI18n.getLanguage ? window.siteI18n.getLanguage() : (root.lang === 'es' ? 'es' : 'en'); };
@@ -53,10 +53,18 @@
     var centerMonth = $('[data-ring-month]', ring);
     var disc = $('.season-ring-disc', ring);
     var current = chicagoMonth();
+    var rotation = current;
+    var planner = ring.closest('.year-yard');
+    var monthFeedback;
 
-    function select(month, focus) {
+    function select(month, focus, pointer) {
+      // Keep December and January one step apart, including mid-transition reversals.
+      var delta = month - current;
+      rotation += delta > 6 ? delta - 12 : delta < -6 ? delta + 12 : delta;
       current = (month + 12) % 12;
       var season = seasonOf(current);
+      var animate = pointer && !motion.matches;
+      planner.classList.toggle('month-pointer', Boolean(animate));
       buttons.forEach(function (btn, i) {
         var on = i === current;
         btn.setAttribute('aria-checked', String(on));
@@ -68,11 +76,18 @@
       var panel = $('[data-season-panel="' + season + '"]');
       if (centerSeason && panel) centerSeason.textContent = ($('[data-season-name]', panel) || panel).textContent.trim();
       if (centerMonth) centerMonth.textContent = buttons[current].getAttribute('aria-label');
-      if (disc && !reduce) disc.style.transform = 'rotate(' + (-current * 30) + 'deg)';
-      buttons.forEach(function (btn, i) { btn.style.setProperty('--a', ((i - current) * 30) + 'deg'); });
+      if (disc) disc.style.transform = 'rotate(' + (-rotation * 30) + 'deg)';
+      buttons.forEach(function (btn, i) { btn.style.setProperty('--a', ((i - rotation) * 30) + 'deg'); });
+      monthFeedback?.cancel();
+      if (animate && delta && centerMonth?.animate) {
+        monthFeedback = centerMonth.animate([
+          { opacity: .35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }
+        ], { duration: 165, easing: 'cubic-bezier(.23,1,.32,1)' });
+      }
     }
+    motion.addEventListener('change', function () { monthFeedback?.cancel(); });
     buttons.forEach(function (btn, i) {
-      btn.addEventListener('click', function () { select(i, false); });
+      btn.addEventListener('click', function (event) { select(i, false, event.detail > 0); });
       btn.addEventListener('keydown', function (e) {
         var k = e.key;
         if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); select(current + 1, true); }
@@ -82,7 +97,7 @@
       });
     });
     $$('[data-season-step]').forEach(function (b) {
-      b.addEventListener('click', function () { select(current + Number(b.getAttribute('data-season-step')), false); });
+      b.addEventListener('click', function (event) { select(current + Number(b.getAttribute('data-season-step')), false, event.detail > 0); });
     });
     select(current, false);
     if (window.siteI18n && window.siteI18n.onChange) window.siteI18n.onChange(function () { window.setTimeout(function () { select(current, false); }, 0); });
@@ -215,11 +230,20 @@
       if (yardApplied) applyYardSelection();
       sync();
     }
-    inputs.forEach(function (i) { i.addEventListener('change', changeYardSelection); });
+    inputs.forEach(function (input) {
+      var zone = zones.find(function (item) { return item.getAttribute('data-for') === input.id; });
+      input.addEventListener('click', function (event) {
+        box.classList.toggle('yard-pointer', event.detail > 0 || !input.matches(':focus-visible'));
+      });
+      input.addEventListener('change', changeYardSelection);
+      input.addEventListener('focus', function () { zone?.classList.add('is-focused'); });
+      input.addEventListener('blur', function () { zone?.classList.remove('is-focused'); });
+    });
     zones.forEach(function (z) {
       z.addEventListener('click', function () {
         var input = inputs.filter(function (i) { return i.id === z.getAttribute('data-for'); })[0];
         if (!input) return;
+        box.classList.add('yard-pointer');
         input.checked = !input.checked;
         changeYardSelection();
       });
@@ -501,7 +525,7 @@
     if (ground) hero.appendChild(ground);
     var sky = buildSky(season);
     hero.appendChild(sky);
-    if (reduce) { sky.classList.remove('wx-live'); return; }
+    if (motion.matches) { sky.classList.remove('wx-live'); return; }
     /* Drop will-change once every shown particle has landed (particles hidden
        by the phone cap never animate, so ask the sky, not a counter). */
     sky.addEventListener('animationend', function () {
@@ -626,9 +650,12 @@
         if (next) next.setAttribute('aria-disabled', String(atEnd));
       }
       function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
-      function go(dir) { track.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' }); }
-      if (prev) prev.addEventListener('click', function () { if (prev.getAttribute('aria-disabled') !== 'true') go(-1); });
-      if (next) next.addEventListener('click', function () { if (next.getAttribute('aria-disabled') !== 'true') go(1); });
+      function go(dir, event) {
+        var smooth = event.detail > 0 && !motion.matches;
+        track.scrollBy({ left: dir * step(), behavior: smooth ? 'smooth' : 'instant' });
+      }
+      if (prev) prev.addEventListener('click', function (event) { if (prev.getAttribute('aria-disabled') !== 'true') go(-1, event); });
+      if (next) next.addEventListener('click', function (event) { if (next.getAttribute('aria-disabled') !== 'true') go(1, event); });
       track.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', queue);
       if ('MutationObserver' in window) new MutationObserver(queue).observe(track, { childList: true, subtree: true });

@@ -8,7 +8,6 @@
     position: fixed;
     top: 0;
     transform: translateY(-150%);
-    transition: transform 0.15s ease;
     z-index: 100;
 }
 
@@ -48,12 +47,6 @@
     background-color: #000;
     border-radius: 0.75rem; /* Matches card */
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.video-card:hover .video-wrapper {
-    transform: translateY(-8px);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
 .video-wrapper video {
@@ -62,13 +55,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-/* Subtle zoom of poster/video on hover */
-.video-card:hover video {
-    transform: scale(1.02);
+    object-fit: contain;
 }
 
 .video-card:focus-within .video-wrapper > div,
@@ -82,23 +69,4 @@
     color: #374151;
     font-weight: 600;
     font-family: var(--body, "Public Sans", system-ui, sans-serif);
-}
-
-@media (max-width: 640px) {
-    .video-card:hover .video-wrapper {
-        transform: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .video-wrapper,
-    .video-wrapper video,
-    .video-wrapper > div {
-        transition: none !important;
-    }
-
-    .video-card:hover .video-wrapper,
-    .video-card:hover video {
-        transform: none;
-    }
 }
