@@ -654,17 +654,24 @@ footer.bg-gray-900 > .container { position: relative; z-index: 1; }
   overflow: hidden;
 }
 @media (max-width: 640px) { .soil-roots { right: calc(50% - 240px); } }
-.soil .rt { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+/* Grow the illustration from the stump as one layer. Each branch stays
+   connected, without repainting individual SVG strokes while scrolling. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry min(95%, 260px)) {
+  @media screen and (prefers-reduced-motion: no-preference) {
     footer.bg-gray-900 { view-timeline: --soil block; }
-    .soil .rt { animation: root-grow linear both; animation-timeline: --soil; }
-    .soil .rt-1 { animation-range: entry 0% entry 55%; }
-    .soil .rt-2 { animation-range: entry 22% entry 76%; }
-    .soil .rt-3 { animation-range: entry 42% entry 92%; }
+    .soil-root-set {
+      transform-origin: 240px 30px;
+      animation: root-grow linear both;
+      animation-timeline: --soil;
+      animation-range: entry 0% entry min(95%, 260px);
+    }
   }
 }
-@keyframes root-grow { from { stroke-dashoffset: 1.05; } to { stroke-dashoffset: 0; } }
+@keyframes root-grow {
+  from { transform: scale(.65, .29); opacity: 0; }
+  25% { opacity: .82; }
+  to { transform: scale(1); opacity: 1; }
+}
 /* Footer text on soil: every tone at or above 4.5:1 on #241810. */
 footer.bg-gray-900 .text-gray-300 { color: #ebe2d1 !important; }
 footer.bg-gray-900 .text-gray-400 { color: #d8cdb8 !important; }

@@ -190,7 +190,38 @@ test.describe('Roots footer', () => {
   }
 });
 
+test('roots grow together from the stump and stay fully drawn with reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/es/gallery/');
+  const roots = page.locator('.soil-root-set');
+  const state = () => roots.evaluate(group => ({
+    opacity: Number(getComputedStyle(group).opacity),
+    animations: group.getAnimations({ subtree: true }).length,
+    strokes: group.querySelectorAll('.rt').length,
+  }));
+  const supportsGrowth = await page.evaluate(() =>
+    CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: entry 0% entry min(95%, 260px)'));
+  if (supportsGrowth) {
+    await expect.poll(async () => (await state()).animations).toBe(1);
+    await page.locator('footer').evaluate(async el => {
+      await document.fonts.ready;
+      scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight + 180, behavior: 'instant' });
+    });
+    await expect.poll(async () => {
+      const { opacity } = await state();
+      return opacity > 0 && opacity < 1;
+    }).toBe(true);
+    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await expect.poll(async () => (await state()).opacity).toBe(1);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(state).toMatchObject({ opacity: 1, animations: 0 });
+  expect((await state()).strokes).toBeGreaterThan(10);
+});
+
 test('roots never pass behind footer text or controls', async ({ page }) => {
+  // Measure the final artwork even when the footer starts below the viewport.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [1440, 1024, 768, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ['/', '/tree-removal/', '/gallery/', '/service-areas/dekalb-il/']) {

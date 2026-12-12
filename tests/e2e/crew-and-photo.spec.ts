@@ -180,3 +180,36 @@ test.describe('crew video fallback', () => {
     }
   });
 });
+
+test.describe('High-density gallery previews', () => {
+  test.use({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+
+  test('the gallery keeps original photos available without fetching them for previews', async ({ page }) => {
+    const images = new Set<string>();
+    page.on('request', request => {
+      if (request.resourceType() === 'image') images.add(new URL(request.url()).pathname);
+    });
+    for (const gallery of ['/gallery/', '/es/gallery/']) {
+      images.clear();
+      await page.goto(gallery);
+      const comparison = page.locator('.before-after-slider img');
+      await expect(comparison).toHaveCount(2);
+      for (const image of await comparison.all()) {
+        await image.evaluate((img: HTMLImageElement) => img.decode());
+        expect(await image.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/-800\.webp$/);
+      }
+      const links = page.locator('.gallery-photo');
+      const originals = await links.evaluateAll(photos => photos.map(a => a.getAttribute('href')!));
+      await links.first().scrollIntoViewIfNeeded();
+      const preview = links.first().locator('img');
+      await preview.evaluate((img: HTMLImageElement) => img.decode());
+      expect(await preview.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/-800\.webp$/);
+      expect(originals.filter(url => images.has(url))).toEqual([]);
+      await links.first().click();
+      const original = page.locator('.viewer-stage[aria-busy="false"] img');
+      await expect.poll(() => original.evaluate((img: HTMLImageElement) => new URL(img.currentSrc).pathname))
+        .toBe(originals[0]);
+      expect(images.has(originals[0])).toBe(true);
+    }
+  });
+});

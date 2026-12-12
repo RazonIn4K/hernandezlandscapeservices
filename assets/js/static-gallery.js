@@ -29,7 +29,7 @@
       {
         photo: 'dec-tree-removal-stump',
         src: 'hernandez_images/job-2026-12-tree-removal-stump.jpg',
-        srcset: 'hernandez_images/w/job-2026-12-tree-removal-stump-480.webp 480w, hernandez_images/w/job-2026-12-tree-removal-stump-800.webp 800w, hernandez_images/job-2026-12-tree-removal-stump.jpg 900w',
+        srcset: 'hernandez_images/w/job-2026-12-tree-removal-stump-480.webp 480w, hernandez_images/w/job-2026-12-tree-removal-stump-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Crew member wearing ear protection and gloves, holding a chainsaw and standing on a wide stump among cut trunk rounds',
@@ -38,7 +38,7 @@
       {
         photo: 'retaining-wall-finished',
         src: 'hernandez_images/job-2026-11-retaining-wall-finished.jpg',
-        srcset: 'hernandez_images/w/job-2026-11-retaining-wall-finished-480.webp 480w, hernandez_images/w/job-2026-11-retaining-wall-finished-800.webp 800w, hernandez_images/job-2026-11-retaining-wall-finished.jpg 900w',
+        srcset: 'hernandez_images/w/job-2026-11-retaining-wall-finished-480.webp 480w, hernandez_images/w/job-2026-11-retaining-wall-finished-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'New gray block retaining wall with a capped top and paver landing beside a patio',
@@ -47,7 +47,7 @@
       {
         photo: 'fire-pit-lawn-finish',
         src: 'hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg',
-        srcset: 'hernandez_images/w/facebook-2026-fire-pit-lawn-finish-480.webp 480w, hernandez_images/w/facebook-2026-fire-pit-lawn-finish-800.webp 800w, hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg 900w',
+        srcset: 'hernandez_images/w/facebook-2026-fire-pit-lawn-finish-480.webp 480w, hernandez_images/w/facebook-2026-fire-pit-lawn-finish-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Finished lawn and fire pit area completed by Hernandez Landscape in DeKalb',
@@ -56,7 +56,7 @@
       {
         photo: 'side-yard-lawn-finish',
         src: 'hernandez_images/facebook-2026-side-yard-lawn-finish.jpg',
-        srcset: 'hernandez_images/w/facebook-2026-side-yard-lawn-finish-480.webp 480w, hernandez_images/w/facebook-2026-side-yard-lawn-finish-800.webp 800w, hernandez_images/facebook-2026-side-yard-lawn-finish.jpg 900w',
+        srcset: 'hernandez_images/w/facebook-2026-side-yard-lawn-finish-480.webp 480w, hernandez_images/w/facebook-2026-side-yard-lawn-finish-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Fresh green side yard lawn after Hernandez Landscape service',
@@ -65,7 +65,7 @@
       {
         photo: 'brush-pile-removal',
         src: 'hernandez_images/google-photos-2026-brush-pile-removal.webp',
-        srcset: 'hernandez_images/w/google-photos-2026-brush-pile-removal-480.webp 480w, hernandez_images/google-photos-2026-brush-pile-removal.webp 655w',
+        srcset: 'hernandez_images/w/google-photos-2026-brush-pile-removal-480.webp 480w',
         width: 655,
         height: 873,
         alt: 'Brush pile and tree debris staged after Hernandez Landscape cleanup',
@@ -74,7 +74,7 @@
       {
         photo: 'woodpile-yard-cleanup',
         src: 'hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp',
-        srcset: 'hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-480.webp 480w, hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-800.webp 800w, hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp 1164w',
+        srcset: 'hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-480.webp 480w, hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-800.webp 800w',
         width: 1164,
         height: 873,
         alt: 'Woodpile and overgrown yard area before Hernandez cleanup work',
@@ -83,7 +83,7 @@
       {
         photo: 'backyard-lawn-finish',
         src: 'hernandez_images/google-photos-2026-backyard-lawn-finish.webp',
-        srcset: 'hernandez_images/w/google-photos-2026-backyard-lawn-finish-480.webp 480w, hernandez_images/w/google-photos-2026-backyard-lawn-finish-800.webp 800w, hernandez_images/google-photos-2026-backyard-lawn-finish.webp 1164w',
+        srcset: 'hernandez_images/w/google-photos-2026-backyard-lawn-finish-480.webp 480w, hernandez_images/w/google-photos-2026-backyard-lawn-finish-800.webp 800w',
         width: 1164,
         height: 873,
         alt: 'Fresh backyard lawn finish after Hernandez Landscape service',
@@ -92,7 +92,7 @@
       {
         photo: 'mulch-bed-edging',
         src: 'hernandez_images/google-profile-2024-mulch-bed-edging.jpg',
-        srcset: 'hernandez_images/w/google-profile-2024-mulch-bed-edging-480.webp 480w, hernandez_images/w/google-profile-2024-mulch-bed-edging-800.webp 800w, hernandez_images/google-profile-2024-mulch-bed-edging.jpg 901w',
+        srcset: 'hernandez_images/w/google-profile-2024-mulch-bed-edging-480.webp 480w, hernandez_images/w/google-profile-2024-mulch-bed-edging-800.webp 800w',
         width: 901,
         height: 676,
         alt: 'Fresh red mulch bed with stone edging after Hernandez Landscape service',
@@ -101,7 +101,7 @@
       {
         photo: 'branded-truck-trailers',
         src: 'hernandez_images/google-profile-2026-branded-truck-trailers.jpg',
-        srcset: 'hernandez_images/w/google-profile-2026-branded-truck-trailers-480.webp 480w, hernandez_images/w/google-profile-2026-branded-truck-trailers-800.webp 800w, hernandez_images/google-profile-2026-branded-truck-trailers.jpg 1200w',
+        srcset: 'hernandez_images/w/google-profile-2026-branded-truck-trailers-480.webp 480w, hernandez_images/w/google-profile-2026-branded-truck-trailers-800.webp 800w',
         width: 1200,
         height: 900,
         alt: 'Hernandez Landscape and Tree Service branded truck and trailers',
@@ -110,7 +110,7 @@
       {
         photo: 'tree-climber-canopy',
         src: 'hernandez_images/google-profile-2026-tree-climber-canopy.jpg',
-        srcset: 'hernandez_images/w/google-profile-2026-tree-climber-canopy-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-canopy-800.webp 800w, hernandez_images/google-profile-2026-tree-climber-canopy.jpg 900w',
+        srcset: 'hernandez_images/w/google-profile-2026-tree-climber-canopy-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-canopy-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Tree service crew member working high in a tree canopy',
@@ -119,7 +119,7 @@
       {
         photo: 'tree-removal-cut-logs',
         src: 'hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg',
-        srcset: 'hernandez_images/w/google-profile-2026-tree-removal-cut-logs-480.webp 480w, hernandez_images/w/google-profile-2026-tree-removal-cut-logs-800.webp 800w, hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg 900w',
+        srcset: 'hernandez_images/w/google-profile-2026-tree-removal-cut-logs-480.webp 480w, hernandez_images/w/google-profile-2026-tree-removal-cut-logs-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Cut logs after tree removal cleanup',
@@ -128,7 +128,7 @@
       {
         photo: 'tree-climber-roofline',
         src: 'hernandez_images/google-profile-2026-tree-climber-roofline.jpg',
-        srcset: 'hernandez_images/w/google-profile-2026-tree-climber-roofline-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-roofline-800.webp 800w, hernandez_images/google-profile-2026-tree-climber-roofline.jpg 900w',
+        srcset: 'hernandez_images/w/google-profile-2026-tree-climber-roofline-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-roofline-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Tree service crew working near a residential roofline',
@@ -137,7 +137,7 @@
       {
         photo: 'tree-climber-full-tree',
         src: 'hernandez_images/google-profile-2026-tree-climber-full-tree.jpg',
-        srcset: 'hernandez_images/w/google-profile-2026-tree-climber-full-tree-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-full-tree-800.webp 800w, hernandez_images/google-profile-2026-tree-climber-full-tree.jpg 900w',
+        srcset: 'hernandez_images/w/google-profile-2026-tree-climber-full-tree-480.webp 480w, hernandez_images/w/google-profile-2026-tree-climber-full-tree-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Tree climber working in a tall residential tree',
@@ -146,7 +146,7 @@
       {
         photo: 'completed-yard-equipment',
         src: 'hernandez_images/google-profile-2026-completed-yard-equipment.jpg',
-        srcset: 'hernandez_images/w/google-profile-2026-completed-yard-equipment-480.webp 480w, hernandez_images/w/google-profile-2026-completed-yard-equipment-800.webp 800w, hernandez_images/google-profile-2026-completed-yard-equipment.jpg 900w',
+        srcset: 'hernandez_images/w/google-profile-2026-completed-yard-equipment-480.webp 480w, hernandez_images/w/google-profile-2026-completed-yard-equipment-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Completed yard work with Hernandez equipment on site',
@@ -154,7 +154,7 @@
       },
       {
         src: 'hernandez_images/google-profile-2026-equipment-trailers.jpg',
-        srcset: 'hernandez_images/w/google-profile-2026-equipment-trailers-480.webp 480w, hernandez_images/w/google-profile-2026-equipment-trailers-800.webp 800w, hernandez_images/google-profile-2026-equipment-trailers.jpg 1200w',
+        srcset: 'hernandez_images/w/google-profile-2026-equipment-trailers-480.webp 480w, hernandez_images/w/google-profile-2026-equipment-trailers-800.webp 800w',
         width: 1200,
         height: 900,
         alt: 'Hernandez Landscape equipment trailers parked for service work',
@@ -162,7 +162,7 @@
       },
       {
         src: 'hernandez_images/web_IMG_3362_2.webp',
-        srcset: 'hernandez_images/w/web_IMG_3362_2-480.webp 480w, hernandez_images/w/web_IMG_3362_2-800.webp 800w, hernandez_images/web_IMG_3362_2.webp 900w',
+        srcset: 'hernandez_images/w/web_IMG_3362_2-480.webp 480w, hernandez_images/w/web_IMG_3362_2-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Freshly finished landscape bed and lawn edging',
@@ -170,7 +170,7 @@
       },
       {
         src: 'hernandez_images/web_IMG_3360_2.webp',
-        srcset: 'hernandez_images/w/web_IMG_3360_2-480.webp 480w, hernandez_images/w/web_IMG_3360_2-800.webp 800w, hernandez_images/web_IMG_3360_2.webp 900w',
+        srcset: 'hernandez_images/w/web_IMG_3360_2-480.webp 480w, hernandez_images/w/web_IMG_3360_2-800.webp 800w',
         width: 900,
         height: 1200,
         alt: 'Fresh mulch installation framing a neat front yard',
@@ -179,7 +179,7 @@
       {
         photo: 'img-0434-poster',
         src: 'hernandez_images/web_IMG_0434_poster.jpg',
-        srcset: 'hernandez_images/w/web_IMG_0434_poster-480.webp 480w, hernandez_images/web_IMG_0434_poster.jpg 720w',
+        srcset: 'hernandez_images/w/web_IMG_0434_poster-480.webp 480w',
         width: 720,
         height: 1280,
         alt: 'Clean, modern outdoor patio and landscape',
@@ -188,7 +188,7 @@
       {
         photo: 'img-1953',
         src: 'hernandez_images/web_IMG_1953.webp',
-        srcset: 'hernandez_images/w/web_IMG_1953-480.webp 480w, hernandez_images/web_IMG_1953.webp 640w',
+        srcset: 'hernandez_images/w/web_IMG_1953-480.webp 480w',
         width: 640,
         height: 896,
         alt: 'Professional tree trimming service',
@@ -197,7 +197,7 @@
       {
         photo: 'img-1464-poster',
         src: 'hernandez_images/web_IMG_1464_poster.jpg',
-        srcset: 'hernandez_images/w/web_IMG_1464_poster-480.webp 480w, hernandez_images/web_IMG_1464_poster.jpg 540w',
+        srcset: 'hernandez_images/w/web_IMG_1464_poster-480.webp 480w',
         width: 540,
         height: 960,
         alt: 'Garden bed installation',
@@ -237,6 +237,7 @@
         img.sizes = sizes || '(min-width: 640px) 50vw, 92vw';
         img.srcset = rootSrcset(image.srcset);
       }
+      img.src = rooted(image.src);
     }
 
     if (galleryContainer) {
@@ -251,7 +252,6 @@
       card.className = 'bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300';
       
       const img = document.createElement('img');
-      img.src = rooted(image.src);
       img.alt = image.alt;
       img.className = 'w-full h-64 object-cover';
       img.loading = index < 6 ? 'eager' : 'lazy';
@@ -310,7 +310,6 @@
         slide.className = 'latest-upload-slide print';
 
         const img = document.createElement('img');
-        img.src = rooted(image.src);
         img.alt = ALT_KEYS[image.src] ? localized(ALT_KEYS[image.src], image.alt) : image.alt;
         img.loading = 'lazy';
         img.fetchPriority = 'low';

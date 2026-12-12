@@ -66,13 +66,13 @@ const MARKERS = {
   sitemapVideos: { start: '<!-- GALLERY-VIDEOS:GENERATED:START -->', end: '<!-- GALLERY-VIDEOS:GENERATED:END -->' },
 };
 
-// Round 4: variants live in hernandez_images/w/<stem>-<width>.webp; the original
-// stays the largest srcset candidate.
+// Keep high-DPI card previews on WebP. Each link still opens the original,
+// which is also the fallback for browsers without responsive image support.
 const variantPath = (src, width) =>
   `hernandez_images/w/${path.basename(src).replace(/\.[^.]+$/, '')}-${width}.webp`;
 const srcsetFor = (item) =>
   Array.isArray(item.variants) && item.variants.length
-    ? [...item.variants.map((w) => `/${variantPath(item.src, w)} ${w}w`), `/${item.src} ${item.size[0]}w`].join(', ')
+    ? item.variants.map((w) => `/${variantPath(item.src, w)} ${w}w`).join(', ')
     : '';
 const GALLERY_SIZES = '(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw';
 
