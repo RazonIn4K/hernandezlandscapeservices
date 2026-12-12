@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 import { videosPageIds } from './media-manifest';
 
 const routes = [
-  '/', '/es/', '/gallery/', '/es/gallery/', '/videos/',
+  '/', '/es/', '/gallery/', '/es/gallery/', '/videos/', '/es/videos/',
   '/lawn-care/', '/es/lawn-care/', '/tree-removal/', '/es/tree-removal/',
   '/emergency-tree-removal/', '/es/emergency-tree-removal/',
   '/service-areas/', '/es/service-areas/dekalb-il/',
@@ -55,7 +55,7 @@ for (const width of widths) {
 for (const viewport of [{ width: 320, height: 240 }, { width: 667, height: 375 }]) {
   test(`mobile menus scroll within ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    for (const route of ['/', '/es/', '/gallery/', '/es/gallery/', '/videos/', '/lawn-care/', '/es/lawn-care/', '/service-areas/']) {
+    for (const route of ['/', '/es/', '/gallery/', '/es/gallery/', '/videos/', '/es/videos/', '/lawn-care/', '/es/lawn-care/', '/service-areas/']) {
       await page.goto(route, { waitUntil: 'load' });
       const button = page.locator('#mobileMenuButton');
       const menu = page.locator('#mobileMenu');

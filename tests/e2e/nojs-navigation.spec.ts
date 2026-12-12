@@ -6,11 +6,11 @@ test.describe('mobile navigation without JavaScript', () => {
   for (const [route, menuLabel, services, quote] of [
     ['/', 'Menu', 'Services', '#quote'],
     ['/es/', 'Menú', 'Servicios', '#quote'],
-    ['/lawn-care/', 'Menu', 'Services', '/#quote'],
+    ['/lawn-care/', 'Menu', 'Services', '/?service=lawn-care#quote'],
     ['/gallery/', 'Menu', 'Services', '/#quote'],
     ['/es/gallery/', 'Menú', 'Servicios', '/es/#quote'],
     ['/es/lawn-care/', 'Menú', 'Servicios', '/es/?service=lawn-care#quote'],
-    ['/es/service-areas/genoa-il/', 'Menú', 'Servicios', '/es/#quote'],
+    ['/es/service-areas/genoa-il/', 'Menú', 'Servicios', '/es/?town=genoa#quote'],
   ] as const) {
     test(`${route} exposes localized links through a native menu`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 600 });
@@ -62,7 +62,10 @@ test.describe('in-page navigation without JavaScript', () => {
         return Boolean(top?.closest('.nojs-menu-panel'));
       });
       expect(overlap).toBe(false);
-      await page.evaluate(() => window.scrollTo(0, 0));
+      // With smooth scrolling, the first anchor scroll can still be in flight.
+      // Wait for the menu to be back in view before clicking it again.
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await expect(menu.locator('summary')).toBeInViewport();
       await expect(menu).toHaveAttribute('open', '');
       await menu.locator(`a[href$="${fragment}"]`).click();
       await expect(heading).toBeInViewport();

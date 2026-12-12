@@ -7,7 +7,7 @@ import { expect, test } from './fixtures';
 const ORG = 'https://hernandezlandscapeservices.com/#organization';
 const TOWNS = ['DeKalb', 'Sycamore', 'Cortland', 'Malta', 'Genoa', 'Kingston'];
 const PAGES = ['/', '/es/', '/tree-removal/', '/es/snow-removal/', '/gutter-cleaning/', '/service-areas/', '/service-areas/genoa-il/',
-  '/es/service-areas/', '/es/service-areas/dekalb-il/', '/gallery/', '/videos/'];
+  '/es/service-areas/', '/es/service-areas/dekalb-il/', '/gallery/', '/es/gallery/', '/videos/', '/es/videos/'];
 
 type Node = Record<string, any>;
 const nodesIn = (value: unknown, out: Node[] = []): Node[] => {

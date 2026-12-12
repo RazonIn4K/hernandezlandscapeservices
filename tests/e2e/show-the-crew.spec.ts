@@ -175,7 +175,8 @@ test.describe('Video cards say what you get', () => {
     expect(times).toHaveLength(videosPageIds.length);
     for (const t of times) expect(t).toMatch(/^\d+:\d{2}$/);
     await expect(page.locator('.video-grid .video-meta time').nth(videosPageIds.indexOf('video-0434'))).toHaveText('1:41');
-    await expect(page.locator('.video-grid .video-meta [data-i18n-key="video.onTheJob"]').first()).toHaveText('On the job');
+    await expect(page.locator('.video-grid .video-meta a')).toHaveCount(videosPageIds.length);
+    await expect(page.locator('#video-0434 .video-meta a')).toHaveAttribute('href', '/landscaping-design/');
     const frames = await page.locator('.video-grid .video-card.is-portrait .video-wrapper').evaluateAll((els) =>
       els.map((el) => el.getBoundingClientRect().height > el.getBoundingClientRect().width));
     expect(frames.length).toBeGreaterThan(30);

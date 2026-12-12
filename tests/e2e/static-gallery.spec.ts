@@ -422,7 +422,7 @@ test.describe('Static Gallery Functionality', () => {
     await page.setViewportSize({ width: 390, height: 900 });
     for (const path of ['/emergency-tree-removal/', '/tree-trimming-stump-grinding/']) {
       await page.goto(path);
-      await page.locator('a[href="/?service=tree-service#quote"]').click();
+      await page.locator('.service-cta a[href="/?service=tree-service#quote"]').click();
       await expect(page).toHaveURL(/\/\?service=tree-service#quote$/);
       await expect(page.locator('#contactService')).toHaveValue('tree-service');
       await expect.poll(() => page.locator('#quoteFormCard').evaluate(
@@ -495,12 +495,14 @@ test.describe('Static Gallery Functionality', () => {
       await expect(callCta.locator('[data-mobile-call-cta-estimate]')).toHaveText('Cotización gratis');
       await expect(callCta.locator('[data-mobile-call-cta-estimate]')).not.toHaveAttribute('aria-label', /.*/);
       // Round 4: /es/ has the request form itself; other Spanish pages link to it.
-      await expect(callCta.locator('[data-mobile-call-cta-estimate]')).toHaveAttribute('href', path === '/es/' ? '#quote' : '/es/#quote');
+      await expect(callCta.locator('[data-mobile-call-cta-estimate]')).toHaveAttribute('href', path === '/es/' ? '#quote' :
+        emergency ? '/es/?service=tree-service#quote' : '/es/?service=lawn-care#quote');
       expect(await callCta.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
     }
 
     await page.locator('[data-mobile-call-cta-estimate]').click();
-    await expect(page).toHaveURL(/\/es\/#quote$/);
+    await expect(page).toHaveURL(/\/es\/\?service=tree-service#quote$/);
+    await expect(page.locator('#contactService')).toHaveValue('tree-service');
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.locator('#quote')).toBeInViewport();
   });
@@ -668,7 +670,7 @@ test.describe('Static Gallery Functionality', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toHaveAttribute('data-language', 'en');
     await expect(page.locator('#header .lang-link').first()).toHaveAttribute('href', '/es/');
-    await expect(page.locator('[data-i18n-key="hero.cta"]').first()).toContainText('See Starting Range');
+    await expect(page.locator('[data-i18n-key="hero.cta"]').first()).toContainText('Check price range');
 
     const storedLanguage = await page.evaluate(() => ({
       local: window.localStorage.getItem('siteLanguage'),

@@ -33,9 +33,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#153b2f" />
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261028refine" />
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261211" />
     <!-- Growth Rings: self-hosted fonts and icons, then the design layer -->
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/big-shoulders-display-v24-latin-var.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin />
   </head>
   <body class="site-body bg-gray-50">
@@ -48,7 +48,7 @@
       <div class="container mx-auto px-4">
         <nav class="flex justify-between items-center py-3" aria-label="Navegación principal">
           <div class="flex items-center space-x-3">
-            <a href="/es/" aria-label="Inicio Hernandez Landscape"><img src="/hernandez_images/web_Logo_New_256.png" alt="Logo de Hernandez Landscape &amp; Tree Service LLC" class="h-12 w-auto object-contain" width="256" height="192" /></a>
+            <a href="/es/" aria-label="Inicio Hernandez Landscape"><img src="/hernandez_images/w/hernandez-logo.webp" alt="Logo de Hernandez Landscape &amp; Tree Service LLC" class="h-12 w-auto object-contain" width="120" height="94" /></a>
             <div>
               <p class="text-lg font-bold text-gray-800 leading-tight">Hernandez Landscape</p>
               <p class="text-xs text-gray-600 hidden md:block">Jardinería y servicio de árboles en DeKalb County</p>
@@ -57,12 +57,12 @@
           <div class="desktop-nav hidden lg:flex items-center space-x-4">
             <a href="/es/#services" class="text-sm font-semibold hover:text-green-600 transition">Servicios</a>
             <a href="/es/gallery/" class="text-sm font-semibold hover:text-green-600 transition">Nuestro trabajo</a>
-            <a href="/es/#videos" class="text-sm font-semibold hover:text-green-600 transition">Videos</a>
+            <a href="/es/videos/" class="text-sm font-semibold hover:text-green-600 transition">Videos</a>
             <a href="/es/#testimonials" class="text-sm font-semibold hover:text-green-600 transition">Reseñas</a>
             <a href="/es/service-areas/" class="text-sm font-semibold hover:text-green-600 transition">Zonas de servicio</a>
-            <a href="tel:18155011478" class="header-tel"><svg class="icon icon-phone-alt" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-phone-alt"/></svg><span>(815) 501-1478</span></a>
+            <a href="tel:18155011478" class="header-tel" aria-label="Llamar al (815) 501-1478"><svg class="icon icon-phone-alt" width="1em" height="1em" aria-hidden="true" focusable="false"><use href="#i-phone-alt"/></svg><span>(815) 501-1478</span></a>
             <a href="/service-areas/kingston-il/" class="lang-link" hreflang="en" lang="en">English</a>
-            <a href="/es/#quote" class="header-cta bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition text-sm font-bold shadow-md whitespace-nowrap">Cotización gratis</a>
+            <a href="/es/?town=kingston#quote" class="header-cta bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition text-sm font-bold shadow-md whitespace-nowrap">Cotización gratis</a>
           </div>
           <div class="flex items-center gap-2 lg:hidden">
             <a href="/service-areas/kingston-il/" class="lang-link" hreflang="en" lang="en">English</a>
@@ -72,10 +72,10 @@
               <nav class="nojs-menu-panel" aria-label="Navegación móvil">
           <a href="/es/#services" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Servicios</a>
           <a href="/es/gallery/" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Nuestro trabajo</a>
-          <a href="/es/#videos" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Videos</a>
+          <a href="/es/videos/" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Videos</a>
           <a href="/es/#testimonials" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Reseñas</a>
           <a href="/es/service-areas/" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Zonas de servicio</a>
-                <a href="/es/#quote" class="block rounded-lg bg-green-600 px-3 py-3 text-center font-bold text-white">Cotización gratis</a>
+                <a href="/es/?town=kingston#quote" class="block rounded-lg bg-green-600 px-3 py-3 text-center font-bold text-white">Cotización gratis</a>
               </nav>
             </details>
             <button id="mobileMenuButton" type="button" class="flex h-11 w-11 items-center justify-center rounded-full text-gray-700 hover:bg-green-50 hover:text-green-700" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menú de navegación"><svg class="icon icon-bars text-xl" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg></button>
@@ -86,29 +86,35 @@
         <nav class="container mx-auto space-y-1 px-4 py-4" aria-label="Navegación móvil">
           <a href="/es/#services" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Servicios</a>
           <a href="/es/gallery/" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Nuestro trabajo</a>
-          <a href="/es/#videos" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Videos</a>
+          <a href="/es/videos/" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Videos</a>
           <a href="/es/#testimonials" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Reseñas</a>
           <a href="/es/service-areas/" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Zonas de servicio</a>
           <a href="tel:18155011478" class="block rounded-lg px-3 py-3 font-semibold text-gray-700 hover:bg-green-50">Llame al (815) 501-1478</a>
-          <a href="/es/#quote" class="mt-2 block rounded-lg bg-green-600 px-3 py-3 text-center font-bold text-white hover:bg-green-700">Cotización gratis</a>
+          <a href="/es/?town=kingston#quote" class="mt-2 block rounded-lg bg-green-600 px-3 py-3 text-center font-bold text-white hover:bg-green-700">Cotización gratis</a>
         </nav>
       </div>
     </header>
     <div class="storm-band" data-storm-band hidden role="region" aria-label="Aviso de tormenta"><span>¿Daños por tormenta? Llame para consultar la disponibilidad</span><a class="storm-call" href="tel:18155011478">Llame al (815) 501-1478</a><a href="/es/emergency-tree-removal/">Ayuda de emergencia</a></div>
 
-    <main id="main-content" class="pt-28">
+    <main id="main-content" class="area-page">
       <section class="bg-white">
         <div class="container mx-auto grid gap-8 px-4 py-14 lg:grid-cols-[1fr_0.9fr] lg:items-center">
           <div>
-            <p class="mb-3 text-sm font-bold uppercase tracking-wide text-green-700">Kingston, Illinois</p>
+            <nav class="trail" aria-label="Ruta de navegación">
+              <a href="/es/">Inicio</a>
+              <span aria-hidden="true">/</span>
+              <a href="/es/service-areas/">Zonas de servicio</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Kingston, IL</span>
+            </nav>
             <h1 class="text-4xl font-black leading-tight text-gray-900 md:text-5xl">Corte de pasto, árboles y limpieza en Kingston</h1>
             <p class="mt-5 text-lg leading-relaxed text-gray-600">Hernandez Landscape & Tree Service LLC recibe solicitudes de corte de pasto, mantenimiento de jardines, poda y retiro de árboles y limpieza de temporada en Kingston. Pregunte por el servicio de nieve según disponibilidad. El trabajo se coordina desde DeKalb y lo atendemos en español.</p>
             <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a href="/es/?service=landscaping#quote" class="rounded-full bg-green-600 px-7 py-3 text-center font-bold text-white hover:bg-green-700">Pida su presupuesto en Kingston</a>
+              <a href="/es/?town=kingston#quote" class="rounded-full bg-green-600 px-7 py-3 text-center font-bold text-white hover:bg-green-700">Pida su presupuesto en Kingston</a>
               <a href="tel:18155011478" class="rounded-full border-2 border-green-700 px-7 py-3 text-center font-bold text-green-800 hover:bg-green-50">(815) 501-1478</a>
             </div>
           </div>
-          <img src="/hernandez_images/google-profile-2026-completed-yard-equipment.jpg" alt="Trabajo de patio terminado con equipo de Hernandez Landscape en el sitio" width="900" height="1200" class="h-96 w-full rounded-lg object-cover shadow-xl" />
+          <img src="/hernandez_images/google-profile-2026-completed-yard-equipment.jpg" alt="Trabajo de patio terminado con equipo de Hernandez Landscape en el sitio" width="900" height="1200" srcset="/hernandez_images/w/google-profile-2026-completed-yard-equipment-480.webp 480w, /hernandez_images/w/google-profile-2026-completed-yard-equipment-800.webp 800w, /hernandez_images/google-profile-2026-completed-yard-equipment.jpg 900w" sizes="(min-width: 1280px) 540px, (min-width: 900px) 42vw, 100vw" fetchpriority="high" class="h-96 w-full rounded-lg object-cover shadow-xl" />
         </div>
       </section>
 
@@ -117,10 +123,17 @@
           <h2 class="text-3xl font-bold text-gray-900">Servicios de patio en Kingston</h2>
           <div class="mt-8 grid gap-6 md:grid-cols-3">
             <a href="/es/lawn-care/" class="rounded-lg bg-white p-6 shadow-md"><h3 class="font-bold text-green-900">Corte de pasto</h3><p class="mt-3 text-sm text-gray-600">Corte, recorte y orillado para los patios de Kingston durante la temporada, según la ruta y la disponibilidad.</p></a>
-            <a href="/es/tree-removal/" class="rounded-lg bg-white p-6 shadow-md"><h3 class="font-bold text-green-900">Retiro y poda de árboles</h3><p class="mt-3 text-sm text-gray-600">Poda, retiro de árboles, molienda de tocones y acarreo; confirme el alcance de la limpieza en su cotización.</p></a>
+            <a href="/es/tree-removal/" class="rounded-lg bg-white p-6 shadow-md"><h3 class="font-bold text-green-900">Retiro y poda de árboles</h3><p class="mt-3 text-sm text-gray-600">Poda, retiro de árboles, trituración de tocones y acarreo; confirme el alcance de la limpieza en su cotización.</p></a>
             <a href="/es/snow-removal/" class="rounded-lg bg-white p-6 shadow-md"><h3 class="font-bold text-green-900">Limpieza de temporada y nieve</h3><p class="mt-3 text-sm text-gray-600">Limpiezas de primavera y otoño más retiro de nieve para entradas de Kingston, según disponibilidad.</p></a>
           </div>
-          <p class="mt-8 text-gray-600">También en esta zona: <a href="/es/tree-trimming-stump-grinding/" class="font-semibold text-green-800 hover:underline">poda y molienda de tocones</a>, <a href="/es/emergency-tree-removal/" class="font-semibold text-green-800 hover:underline">retiro de árboles de emergencia</a>, <a href="/es/leaf-removal/" class="font-semibold text-green-800 hover:underline">recolección de hojas</a> y <a href="/es/gutter-cleaning/" class="font-semibold text-green-800 hover:underline">limpieza de canaletas</a>.</p>
+          <nav class="area-links" aria-label="Otros servicios">
+            <a href="/es/tree-trimming-stump-grinding/">Poda de árboles y trituración de tocones</a>
+            <a href="/es/emergency-tree-removal/">Retiro de árboles de emergencia</a>
+            <a href="/es/landscaping-design/">Diseño de jardines</a>
+            <a href="/es/leaf-removal/">Recolección de hojas</a>
+            <a href="/es/gutter-cleaning/">Limpieza de canaletas</a>
+            <a href="/es/pressure-washing/">Lavado a presión</a>
+          </nav>
         </div>
       </section>
 
@@ -306,9 +319,9 @@
       ]
     }
     </script>
-  <script src="/assets/js/service-nav.js" defer></script>
-  <script src="/assets/js/analytics.js" defer></script>
-  <script src="/assets/js/mobile-call-cta.js?v=20261028nav" defer></script>
+  <script src="/assets/js/service-nav.js?v=20261211" defer></script>
+  <script src="/assets/js/analytics.js?v=20261211" defer></script>
+  <script src="/assets/js/mobile-call-cta.js?v=20261211" defer></script>
   <script src="/assets/js/rings.js?v=20260927a" defer></script>
   </body>
 </html>

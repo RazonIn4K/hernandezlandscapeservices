@@ -29,7 +29,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { icon, withIconSprite } from './icons.mjs';
+import { withIconSprite } from './icons.mjs';
+import { LANG_NAMES, renderVideoCards, renderVideoSchema, videoCategory } from './video-library.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT, 'media', 'gallery.json');
@@ -49,8 +50,11 @@ const dictionary = vm.runInNewContext(`(${i18nSource.slice(dictionaryStart + 'co
 
 const MARKERS = {
   galleryPage: { start: '<!-- GALLERY:GENERATED:START -->', end: '<!-- GALLERY:GENERATED:END -->' },
+  videoSchema: { start: '<!-- VIDEO-SCHEMA:GENERATED:START -->', end: '<!-- VIDEO-SCHEMA:GENERATED:END -->' },
   videosPage: { start: '<!-- VIDEOS:GENERATED:START -->', end: '<!-- VIDEOS:GENERATED:END -->' },
   homeGallery: { start: '// GALLERY-DATA:GENERATED:START', end: '// GALLERY-DATA:GENERATED:END' },
+  sitemapImagesEs: { start: '<!-- GALLERY-IMAGES-ES:GENERATED:START -->', end: '<!-- GALLERY-IMAGES-ES:GENERATED:END -->' },
+  sitemapVideosEs: { start: '<!-- GALLERY-VIDEOS-ES:GENERATED:START -->', end: '<!-- GALLERY-VIDEOS-ES:GENERATED:END -->' },
   sitemapImages: { start: '<!-- GALLERY-IMAGES:GENERATED:START -->', end: '<!-- GALLERY-IMAGES:GENERATED:END -->' },
   sitemapVideos: { start: '<!-- GALLERY-VIDEOS:GENERATED:START -->', end: '<!-- GALLERY-VIDEOS:GENERATED:END -->' },
 };
@@ -95,7 +99,6 @@ const items = Array.isArray(manifest.items) ? manifest.items : null;
 if (!items) fail('manifest: "items" must be an array');
 
 // Endonyms, shown as-is on cards whatever the page language.
-const LANG_NAMES = { en: 'English', es: 'Español' };
 
 const byId = new Map();
 for (const item of items ?? []) {
@@ -214,7 +217,6 @@ const resolveSurface = (name, expectedType) => {
 const galleryPageItems = resolveSurface('galleryPage', 'image');
 const homeGalleryItems = resolveSurface('homeGallery', 'image');
 const videosPageItems = resolveSurface('videosPage', 'video');
-const sitemapImageItems = resolveSurface('sitemapGalleryImages', 'image');
 const sitemapVideoItems = resolveSurface('sitemapVideos', 'video');
 
 for (const item of galleryPageItems) {
@@ -231,23 +233,33 @@ for (const item of homeGalleryItems) {
     fail(`item "${item.id}": used on homeGallery but has no "caption"`);
   }
 }
-for (const item of sitemapImageItems) {
-  if (!item.sitemap?.title || !item.sitemap?.caption) {
-    fail(`item "${item.id}": listed in sitemapGalleryImages but sitemap.title/sitemap.caption missing`);
+for (const item of videosPageItems) {
+  if (![item.title, item.titleEs].every((value) => typeof value === 'string' && value.trim())) {
+    fail(`item "${item.id}": provide a descriptive title and titleEs`);
+  }
+  if (!Array.isArray(item.tags) || !videoCategory(item) || !item.duration || !item.size) {
+    fail(`item "${item.id}": each video card needs a supported service tag, duration and size`);
   }
 }
 for (const item of sitemapVideoItems) {
-  if (!item.sitemap?.title || !item.sitemap?.description || !item.sitemap?.publicationDate) {
-    fail(`item "${item.id}": listed in sitemapVideos but sitemap.title/description/publicationDate missing`);
+  if (!videosPageItems.includes(item) || !item.sitemap?.description || !item.sitemap.descriptionEs ||
+      !/^\d{4}-\d{2}-\d{2}T/.test(item.sitemap.publicationDate) || !Number.isFinite(Date.parse(item.sitemap.publicationDate))) {
+    fail(`item "${item.id}": sitemap videos must be visible and have description, descriptionEs and publicationDate`);
   }
 }
 
 const referenced = new Set(
-  ['galleryPage', 'homeGallery', 'videosPage', 'sitemapGalleryImages', 'sitemapVideos']
+  ['galleryPage', 'homeGallery', 'videosPage', 'sitemapVideos']
     .flatMap((name) => (Array.isArray(surfaces?.[name]) ? surfaces[name] : []))
 );
-for (const id of byId.keys()) {
-  if (!referenced.has(id)) warn(`item "${id}" is not referenced by any surface`);
+for (const [id, item] of byId) {
+  // Keep alternate encodings in the source inventory without publishing the
+  // same frame twice. An alternate must point at a published item of its kind.
+  if (item.alternateOf) {
+    if (referenced.has(id) || !referenced.has(item.alternateOf) || byId.get(item.alternateOf)?.type !== item.type) {
+      fail(`item "${id}": invalid alternate of "${item.alternateOf}"`);
+    }
+  } else if (!referenced.has(id)) warn(`item "${id}" is not referenced by any surface`);
 }
 
 if (errors.length) {
@@ -307,63 +319,6 @@ function renderGalleryCards(list) {
   return cards.join('\n\n');
 }
 
-// Round 4: each card fits its clip's own frame (portrait clips get portrait
-// cards) and shows the running time read from the file plus the service tag,
-// or "On the job" when the clip has none. No invented titles.
-const SERVICE_TAGS = {
-  'lawn-care': ['quote.select.lawn', 'Lawn Care'],
-  'tree-service': ['quote.select.tree', 'Tree Service'],
-  landscaping: ['quote.select.landscaping', 'Landscaping'],
-  'snow-removal': ['quote.select.snow', 'Snow Removal'],
-  'leaf-removal': ['quote.select.leaf', 'Leaf Removal'],
-  'gutter-cleaning': ['quote.select.gutter', 'Gutter Cleaning'],
-  'pressure-washing': ['quote.select.pressure', 'Pressure Washing'],
-};
-const clock = (seconds) => {
-  const total = Math.max(1, Math.round(seconds));
-  return { text: `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`, iso: `PT${Math.floor(total / 60)}M${total % 60}S` };
-};
-const videoMeta = (item) => {
-  if (!item.duration) return '';
-  const time = clock(item.duration);
-  const tag = (item.tags || []).find((t) => SERVICE_TAGS[t]);
-  const [key, text] = tag ? SERVICE_TAGS[tag] : ['video.onTheJob', 'On the job'];
-  const language = item.lang ? `<span aria-hidden="true"> · </span><span class="video-lang" lang="${item.lang}">${LANG_NAMES[item.lang]}</span>` : '';
-  return `                    <p class="video-meta"><time datetime="${time.iso}">${time.text}</time><span aria-hidden="true"> · </span><span data-i18n-key="${key}">${text}</span>${language}</p>`;
-};
-const frameStyle = (item) => {
-  if (Array.isArray(item.size)) return ` style="padding-bottom:${((item.size[1] / item.size[0]) * 100).toFixed(4)}%"`;
-  return item.orientation === 'portrait' ? ' style="padding-bottom:177.777778%"' : '';
-};
-
-function renderVideoCards(list) {
-  const cards = list.map((item, index) => {
-    const poster = item.posterSmall || item.poster;
-    const posterAttr = index < 3
-      ? `poster="/${escapeHtml(poster)}"`
-      : `data-poster="/${escapeHtml(poster)}"`;
-    const label = item.sitemap?.title || `Hernandez Landscape project video ${index + 1}`;
-    return [
-    `                <div class="video-card group${Array.isArray(item.size) && item.size[1] > item.size[0] ? ' is-portrait' : ''}${item.promo ? ' is-promo' : ''}">`,
-    `                    <div class="video-wrapper relative"${frameStyle(item)}>`,
-    `                        <video controls playsinline preload="none" ${posterAttr} aria-label="${escapeHtml(label)}"${item.lang && item.lang !== 'en' ? ` lang="${item.lang}"` : ''} class="w-full h-full object-cover">`,
-    `                            <source src="/${escapeHtml(item.src)}" type="video/mp4">`,
-    ...(item.captions
-      ? [`                            <track kind="captions" src="/${escapeHtml(item.captions)}" srclang="${item.lang}" label="${LANG_NAMES[item.lang]}" default>`]
-      : []),
-    '                            Your browser does not support the video tag.',
-    '                        </video>',
-    '                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">',
-    `                            ${icon('play-circle', 'text-white text-5xl opacity-80')}`,
-    '                        </div>',
-    '                    </div>',
-    ...(videoMeta(item) ? [videoMeta(item)] : []),
-    '                </div>',
-    ].join('\n');
-  });
-  return cards.join('\n\n');
-}
-
 function renderStaticImagesArray(list) {
   const objects = list.map((item) => [
     '      {',
@@ -386,20 +341,20 @@ function renderSitemapImages(list) {
   const entries = list.map((item) => [
     '    <image:image>',
     `      <image:loc>${escapeXml(absUrl(item.src))}</image:loc>`,
-    `      <image:title>${escapeXml(item.sitemap.title)}</image:title>`,
-    `      <image:caption>${escapeXml(item.sitemap.caption)}</image:caption>`,
     '    </image:image>',
   ].join('\n'));
   return entries.join('\n');
 }
 
-function renderSitemapVideos(list) {
+function renderSitemapVideos(list, lang) {
+  const es = lang === 'es';
   const entries = list.map((item) => [
     '    <video:video>',
     `      <video:thumbnail_loc>${escapeXml(absUrl(item.poster))}</video:thumbnail_loc>`,
-    `      <video:title>${escapeXml(item.sitemap.title)}</video:title>`,
-    `      <video:description>${escapeXml(item.sitemap.description)}</video:description>`,
+    `      <video:title>${escapeXml(es ? item.titleEs : item.title)}</video:title>`,
+    `      <video:description>${escapeXml(es ? item.sitemap.descriptionEs : item.sitemap.description)}</video:description>`,
     `      <video:content_loc>${escapeXml(absUrl(item.src))}</video:content_loc>`,
+    `      <video:duration>${Math.round(item.duration)}</video:duration>`,
     `      <video:publication_date>${escapeXml(item.sitemap.publicationDate)}</video:publication_date>`,
     '      <video:family_friendly>yes</video:family_friendly>',
     '    </video:video>',
@@ -476,14 +431,17 @@ updateFile('gallery/index.html', [
   { marker: MARKERS.galleryPage, body: renderGalleryCards(galleryPageItems) },
 ]);
 updateFile('videos/index.html', [
-  { marker: MARKERS.videosPage, body: renderVideoCards(videosPageItems) },
+  { marker: MARKERS.videosPage, body: renderVideoCards(videosPageItems, 'en') },
+  { marker: MARKERS.videoSchema, body: renderVideoSchema(sitemapVideoItems, 'en', baseUrl) },
 ]);
 updateFile('assets/js/static-gallery.js', [
   { marker: MARKERS.homeGallery, body: renderStaticImagesArray(homeGalleryItems) },
 ]);
 updateFile('sitemap.xml', [
-  { marker: MARKERS.sitemapImages, body: renderSitemapImages(sitemapImageItems) },
-  { marker: MARKERS.sitemapVideos, body: renderSitemapVideos(sitemapVideoItems) },
+  { marker: MARKERS.sitemapImages, body: renderSitemapImages(galleryPageItems) },
+  { marker: MARKERS.sitemapVideos, body: renderSitemapVideos(sitemapVideoItems, 'en') },
+  { marker: MARKERS.sitemapImagesEs, body: renderSitemapImages(galleryPageItems) },
+  { marker: MARKERS.sitemapVideosEs, body: renderSitemapVideos(sitemapVideoItems, 'es') },
 ]);
 
 if (errors.length) {

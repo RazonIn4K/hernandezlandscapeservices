@@ -27,23 +27,6 @@
             outline-offset: 2px;
         }
         
-        /* Hero */
-        .hero-bg {
-            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('../../hernandez_images/web_Wideshot_Bestlandscape.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            min-height: 40vh;
-        }
-
-        @media (max-width: 1024px) {
-            .hero-bg {
-                background-attachment: scroll;
-                background-position: center center;
-            }
-        }
-
-
         /* Before/After Slider Styles */
         .before-after-container {
             position: relative;
@@ -226,35 +209,7 @@
                 padding: 0.22rem 0.45rem !important;
             }
 
-            .hero-bg {
-                min-height: auto;
-                padding-top: 2.5rem;
-                padding-bottom: 2.5rem;
-            }
-
-            .hero-bg > div {
-                max-width: 100%;
-                padding-top: 3rem !important;
-                padding-bottom: 3rem !important;
-            }
-
-            .hero-bg h1 {
-                font-size: clamp(2rem, 10vw, 2.6rem) !important;
-                line-height: 1.05 !important;
-                overflow-wrap: break-word;
-            }
-
-            .hero-bg p {
-                font-size: 1rem !important;
-                line-height: 1.45 !important;
-            }
-
-            section {
-                padding-top: 3.25rem !important;
-                padding-bottom: 3.25rem !important;
-            }
-
-            section h2 {
+            section h2:not(.sr-only) {
                 font-size: clamp(1.65rem, 8vw, 2rem) !important;
                 line-height: 1.12 !important;
             }

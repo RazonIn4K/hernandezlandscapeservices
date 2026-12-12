@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Build the Spanish gallery from the English page and the shared dictionary.
-// Photo cards are first generated into gallery/index.html by update-media.mjs.
-// Keeping this page generated gives both languages the same photos, order,
-// comparison control, and footer as the source gallery changes.
+// Build both Spanish libraries from their English pages. The two languages
+// use the same job photos, clips, captions, comparison control and footer.
+import { renderVideoCards, renderVideoSchema } from './video-library.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -12,8 +11,6 @@ import { withIconSprite } from './icons.mjs';
 import { applyBusinessNode } from './business-node.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE = path.join(ROOT, 'gallery', 'index.html');
-const OUT = path.join(ROOT, 'es', 'gallery', 'index.html');
 const CHECK = process.argv.includes('--check');
 const fail = (message) => {
   console.error(`build-es-gallery: ${message}`);
@@ -31,108 +28,143 @@ const es = (key) => {
   return value;
 };
 
-const head = `    <title>Fotos de jardinería y árboles | Hernandez</title>
-    <meta name="description" content="Mira fotos de césped, jardineras, trabajo de árboles y equipo de Hernandez Landscape &amp; Tree Service LLC.">
+const media = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'gallery.json'), 'utf8'));
+const byId = new Map(media.items.map((item) => [item.id, item]));
+const site = media.baseUrl;
+const pages = {
+  gallery: {
+    title: 'Fotos de jardinería y árboles en DeKalb | Hernandez',
+    description: 'Compare el césped antes y después de la limpieza y vea los proyectos de retiro de árboles, jardinería y muros de piedra en el condado de DeKalb.',
+    image: 'google-profile-2026-branded-truck-trailers.jpg',
+    alt: 'Camioneta de Hernandez Landscape junto a dos remolques',
+    nav: 'work',
+  },
+  videos: {
+    title: 'Videos de jardinería y árboles en DeKalb | Hernandez',
+    description: 'Vea videos de trabajos en el condado de DeKalb. Explore el retiro de árboles, la trituración de tocones, el corte de césped y la instalación de adoquines.',
+    image: 'crew-promo-2026-es-poster.jpg',
+    alt: 'Camioneta y remolque de Hernandez Landscape junto al césped',
+    nav: 'videos',
+  },
+};
+
+function buildPage(page, { title, description, image, alt, nav }) {
+  const source = path.join(ROOT, page, 'index.html');
+  const out = path.join(ROOT, 'es', page, 'index.html');
+  const url = `${site}/es/${page}/`;
+  const head = `    <title>${title}</title>
+    <meta name="description" content="${description}">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta property="og:title" content="Fotos de jardinería y árboles | Hernandez">
-    <meta property="og:description" content="Fotos de césped, jardineras y trabajo de árboles del equipo de Hernandez Landscape.">
-    <meta property="og:image" content="https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg">
-    <meta property="og:image:alt" content="Camioneta de Hernandez Landscape junto a dos remolques">
-    <meta property="og:url" content="https://hernandezlandscapeservices.com/es/gallery/">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${description}">
+    <meta property="og:image" content="${site}/hernandez_images/${image}">
+    <meta property="og:image:alt" content="${alt}">
+    <meta property="og:url" content="${url}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Hernandez Landscape & Tree Service LLC">
+    <meta property="og:site_name" content="Hernandez Landscape &amp; Tree Service LLC">
     <meta property="og:locale" content="es_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Fotos de jardinería y árboles | Hernandez">
-    <meta name="twitter:description" content="Fotos de césped, jardineras y trabajo de árboles del equipo de Hernandez Landscape.">
-    <meta name="twitter:image" content="https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg">
-    <meta name="twitter:image:alt" content="Camioneta de Hernandez Landscape junto a dos remolques">
-    <link rel="canonical" href="https://hernandezlandscapeservices.com/es/gallery/">
-    <link rel="alternate" hreflang="en" href="https://hernandezlandscapeservices.com/gallery/">
-    <link rel="alternate" hreflang="es" href="https://hernandezlandscapeservices.com/es/gallery/">
-    <link rel="alternate" hreflang="x-default" href="https://hernandezlandscapeservices.com/gallery/">
+    <meta name="twitter:title" content="${title}">
+    <meta name="twitter:description" content="${description}">
+    <meta name="twitter:image" content="${site}/hernandez_images/${image}">
+    <meta name="twitter:image:alt" content="${alt}">
+    <link rel="canonical" href="${url}">
+    <link rel="alternate" hreflang="en" href="${site}/${page}/">
+    <link rel="alternate" hreflang="es" href="${url}">
+    <link rel="alternate" hreflang="x-default" href="${site}/${page}/">
 
 `;
 
-let html = fs.readFileSync(SOURCE, 'utf8');
-html = html.replace('<html lang="en">', '<!-- Generated by scripts/build-es-gallery.mjs from gallery/index.html. Do not edit by hand. -->\n<html lang="es">');
-if (!html.includes('<html lang="es">')) fail('English gallery language tag not found');
-const headStart = html.indexOf('    <title>');
-const headEnd = html.indexOf('    <!-- Favicons -->', headStart);
-if (headStart < 0 || headEnd < headStart) fail('gallery head anchors not found');
-html = html.slice(0, headStart) + head + html.slice(headEnd);
+  let html = fs.readFileSync(source, 'utf8');
+  html = html.replace('<html lang="en">', `<!-- Generated by scripts/build-es-gallery.mjs from ${page}/index.html. Do not edit by hand. -->\n<html lang="es">`);
+  if (!html.includes('<html lang="es">')) fail('English source language tag not found');
+  const headStart = html.indexOf('    <title>');
+  const headEnd = html.indexOf('    <!-- Favicons -->', headStart);
+  if (headStart < 0 || headEnd < headStart) fail('media head anchors not found');
+  html = html.slice(0, headStart) + head + html.slice(headEnd);
 
-// Rewrite source links before inserting the Spanish header. Links with no
-// Spanish page stay on their English URL with a language annotation.
-html = html.replace(/<a\b[^>]*>/gi, (tag) => {
-  const match = tag.match(/\bhref="([^"]*)"/);
-  if (!match) return tag;
-  const href = match[1];
-  if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/es/')) return tag;
-  const [route, rest = ''] = href.split(/(?=[?#])/);
-  const mapped = route === '/' ? `/es/${rest}` : TWINS.includes(route) ? `/es${route}${rest}` : href;
-  let next = tag.replace(`href="${href}"`, `href="${mapped}"`);
-  if (mapped === href && !/\bhreflang=/.test(next)) next = next.replace(/>$/, ' hreflang="en">');
-  return next;
-});
+  // Rewrite source links before inserting the Spanish header. Links with no
+  // Spanish page stay on their English URL with a language annotation.
+  html = html.replace(/<a\b[^>]*>/gi, (tag) => {
+    const match = tag.match(/\bhref="([^"]*)"/);
+    if (!match) return tag;
+    const href = match[1];
+    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/es/')) return tag;
+    const route = href.split(/[?#]/, 1)[0];
+    const rest = href.slice(route.length);
+    const mapped = route === '/' ? `/es/${rest}` : TWINS.includes(route) ? `/es${route}${rest}` : href;
+    let next = tag.replace(`href="${href}"`, `href="${mapped}"`);
+    if (mapped === href && !/\bhreflang=/.test(next)) next = next.replace(/>$/, ' hreflang="en">');
+    return next;
+  });
 
-const headerStart = html.search(/^[ \t]*<header\b/m);
-const headerEnd = html.indexOf('</header>', headerStart);
-if (headerStart < 0 || headerEnd < 0) fail('gallery header not found');
-html = html.slice(0, headerStart) + renderSiteHeader({
-  lang: 'es',
-  alt: altFor('/es/gallery/'),
-  quoteHref: '/es/#quote',
-  current: 'work',
-}) + html.slice(headerEnd + '</header>'.length);
+  const headerStart = html.search(/^[ \t]*<header\b/m);
+  const headerEnd = html.indexOf('</header>', headerStart);
+  if (headerStart < 0 || headerEnd < 0) fail('media header not found');
+  html = html.slice(0, headerStart) + renderSiteHeader({
+    lang: 'es',
+    alt: altFor(`/es/${page}/`),
+    quoteHref: '/es/#quote',
+    current: nav,
+  }) + html.slice(headerEnd + '</header>'.length);
 
-// Gallery keys sit on leaf elements, so the source markup remains intact and
-// only their text changes. Attribute keys translate alt text and ARIA labels.
-html = html.replace(/<([a-z][\w-]*)\b([^>]*\bdata-i18n-key="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/gi,
-  (_, tag, attrs, key) => `<${tag}${attrs}>${es(key)}</${tag}>`);
-html = html.replace(/<[^>]+>/g, (tag) => {
-  let next = tag;
-  for (const [keyAttr, target] of [['data-i18n-alt', 'alt'], ['data-i18n-aria-label', 'aria-label'], ['data-i18n-aria-valuetext', 'aria-valuetext']]) {
-    const key = next.match(new RegExp(`\\b${keyAttr}="([^"]+)"`))?.[1];
-    if (key) {
-      const translated = target === 'aria-valuetext' ? es(key).replace('{{value}}', '50') : es(key);
-      const value = translated.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-      next = next.replace(new RegExp(`\\b${target}="[^"]*"`), `${target}="${value}"`);
+  // Translation keys sit on leaf elements, so the source markup remains intact and
+  // only their text changes. Attribute keys translate alt text and ARIA labels.
+  html = html.replace(/<([a-z][\w-]*)\b([^>]*\bdata-i18n-key="([^"]+)"[^>]*)>([\s\S]*?)<\/\1>/gi,
+    (_, tag, attrs, key) => `<${tag}${attrs}>${es(key)}</${tag}>`);
+  html = html.replace(/<[^>]+>/g, (tag) => {
+    let next = tag;
+    for (const [keyAttr, target] of [['data-i18n-alt', 'alt'], ['data-i18n-aria-label', 'aria-label'], ['data-i18n-aria-valuetext', 'aria-valuetext']]) {
+      const key = next.match(new RegExp(`\\b${keyAttr}="([^"]+)"`))?.[1];
+      if (key) {
+        const translated = target === 'aria-valuetext' ? es(key).replace('{{value}}', '50') : es(key);
+        const value = translated.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+        next = next.replace(new RegExp(`\\b${target}="[^"]*"`), `${target}="${value}"`);
+      }
     }
-  }
-  return next;
-});
+    return next;
+  });
 
-// The gallery schema contains one business node shared across languages and
-// five representative photos. Translate page and image descriptions here.
-const media = JSON.parse(fs.readFileSync(path.join(ROOT, 'media', 'gallery.json'), 'utf8'));
-const idBySrc = new Map(media.items.map((item) => [`https://hernandezlandscapeservices.com/${item.src}`, item.id]));
-html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i, (_, open, body, close) => {
-  const schema = JSON.parse(body);
-  schema.name = 'Fotos de trabajos de Hernandez Landscape & Tree Service LLC';
-  schema.url = 'https://hernandezlandscapeservices.com/es/gallery/';
-  schema.inLanguage = 'es';
-  for (const image of schema.associatedMedia ?? []) {
-    const id = idBySrc.get(image.contentUrl);
-    if (!id) fail(`gallery schema image not found in media/gallery.json: ${image.contentUrl}`);
-    image.caption = es(`gallery.note.${id.replace(/-/g, '_')}`);
-  }
-  return `${open}\n${JSON.stringify(schema, null, 4)}\n    ${close}`;
-});
 
-html = withIconSprite(applyBusinessNode(html));
-html = html.replace(/^[ \t]+$/gm, '');
-const untranslatedLinks = [...html.matchAll(/<a\b[^>]*>/gi)]
-  .map(([tag]) => tag)
-  .filter((tag) => !tag.includes('class="lang-link"'))
-  .filter((tag) => /href="\/(?:#quote|gallery\/|service-areas\/)/.test(tag));
-if (untranslatedLinks.length) fail('untranslated gallery or quote link remains');
-const previous = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-if (CHECK) {
-  if (previous !== html) fail('es/gallery/index.html is out of date. Run: node scripts/build-es-gallery.mjs');
-  console.log('build-es-gallery --check: es/gallery/index.html in sync.');
-} else {
-  fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  if (previous !== html) fs.writeFileSync(OUT, html);
-  console.log(`build-es-gallery: es/gallery/index.html ${previous === html ? 'unchanged' : 'written'}.`);
+  if (page === 'videos') {
+    const items = (key) => media.surfaces[key].map((id) => byId.get(id));
+    // Lead with the Spanish cut for Spanish visitors. Keep every other clip in order.
+    const clips = items('videosPage').sort((a, b) => Number(b.lang === 'es') - Number(a.lang === 'es'));
+    const cards = renderVideoCards(clips, 'es');
+    const schema = renderVideoSchema(items('sitemapVideos'), 'es', site);
+    html = html.replace(/(<!-- VIDEOS:GENERATED:START -->\n)[\s\S]*?(\n +<!-- VIDEOS:GENERATED:END -->)/,
+      (_, open, close) => open + cards + close);
+    html = html.replace(/(<!-- VIDEO-SCHEMA:GENERATED:START -->\n)[\s\S]*?(\n +<!-- VIDEO-SCHEMA:GENERATED:END -->)/,
+      (_, open, close) => open + schema + close);
+  } else {
+    const idBySrc = new Map(media.items.map((item) => [`${site}/${item.src}`, item.id]));
+    html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i, (_, open, body, close) => {
+      const schema = JSON.parse(body);
+      schema.name = title;
+      schema.url = url;
+      schema.inLanguage = 'es';
+      for (const image of schema.associatedMedia ?? []) {
+        const id = idBySrc.get(image.contentUrl);
+        if (!id) fail(`gallery schema image not found in media/gallery.json: ${image.contentUrl}`);
+        image.caption = es(`gallery.note.${id.replace(/-/g, '_')}`);
+      }
+      return `${open}\n${JSON.stringify(schema, null, 4)}\n    ${close}`;
+    });
+  }
+
+  html = withIconSprite(applyBusinessNode(html)).replace(/^[ \t]+$/gm, '');
+  const untranslated = [...html.matchAll(/<a\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .filter((tag) => !tag.includes('class="lang-link"'))
+    .filter((tag) => /href="\/(?:#quote|gallery\/|videos\/|service-areas\/)/.test(tag));
+  if (untranslated.length) fail(`untranslated link on /es/${page}/`);
+  const previous = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
+  if (CHECK && previous !== html) fail(`es/${page}/index.html is out of date. Run npm run build:es`);
+  if (!CHECK && previous !== html) {
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, html);
+  }
+  console.log(`build-es-gallery: es/${page}/index.html ${previous === html ? 'in sync' : 'written'}.`);
 }
+
+for (const [page, options] of Object.entries(pages)) buildPage(page, options);

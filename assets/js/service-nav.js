@@ -78,9 +78,9 @@
 
     [
       [isSpanish ? "/es/#services" : "/#services", labels.services, ""],
-      [isSpanish ? "/es/#gallery" : "/gallery/", labels.work, ""],
-      [isSpanish ? "/es/#videos" : "/videos/", labels.videos, ""],
-      [isSpanish ? "/es/#service-area" : "/service-areas/", labels.areas, ""],
+      [isSpanish ? "/es/gallery/" : "/gallery/", labels.work, ""],
+      [isSpanish ? "/es/videos/" : "/videos/", labels.videos, ""],
+      [isSpanish ? "/es/service-areas/" : "/service-areas/", labels.areas, ""],
       [isSpanish ? "/es/#quote" : "/#quote", labels.quote, "quote"],
     ].forEach(function (item) {
       var link = document.createElement("a");

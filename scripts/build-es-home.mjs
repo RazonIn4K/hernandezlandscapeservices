@@ -16,7 +16,8 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { renderSiteHeader, altFor, TWINS } from './site-header.mjs';
 import { withIconSprite } from './icons.mjs';
-import { applyBusinessNode } from './business-node.mjs';
+import { businessNode } from './business-node.mjs';
+import { serviceLinks } from './services.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -39,70 +40,67 @@ const es = (key) => {
   return value;
 };
 
-// ---- Head metadata for /es/ (unchanged from the hand-written Spanish page) ----
-const HEAD = `    <title>Paisajismo y retiro de árboles en DeKalb | Hernandez</title>
-    <meta name="description" content="Servicios de paisajismo y retiro de árboles en DeKalb County. Cotización gratis. Llame al (815) 501-1478 — se habla español." />
+// Homepage search and share cards use the same localized title and description.
+const SITE = 'https://hernandezlandscapeservices.com';
+const URL_ES = SITE + '/es/';
+const TITLE = 'Jardinería y cuidado de árboles en DeKalb | Hernandez';
+const DESCRIPTION = 'Corte de césped, diseño de jardines, poda y retiro de árboles en DeKalb, Sycamore y alrededores. Pida una cotización gratis en español al (815) 501-1478.';
+const SHARE_PHOTO = SITE + '/hernandez_images/google-profile-2026-branded-truck-trailers.jpg';
+const SHARE_ALT = 'Camionetas y remolques de Hernandez Landscape en el condado de DeKalb';
+const HEAD = `    <title>${TITLE}</title>
+    <meta name="description" content="${DESCRIPTION}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
-    <meta property="og:title" content="Paisajismo y retiro de árboles en DeKalb | Hernandez" />
-    <meta property="og:description" content="Servicios de paisajismo y retiro de árboles en DeKalb County. Cotización gratis. Se habla español." />
-    <meta property="og:image" content="https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg" />
-    <meta property="og:image:alt" content="Equipo de Hernandez Landscape trabajando en árboles en DeKalb County" />
-    <meta property="og:url" content="https://hernandezlandscapeservices.com/es/" />
+    <meta property="og:title" content="${TITLE}" />
+    <meta property="og:description" content="${DESCRIPTION}" />
+    <meta property="og:image" content="${SHARE_PHOTO}" />
+    <meta property="og:image:alt" content="${SHARE_ALT}" />
+    <meta property="og:url" content="${URL_ES}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Hernandez Landscape & Tree Service LLC" />
     <meta property="og:locale" content="es_US" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Paisajismo y retiro de árboles en DeKalb | Hernandez" />
-    <meta name="twitter:description" content="Paisajismo y retiro de árboles en DeKalb County. Cotización gratis al (815) 501-1478." />
-    <meta name="twitter:image" content="https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg" />
-    <meta name="twitter:image:alt" content="Equipo de Hernandez Landscape trabajando en árboles en DeKalb County" />
+    <meta name="twitter:title" content="${TITLE}" />
+    <meta name="twitter:description" content="${DESCRIPTION}" />
+    <meta name="twitter:image" content="${SHARE_PHOTO}" />
+    <meta name="twitter:image:alt" content="${SHARE_ALT}" />
 
-    <link rel="canonical" href="https://hernandezlandscapeservices.com/es/" />
-    <link rel="alternate" hreflang="en" href="https://hernandezlandscapeservices.com/" />
-    <link rel="alternate" hreflang="es" href="https://hernandezlandscapeservices.com/es/" />
-    <link rel="alternate" hreflang="x-default" href="https://hernandezlandscapeservices.com/" />
+    <link rel="canonical" href="${URL_ES}" />
+    <link rel="alternate" hreflang="en" href="${SITE}/" />
+    <link rel="alternate" hreflang="es" href="${URL_ES}" />
+    <link rel="alternate" hreflang="x-default" href="${SITE}/" />
 `;
 
-const JSON_LD = `    <script type="application/ld+json">
+const crew = SITE + '/hernandez_images/job-2026-11-pine-removal-crew.jpg';
+const company = businessNode(crew);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Service",
-          "@id": "https://hernandezlandscapeservices.com/es/#service",
-          "name": "Servicios de paisajismo y árboles",
-          "inLanguage": "es",
-          "provider": {
-            "@type": "HomeAndConstructionBusiness",
-            "name": "Hernandez Landscape & Tree Service LLC",
-            "image": "https://hernandezlandscapeservices.com/hernandez_images/web_Logo_New_256.png",
-            "telephone": "+1-815-501-1478",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "1029 Lewis St",
-              "addressLocality": "DeKalb",
-              "addressRegion": "IL",
-              "postalCode": "60115",
-              "addressCountry": "US"
-            }
-          },
-          "areaServed": [
-            { "@type": "City", "name": "DeKalb", "containedInPlace": { "@type": "State", "name": "Illinois" } },
-            { "@type": "City", "name": "Sycamore", "containedInPlace": { "@type": "State", "name": "Illinois" } },
-            { "@type": "City", "name": "Cortland", "containedInPlace": { "@type": "State", "name": "Illinois" } }
-          ],
-          "description": "Paisajismo, corte de pasto, poda y retiro de árboles en DeKalb County, IL."
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": "https://hernandezlandscapeservices.com/es/#breadcrumb",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio (ES)", "item": "https://hernandezlandscapeservices.com/es/" }
-          ]
-        }
-      ]
-    }
+      '@type': 'WebPage', '@id': URL_ES + '#webpage', url: URL_ES,
+      name: TITLE, description: DESCRIPTION, inLanguage: 'es',
+      isPartOf: { '@id': SITE + '/#website' },
+      about: { '@id': company['@id'] },
+      mainEntity: { '@id': URL_ES + '#service' },
+      primaryImageOfPage: { '@type': 'ImageObject', url: crew },
+    },
+    {
+      '@type': 'Service', '@id': URL_ES + '#service', url: URL_ES,
+      name: 'Jardinería y cuidado de árboles', description: DESCRIPTION,
+      provider: company, areaServed: company.areaServed,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog', name: 'Servicios de jardinería y árboles',
+        itemListElement: serviceLinks('es').map(({ name, route }) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', '@id': SITE + route + '#service', name, url: SITE + route },
+        })),
+      },
+    },
+  ],
+};
+const JSON_LD = `    <script type="application/ld+json">
+${JSON.stringify(graph, null, 2).split('\n').map((line) => '      ' + line).join('\n')}
     </script>`;
 
 // ---- Helpers ----
@@ -127,7 +125,8 @@ const rootSrcset = (srcset) =>
 function pageHref(href) {
   const url = rootUrl(href);
   if (!url.startsWith('/') || url.startsWith('//')) return { href: url };
-  const [pathPart, rest = ''] = url.split(/(?=[?#])/);
+  const pathPart = url.split(/[?#]/, 1)[0];
+  const rest = url.slice(pathPart.length);
   if (pathPart === '/' || pathPart === '/index.html') return { href: `/es/${rest}` };
   if (pathPart.startsWith('/es/')) return { href: url };
   if (TWINS.includes(pathPart)) return { href: `/es${pathPart}${rest}` };
@@ -289,10 +288,11 @@ body = body.slice(0, ldStart) + '@@JSONLD@@' + body.slice(ldEnd + '</script>'.le
 body = translate(body);
 body = body
   .replace('@@HEADER@@', renderSiteHeader({ lang: 'es', alt: altFor('/es/'), quoteHref: '#quote' }))
-  .replace('@@JSONLD@@', JSON_LD);
+  // Use a function so the business's literal $$ price range survives replacement.
+  .replace('@@JSONLD@@', () => JSON_LD);
 
 // Round 6 (06 C2): the provider becomes the one business node from schema.jsonld.
-const next = withIconSprite(applyBusinessNode(translate(head) + body));
+const next = withIconSprite(translate(head) + body);
 
 // Guard rails: nothing still pointing at the old in-place switch or at relative assets.
 for (const [label, re] of [

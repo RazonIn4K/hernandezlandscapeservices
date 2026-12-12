@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 import fs from 'node:fs';
+import { TWINS } from './site-header.mjs';
+import { serviceLinks } from './services.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -164,6 +166,7 @@ function fileExistsForPublicUrl(url) {
 
 const htmlFiles = walk();
 const indexableCanonicals = new Map();
+const graphs = new Map();
 const noindexCanonicals = new Map();
 
 for (const relPath of htmlFiles) {
@@ -213,7 +216,10 @@ for (const relPath of htmlFiles) {
         fail(`${relPath}: meta description is ${decodedLength} characters (must be ${DESCRIPTION_MIN_LENGTH}-${DESCRIPTION_MAX_LENGTH})`);
       }
     }
-    if (canonical) indexableCanonicals.set(canonical, relPath);
+    if (canonical && !['gallery.html', 'videos.html'].includes(relPath)) {
+      if (indexableCanonicals.has(canonical)) fail(`Duplicate canonical: ${canonical}`);
+      indexableCanonicals.set(canonical, relPath);
+    }
 
     if (!UTILITY_INDEXABLE.has(relPath)) {
       const ogTitle = extractProperty(html, 'og:title');
@@ -231,7 +237,7 @@ for (const relPath of htmlFiles) {
       if (!ogDescription) fail(`${relPath}: missing og:description`);
       if (!ogImage) fail(`${relPath}: missing og:image`);
       if (!ogImageAlt) fail(`${relPath}: missing og:image:alt`);
-      if (!ogUrl) fail(`${relPath}: missing og:url`);
+      if (!ogUrl || ogUrl !== canonical) fail(`${relPath}: og:url must match the canonical`);
       if (!twitterCard) fail(`${relPath}: missing twitter:card`);
       if (!twitterTitle) fail(`${relPath}: missing twitter:title`);
       if (!twitterDescription) fail(`${relPath}: missing twitter:description`);
@@ -250,6 +256,8 @@ for (const relPath of htmlFiles) {
   for (const [index, block] of jsonLdBlocks.entries()) {
     try {
       const data = JSON.parse(block[1].trim());
+      if (!graphs.has(canonical)) graphs.set(canonical, []);
+      graphs.get(canonical).push(...(data['@graph'] ?? [data]));
       if (data['@context'] !== 'https://schema.org') {
         fail(`${relPath}: JSON-LD block ${index + 1} is missing https://schema.org context`);
       }
@@ -259,8 +267,99 @@ for (const relPath of htmlFiles) {
   }
 }
 
+// Follow real anchors from the published home. A reciprocal hreflang link
+// alone is not an entry point for a visitor looking for a service or town.
+const pages = new Map();
+const titles = new Map();
+for (const [canonical, file] of indexableCanonicals) {
+  const html = read(file);
+  const title = decodeEntities(extractTitle(html));
+  if (titles.has(title)) fail(`${file}: same title as ${titles.get(title)}`);
+  titles.set(title, file);
+  if (canonical !== SITE_ORIGIN + '/' + file.replace(/index\.html$/, '')) {
+    fail(`${file}: canonical URL does not match its public path`);
+  }
+  const body = html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const ids = new Set([...body.matchAll(/\sid=["']([^"']+)["']/gi)].map((m) => m[1]));
+  const links = new Set();
+  for (const match of body.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) {
+    const link = new URL(decodeEntities(match[1]), canonical);
+    if (link.origin === SITE_ORIGIN) links.add(link.href);
+  }
+  pages.set(canonical, { file, html, ids, links });
+}
+
+const reached = new Set([SITE_ORIGIN + '/']);
+for (const url of reached) {
+  const page = pages.get(url);
+  if (!page) continue;
+  for (const href of page.links) {
+    const { origin, pathname, hash } = new URL(href);
+    const target = origin + pathname;
+    if (pages.has(target)) {
+      reached.add(target);
+      if (hash && !pages.get(target).ids.has(decodeURIComponent(hash.slice(1)))) {
+        fail(`${page.file}: missing section ${pathname}${hash}`);
+      }
+    } else if (!fileExistsForPublicUrl(target + (pathname.endsWith('/') ? 'index.html' : ''))) {
+      fail(`${page.file}: broken local link ${pathname}`);
+    }
+  }
+}
+for (const [url, { file }] of pages) {
+  if (!reached.has(url)) fail(`${file}: no path of internal links from the homepage`);
+}
+
+const pairedRoutes = ['/', ...TWINS];
+for (const route of pairedRoutes) {
+  const en = SITE_ORIGIN + route;
+  const es = SITE_ORIGIN + '/es' + route;
+  for (const [lang, url] of Object.entries({ en, es })) {
+    const page = pages.get(url);
+    if (!page) {
+      fail(`Missing indexable ${lang} page for ${route}`);
+      continue;
+    }
+    const { file, html } = page;
+    if (matchAttr(html, /<html\b[^>]+>/i, 'lang') !== lang) fail(`${file}: wrong document language`);
+    const links = [...html.matchAll(/<link\b[^>]*\bhreflang=["']([^"']+)["'][^>]*>/gi)];
+    for (const [code, expected] of Object.entries({ en, es, 'x-default': en })) {
+      const matches = links.filter((m) => m[1] === code);
+      if (matches.length !== 1 || matchAttr(matches[0][0], /<link\b[^>]*>/i, 'href') !== expected) {
+        fail(`${file}: expected one hreflang="${code}" pointing to ${expected}`);
+      }
+    }
+  }
+}
+
+// Both localized catalogs must lead to the same service entities as their pages.
+for (const lang of ['en', 'es']) {
+  const home = SITE_ORIGIN + (lang === 'es' ? '/es/' : '/');
+  const catalog = graphs.get(home)?.find((node) => node.hasOfferCatalog)?.hasOfferCatalog;
+  const offers = catalog?.itemListElement?.map((offer) => offer.itemOffered) ?? [];
+  const services = serviceLinks(lang);
+  if (offers.length !== services.length) fail(`${home}: service catalog is incomplete or duplicated`);
+  for (const { route } of services) {
+    const url = SITE_ORIGIN + route;
+    const matches = (node) => node?.['@type'] === 'Service' && node.url === url && node['@id'] === url + '#service';
+    const service = graphs.get(url)?.find(matches);
+    if (!service) fail(`${route}: missing matching Service URL and @id`);
+    if (!service?.image || !fileExistsForPublicUrl(service.image)) fail(`${route}: missing service photo`);
+    if (lang === 'es' && service) {
+      const en = graphs.get(url.replace('/es/', '/'))?.find((node) => node['@type'] === 'Service');
+      const towns = (entry) => (entry?.areaServed ?? []).map((town) => town.name).sort().join('|');
+      if (towns(service) !== towns(en)) fail(`${route}: service areas differ between languages`);
+    }
+    if (!offers.some(matches)) fail(`${home}: missing catalog link to ${route}`);
+  }
+}
+
 const sitemap = read('sitemap.xml');
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+if (sitemapUrls.size !== (sitemap.match(/<loc>/g) ?? []).length) fail('sitemap.xml: duplicate page URLs');
+for (const url of sitemapUrls) {
+  if (!indexableCanonicals.has(url)) fail(`sitemap.xml: no corresponding indexable page for ${url}`);
+}
 for (const [canonical, relPath] of indexableCanonicals) {
   if (!sitemapUrls.has(canonical)) {
     fail(`${relPath}: indexable canonical is missing from sitemap.xml (${canonical})`);
@@ -269,6 +368,25 @@ for (const [canonical, relPath] of indexableCanonicals) {
 for (const [canonical, relPath] of noindexCanonicals) {
   if (sitemapUrls.has(canonical)) {
     fail(`${relPath}: noindex canonical is listed in sitemap.xml (${canonical})`);
+  }
+}
+
+// Sitemap media must be present on the page named by each entry. The same
+// photo can appear on a service page and in both language galleries.
+for (const [entry] of sitemap.matchAll(/<url>[\s\S]*?<\/url>/g)) {
+  const url = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const page = pages.get(url);
+  if (!page) continue;
+  const sources = new Set([...page.html.matchAll(/<(?:img|source)\b[^>]*\ssrc=["']([^"']+)["']/gi)]
+    .map((m) => new URL(decodeEntities(m[1]), url).href));
+  const listed = new Set();
+  for (const match of entry.matchAll(/<(image:loc|video:content_loc)>([^<]+)<\/\1>/g)) {
+    const asset = decodeEntities(match[2]);
+    if (!sources.has(asset) || !fileExistsForPublicUrl(asset)) {
+      fail(`sitemap.xml: missing media on ${page.file}: ${asset}`);
+    }
+    if (listed.has(asset)) fail(`sitemap.xml: duplicate media on ${page.file}: ${asset}`);
+    listed.add(asset);
   }
 }
 
@@ -287,7 +405,7 @@ try {
 }
 
 console.log(`SEO check: ${htmlFiles.length} HTML files scanned`);
-console.log(`  indexable pages: ${indexableCanonicals.size}`);
+console.log(`  indexable pages: ${indexableCanonicals.size}, reachable from home: ${reached.size}, language pairs: ${pairedRoutes.length}`);
 console.log(`  noindex pages with canonical: ${noindexCanonicals.size}`);
 if (warnings.length) {
   console.warn(`Warnings (${warnings.length}):`);

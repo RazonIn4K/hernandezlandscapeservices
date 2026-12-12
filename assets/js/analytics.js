@@ -100,8 +100,11 @@
     // so it no longer competes with the first paint for bandwidth and CPU.
     var gtmRequested = false;
     var FIRST_INTERACTION = ["scroll", "pointerdown", "keydown", "touchstart"];
-    var loadGtm = function () {
+    var loadGtm = function (event) {
       if (gtmRequested) return;
+      // WebKit scrolls the filmstrip into position as it lays out the page.
+      // Only a document scroll should end the deferral. Taps and keys still do.
+      if (event && event.type === "scroll" && event.target !== document && event.target !== window) return;
       gtmRequested = true;
       FIRST_INTERACTION.forEach(function (type) {
         window.removeEventListener(type, loadGtm, true);

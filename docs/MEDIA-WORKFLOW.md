@@ -22,19 +22,24 @@ regenerates all the places that media appears, so the pages never drift apart.
 3. **Edit `media/gallery.json`**:
    - Add an item to `items` with `id`, `type` (`image` | `video`), `src`
      (must be under `hernandez_images/`), `alt` + `caption` for images,
-     `poster` for videos, plus `tags` and `featured` as appropriate.
+     `poster`, `size`, `duration`, `title` and `titleEs` for videos.
+     Use a service tag from `scripts/video-library.mjs` for video filters and links.
+     Add `stump-grinding` or `trimming` after `tree-service` when appropriate.
+   - For an alternate encoding of a photo already in public use, keep
+     `alternateOf` set to the published item's ID and omit it from the
+     surface lists so visitors see the photo once.
    - Optional per-surface fields: `gallery` (`title`, optional `titleKey`
      i18n key for the EN/ES toggle, optional `alt` override for the gallery
-     page) and `sitemap` (`title` + `caption` for images; `title`,
-     `description`, `publicationDate` for videos).
+     page) and `sitemap` (`description`, `descriptionEs` and a verified
+     `publicationDate` for videos).
    - Add the item's `id` to the `surfaces` lists where it should appear
      (ordered; first entry renders first):
      - `galleryPage` → photo cards on `gallery/index.html`
      - `homeGallery` → `staticImages` in `assets/js/static-gallery.js`
        (the homepage "Latest Uploads" carousel shows the first 6)
      - `videosPage` → video cards on `videos/index.html`
-     - `sitemapGalleryImages` / `sitemapVideos` → media entries in
-       `sitemap.xml` under the /gallery/ and /videos/ URLs
+     - `sitemapVideos` → dated videos for the sitemap and both pages’ structured data.
+       Sitemap images for both languages come from `galleryPage`.
    - Right-sized variants (round 4): run `python scripts/make_image_variants.py`
      (local-only, needs Pillow). It writes 480/800/1200 px WebP copies of each
      gallery/home photo (only widths below the original) and a ~40 KB 480 px
@@ -44,10 +49,15 @@ regenerates all the places that media appears, so the pages never drift apart.
      candidate and the `src`), the small poster, and the filmstrip data.
      `npm run media:budget` checks the variants (480w <= 150 KB, 800w <= 350 KB)
      and the small posters (<= 100 KB).
+   - Run `sh scripts/build-home-images.sh` when the header logo, crew photo
+     or service card images change. ImageMagick must support AVIF and WebP.
+     Check the framing against the new source dimensions before publishing.
+     The full-size crew photo remains in the gallery.
 4. **Regenerate**:
 
    ```sh
    npm run media:update
+   npm run build:es
    ```
 
    The script validates the manifest first (files exist on disk, required

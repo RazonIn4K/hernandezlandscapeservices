@@ -42,7 +42,7 @@ test('each Spanish twin is a proper pair of its English page', async ({ page, re
 test('retitled service pages name DeKalb', async ({ page }) => {
   for (const [path, title, h1] of [
     ['/es/lawn-care/', 'Cuidado del césped y corte de pasto en DeKalb | Hernandez', 'Cuidado del césped en DeKalb, IL'],
-    ['/es/tree-trimming-stump-grinding/', 'Poda de árboles y remoción de tocones en DeKalb | Hernandez', 'Poda de árboles y molienda de tocones en DeKalb County'],
+    ['/es/tree-trimming-stump-grinding/', 'Poda de árboles y remoción de tocones en DeKalb | Hernandez', 'Poda de árboles y trituración de tocones en DeKalb'],
     ['/leaf-removal/', 'Leaf Removal & Fall Cleanup in DeKalb, IL | Hernandez', 'Leaf Removal & Fall Cleanup in DeKalb, IL'],
   ] as const) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
@@ -93,7 +93,7 @@ test('every Spanish page links the English home and keeps quote links in Spanish
 test('the Spanish home keeps its keyword H1', async ({ page }) => {
   await page.goto('/es/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('h1')).toHaveCount(1);
-  expect((await page.locator('h1').textContent())!.replace(/\s+/g, ' ').trim()).toBe('Remoción de árboles, césped y jardinería en DeKalb, IL');
+  expect((await page.locator('h1').textContent())!.replace(/\s+/g, ' ').trim()).toBe('Jardinería y cuidado de árboles en DeKalb, IL');
 });
 
 // Spanish copy uses usted throughout (round 6 brief): the storm band's call
