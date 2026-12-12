@@ -17,8 +17,9 @@
  *                                                 (GALLERY-DATA:GENERATED)
  *        - the gallery <image:image> entries and the videos <video:video>
  *          entries in sitemap.xml                 (GALLERY-IMAGES / GALLERY-VIDEOS)
- *   3. leaves everything outside the markers byte-for-byte untouched (page
- *      entries in sitemap.xml are owned by hand / other tooling).
+ *        - both languages' project URLs in sitemap.xml (PROJECT-VIDEOS)
+ *   3. writes a complete page per language for each featured video with a
+ *      watch entry. Other generated surfaces use only the markers above.
  *
  * The script is idempotent: running it twice produces zero diff. It is
  * build-time generation into committed HTML (not runtime JS rendering), so
@@ -30,7 +31,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { withIconSprite } from './icons.mjs';
-import { LANG_NAMES, renderVideoCards, renderVideoSchema, videoCategory } from './video-library.mjs';
+import { LANG_NAMES, renderVideoCards, renderVideoSchema, videoCategory, watchPath } from './video-library.mjs';
+import { projectVideoPage } from './project-video-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT, 'media', 'gallery.json');
@@ -49,6 +51,7 @@ if (dictionaryStart < 0 || dictionaryEnd < 0) {
 const dictionary = vm.runInNewContext(`(${i18nSource.slice(dictionaryStart + 'const translations = '.length, dictionaryEnd + 4)})`);
 
 const MARKERS = {
+  watchPages: { start: '<!-- PROJECT-VIDEOS:GENERATED:START -->', end: '<!-- PROJECT-VIDEOS:GENERATED:END -->' },
   galleryPage: { start: '<!-- GALLERY:GENERATED:START -->', end: '<!-- GALLERY:GENERATED:END -->' },
   videoSchema: { start: '<!-- VIDEO-SCHEMA:GENERATED:START -->', end: '<!-- VIDEO-SCHEMA:GENERATED:END -->' },
   videosPage: { start: '<!-- VIDEOS:GENERATED:START -->', end: '<!-- VIDEOS:GENERATED:END -->' },
@@ -218,6 +221,9 @@ const galleryPageItems = resolveSurface('galleryPage', 'image');
 const homeGalleryItems = resolveSurface('homeGallery', 'image');
 const videosPageItems = resolveSurface('videosPage', 'video');
 const sitemapVideoItems = resolveSurface('sitemapVideos', 'video');
+const watchItems = videosPageItems.filter((item) => item.watch);
+const libraryItems = sitemapVideoItems.filter((item) => !item.watch);
+const languages = ['en', 'es'];
 
 for (const item of galleryPageItems) {
   if (!item.gallery || (!item.gallery.title && !item.gallery.titleKey)) {
@@ -239,6 +245,32 @@ for (const item of videosPageItems) {
   }
   if (!Array.isArray(item.tags) || !videoCategory(item) || !item.duration || !item.size) {
     fail(`item "${item.id}": each video card needs a supported service tag, duration and size`);
+  }
+  if (item.soundCaptions) {
+    if (item.captions || item.lang) fail(`item "${item.id}": use either spoken or ambient captions`);
+    for (const lang of languages) {
+      const src = item.soundCaptions[lang] || '';
+      if (!/^hernandez_images\/[a-z0-9-]+\.vtt$/.test(src) || !fs.existsSync(path.join(ROOT, src))) {
+        fail(`item "${item.id}": missing sound captions for ${lang}`);
+      }
+    }
+  }
+}
+const watchSlugs = new Set();
+for (const item of watchItems) {
+  const { slug, next } = item.watch;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || '') || watchSlugs.has(slug)) {
+    fail(`item "${item.id}": invalid or duplicate project slug`);
+  }
+  watchSlugs.add(slug);
+  if (!sitemapVideoItems.includes(item) || !item.posterSmall || next === item.id || !watchItems.includes(byId.get(next))) {
+    fail(`item "${item.id}": watch pages require sitemap metadata, a small poster and a related project`);
+  }
+  for (const lang of languages) {
+    const text = item.watch[lang];
+    if (!['title', 'note', 'tip', 'imageAlt'].every((key) => typeof text?.[key] === 'string' && text[key].trim())) {
+      fail(`item "${item.id}": incomplete project copy for ${lang}`);
+    }
   }
 }
 for (const item of sitemapVideoItems) {
@@ -362,6 +394,16 @@ function renderSitemapVideos(list, lang) {
   return entries.join('\n');
 }
 
+// List each video once per language, on its own page whenever one exists.
+function renderWatchEntries() {
+  return watchItems.flatMap((item) => languages.map((lang) => [
+    '  <url>',
+    `    <loc>${baseUrl}${watchPath(item, lang)}</loc>`,
+    renderSitemapVideos([item], lang),
+    '  </url>',
+  ].join('\n'))).join('\n');
+}
+
 // ---------------------------------------------------------------------------
 // Marker splicing
 // ---------------------------------------------------------------------------
@@ -410,12 +452,18 @@ function updateFile(relPath, transforms) {
   }
   if (errors.length) return;
   if (relPath.endsWith('.html')) updated = withIconSprite(updated);
+  writeOutput(relPath, original, updated);
+}
+
+function writeOutput(relPath, original, updated) {
+  const filePath = path.join(ROOT, relPath);
   if (updated === original) {
     console.log(`  ${relPath}: unchanged`);
   } else if (CHECK_MODE) {
     drifted.push(relPath);
     console.log(`  ${relPath}: STALE (does not match media/gallery.json)`);
   } else {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, updated);
     console.log(`  ${relPath}: updated`);
   }
@@ -438,11 +486,20 @@ updateFile('assets/js/static-gallery.js', [
   { marker: MARKERS.homeGallery, body: renderStaticImagesArray(homeGalleryItems) },
 ]);
 updateFile('sitemap.xml', [
+  { marker: MARKERS.watchPages, body: renderWatchEntries() },
   { marker: MARKERS.sitemapImages, body: renderSitemapImages(galleryPageItems) },
-  { marker: MARKERS.sitemapVideos, body: renderSitemapVideos(sitemapVideoItems, 'en') },
+  { marker: MARKERS.sitemapVideos, body: renderSitemapVideos(libraryItems, 'en') },
   { marker: MARKERS.sitemapImagesEs, body: renderSitemapImages(galleryPageItems) },
-  { marker: MARKERS.sitemapVideosEs, body: renderSitemapVideos(sitemapVideoItems, 'es') },
+  { marker: MARKERS.sitemapVideosEs, body: renderSitemapVideos(libraryItems, 'es') },
 ]);
+for (const item of watchItems) {
+  for (const lang of languages) {
+    const relPath = watchPath(item, lang).slice(1) + 'index.html';
+    const file = path.join(ROOT, relPath);
+    const original = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    writeOutput(relPath, original, projectVideoPage(item, byId.get(item.watch.next), lang, baseUrl));
+  }
+}
 
 if (errors.length) {
   console.error(`Failed with ${errors.length} error(s):`);

@@ -6,6 +6,7 @@
 
 import { icon } from './icons.mjs';
 import { serviceLinks } from './services.mjs';
+import gallery from '../media/gallery.json' with { type: 'json' };
 
 const COPY = {
   en: {
@@ -123,6 +124,7 @@ ${mob}
 export const TWINS = [
   '/gallery/',
   '/videos/',
+  ...gallery.items.filter((item) => item.watch).map((item) => `/videos/${item.watch.slug}/`),
   ...serviceLinks('en').map(({ route }) => route),
   '/service-areas/',
   '/service-areas/dekalb-il/',

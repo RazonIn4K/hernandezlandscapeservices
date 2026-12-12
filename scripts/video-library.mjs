@@ -11,20 +11,39 @@ const services = {
   'stump-grinding': ['tree-trimming-stump-grinding', 'Stump grinding', 'Trituración de tocones'],
   trimming: ['tree-trimming-stump-grinding', 'Tree trimming', 'Poda de árboles'],
 };
-const escape = (text) => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+export const escape = (text) => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const localizedTitle = (item, lang) => lang === 'es' ? item.titleEs : item.title;
 
 export function videoCategory(item) {
   return item.tags?.find((tag) => Object.hasOwn(services, tag));
 }
 
+export function videoService(item) {
+  const service = item.tags.includes('stump-grinding') ? 'stump-grinding'
+    : item.tags.includes('trimming') ? 'trimming' : videoCategory(item);
+  return services[service];
+}
+
+export function watchPath(item, lang) {
+  return `${lang === 'es' ? '/es' : ''}/videos/${item.watch.slug}/`;
+}
+
+export function captionTracks(item, lang) {
+  const tracks = item.captions ? { [item.lang]: item.captions } : item.soundCaptions ?? {};
+  return Object.entries(tracks).map(([code, src]) => {
+    const selected = code === (item.lang || lang) ? ' default' : '';
+    return `<track kind="captions" src="/${escape(src)}" srclang="${code}" label="${LANG_NAMES[code]}"${selected}>`;
+  });
+}
+
 function renderCard(item, index, lang) {
   const es = lang === 'es';
   const category = videoCategory(item);
-  const service = item.tags.includes('stump-grinding') ? 'stump-grinding'
-    : item.tags.includes('trimming') ? 'trimming' : category;
-  const [slug, english, spanish] = services[service];
+  const [slug, english, spanish] = videoService(item);
   const title = escape(localizedTitle(item, lang));
+  const heading = item.watch
+    ? `<a href="${watchPath(item, lang)}">${title}${icon('arrow-right')}</a>`
+    : title;
   const language = item.lang ? `<span aria-hidden="true"> · </span><span class="video-lang" lang="${item.lang}">${LANG_NAMES[item.lang]}</span>` : '';
   const poster = escape(item.posterSmall || item.poster);
   const [width, height] = item.size;
@@ -36,16 +55,14 @@ function renderCard(item, index, lang) {
     `                    <div class="video-wrapper relative" style="padding-bottom:${((height / width) * 100).toFixed(4)}%">`,
     `                        <video controls playsinline preload="none" ${index < 3 ? 'poster' : 'data-poster'}="/${poster}" aria-label="${title}"${spoken} class="w-full h-full object-cover">`,
     `                            <source src="/${escape(item.src)}" type="video/mp4">`,
-    ...(item.captions ? [
-      `                            <track kind="captions" src="/${escape(item.captions)}" srclang="${item.lang}" label="${LANG_NAMES[item.lang]}" default>`,
-    ] : []),
+    ...captionTracks(item, lang).map((track) => `                            ${track}`),
     `                            ${es ? 'Su navegador no puede reproducir este video.' : 'Your browser does not support the video tag.'}`,
     '                        </video>',
     '                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none group-hover:opacity-0 transition-opacity duration-300 bg-black bg-opacity-20">',
     `                            ${icon('play-circle', 'text-white text-5xl opacity-80')}`,
     '                        </div>',
     '                    </div>',
-    `                    <h3>${title}</h3>`,
+    `                    <h3>${heading}</h3>`,
     `                    <p class="video-meta"><time datetime="PT${duration}S">${clock}</time><span aria-hidden="true"> · </span><a href="${es ? '/es' : ''}/${slug}/">${es ? spanish : english}</a>${language}</p>`,
     '                </div>',
   ].join('\n');
@@ -55,14 +72,14 @@ export function renderVideoCards(items, lang) {
   return items.map((item, index) => renderCard(item, index, lang)).join('\n\n');
 }
 
-// Only clips with a recorded publication date and a description belong in the graph.
-export function renderVideoSchema(items, lang, baseUrl) {
+// The library and dedicated project page describe the same video entity.
+export function videoObject(item, lang, baseUrl) {
   const es = lang === 'es';
-  const home = baseUrl + (es ? '/es/' : '/');
-  const url = home + 'videos/';
-  const clips = items.map((item) => ({
+  const url = baseUrl + (item.watch ? watchPath(item, lang) : es ? '/es/videos/' : '/videos/');
+  return {
     '@type': 'VideoObject',
     '@id': url + '#' + item.id,
+    ...(item.watch && { url, mainEntityOfPage: { '@id': url + '#webpage' } }),
     name: localizedTitle(item, lang),
     description: es ? item.sitemap.descriptionEs : item.sitemap.description,
     thumbnailUrl: baseUrl + '/' + item.poster,
@@ -71,7 +88,15 @@ export function renderVideoSchema(items, lang, baseUrl) {
     ...(item.lang && { inLanguage: item.lang }),
     contentUrl: baseUrl + '/' + item.src,
     publisher: { '@id': ORG_ID },
-  }));
+  };
+}
+
+// Only clips with a recorded publication date and a description belong in the graph.
+export function renderVideoSchema(items, lang, baseUrl) {
+  const es = lang === 'es';
+  const home = baseUrl + (es ? '/es/' : '/');
+  const url = home + 'videos/';
+  const clips = items.map((item) => videoObject(item, lang, baseUrl));
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [

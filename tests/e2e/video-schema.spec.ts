@@ -21,7 +21,12 @@ for (const path of ['/videos/', '/es/videos/']) {
       await expect(card.locator('video[controls]')).toHaveCount(1);
       await expect(card.locator('h3')).toHaveText(clip.name);
       await expect(card.locator('source').first()).toHaveAttribute('src', new URL(clip.contentUrl).pathname);
-      expect(new URL(clip['@id']).pathname).toBe(path);
+      const destination = item.watch ? path + item.watch.slug + '/' : path;
+      expect(new URL(clip['@id']).pathname).toBe(destination);
+      if (item.watch) {
+        await expect(card.locator('h3 a')).toHaveAttribute('href', destination);
+        expect(new URL(clip.url).pathname).toBe(destination);
+      }
       expect(clip.name).toBe(path.startsWith('/es/') ? item.titleEs : item.title);
       expect(clip.description).toBe(path.startsWith('/es/') ? item.sitemap.descriptionEs : item.sitemap.description);
       expect(clip.uploadDate).toBe(item.sitemap.publicationDate);
@@ -30,3 +35,31 @@ for (const path of ['/videos/', '/es/videos/']) {
     }
   });
 }
+
+test('each dated video has one sitemap entry per language at its primary location', async ({ page }) => {
+  const xml = await (await page.request.get('/sitemap.xml')).text();
+  const entries = await page.evaluate((source) => {
+    const doc = new DOMParser().parseFromString(source, 'application/xml');
+    const ns = 'http://www.google.com/schemas/sitemap-video/1.1';
+    return Array.from(doc.getElementsByTagName('url')).flatMap((url) => {
+      const loc = new URL(url.getElementsByTagName('loc')[0].textContent!).pathname;
+      return Array.from(url.getElementsByTagNameNS(ns, 'video'), (video) => ({
+        loc, src: new URL(video.getElementsByTagNameNS(ns, 'content_loc')[0].textContent!).pathname,
+        date: video.getElementsByTagNameNS(ns, 'publication_date')[0].textContent,
+        title: video.getElementsByTagNameNS(ns, 'title')[0].textContent,
+      }));
+    });
+  }, xml);
+  expect(entries).toHaveLength(2 * sitemapVideoIds.length);
+  for (const id of sitemapVideoIds) {
+    const item = mediaItem(id);
+    for (const root of ['/videos/', '/es/videos/']) {
+      expect(entries).toContainEqual({
+        loc: root + (item.watch ? item.watch.slug + '/' : ''),
+        src: '/' + item.src,
+        date: item.sitemap.publicationDate,
+        title: root.startsWith('/es/') ? item.titleEs : item.title,
+      });
+    }
+  }
+});

@@ -859,7 +859,8 @@ footer.bg-gray-900 .bg-gray-800 { background: rgba(233, 220, 195, 0.08) !importa
 @keyframes tape-out { to { transform: translateX(0); } }
 
 /* ---------- Craft · Cross-page transitions ---------- */
-@media (prefers-reduced-motion: no-preference) {
+/* Let native links accept the next click immediately in script-free browsers. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @view-transition { navigation: auto; }
 }
 #header { view-transition-name: site-header; }

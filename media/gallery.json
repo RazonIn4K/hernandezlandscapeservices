@@ -372,7 +372,7 @@
       "sitemap": {
         "description": "Walk through the finished backyard, past a circular fire pit and freshly edged lawn to the side gate.",
         "descriptionEs": "Vea el patio terminado, con un fogón circular, césped con bordes definidos y un paso lateral hasta la entrada.",
-        "publicationDate": "2026-05-19T00:00:00-05:00"
+        "publicationDate": "2026-02-13T15:19:44-06:00"
       }
     },
     {
@@ -390,7 +390,7 @@
       "sitemap": {
         "description": "See how the crew sets stone blocks along the front planting bed and works around the shrubs by the garage.",
         "descriptionEs": "El equipo coloca bloques de piedra alrededor de los arbustos del jardín delantero, junto al garaje.",
-        "publicationDate": "2026-05-19T00:00:00-05:00"
+        "publicationDate": "2026-02-13T15:19:44-06:00"
       }
     },
     {
@@ -408,7 +408,7 @@
       "sitemap": {
         "description": "A close look at how the crew fits the outer ring of blocks around the backyard fire pit.",
         "descriptionEs": "Vea de cerca cómo se ajustan los bloques del círculo exterior del fogón en el patio.",
-        "publicationDate": "2026-05-19T00:00:00-05:00"
+        "publicationDate": "2026-02-13T15:19:44-06:00"
       }
     },
     {
@@ -422,7 +422,12 @@
       "size": [720, 1280],
       "duration": 61,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A finished low block wall follows the edge of the front yard. Red mulch surrounds the shrubs near the entry and curves toward the side of the house.",
+        "descriptionEs": "Un muro bajo sigue el borde del jardín delantero. El mantillo rojo rodea los arbustos de la entrada y se extiende hacia el costado de la casa.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-1229",
@@ -435,7 +440,12 @@
       "size": [540, 960],
       "duration": 166,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The crew trims a large shrub near a window and clears the cuttings from the lawn along the front of the house.",
+        "descriptionEs": "El equipo recorta un arbusto grande junto a una ventana y recoge las ramas que quedaron en el césped frente a la casa.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-1268",
@@ -448,7 +458,12 @@
       "size": [540, 960],
       "duration": 157,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "Follow the new mulch line from the shrubs near the walkway to the planting beds along the backyard fence.",
+        "descriptionEs": "Recorra el nuevo borde de mantillo desde los arbustos junto al camino hasta las jardineras que siguen la cerca del patio.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-1425",
@@ -461,7 +476,12 @@
       "size": [720, 1280],
       "duration": 18,
       "tags": ["lawn-care"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The mower passes through patches of shade, leaving an even cut between the backyard trees and the fence.",
+        "descriptionEs": "La podadora pasa por las zonas de sombra y deja parejo el césped entre los árboles del patio y la cerca.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-1464",
@@ -474,7 +494,12 @@
       "size": [720, 1280],
       "duration": 12,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "See the crew trimming the upper edge of a hedge that has grown alongside the windows of a two-story home.",
+        "descriptionEs": "El equipo empareja la parte alta de un seto que creció junto a las ventanas de una casa de dos pisos.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-1878",
@@ -487,7 +512,12 @@
       "size": [720, 1280],
       "duration": 29,
       "tags": ["tree-service", "stump-grinding"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A close view of the red stump grinder working across a patch of exposed wood, roots and chips in the yard.",
+        "descriptionEs": "Vea de cerca cómo la trituradora roja avanza sobre la madera y las raíces que quedaron al descubierto en el jardín.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-1953",
@@ -500,7 +530,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["lawn-care"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A quick look at the Hernandez pickup and lawn equipment trailer arriving for a residential mowing job.",
+        "descriptionEs": "La camioneta de Hernandez llega a una casa con el remolque y el equipo para el corte de césped.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2031",
@@ -513,7 +548,12 @@
       "size": [1280, 1706],
       "duration": 3,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A crew member fits edging blocks along the planting bed between the lawn and the side of the house.",
+        "descriptionEs": "Un integrante del equipo acomoda los bloques que separan el césped de la jardinera junto a la casa.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2046",
@@ -526,7 +566,12 @@
       "size": [654, 872],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The original backyard fire pit has a metal insert and an uneven circle of blocks. See its condition before the rebuild.",
+        "descriptionEs": "Así se veía el fogón del patio antes de renovarlo, con un aro de metal y un círculo irregular de bloques.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2047",
@@ -539,7 +584,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "Watch a crew member lift the old edging blocks from around the base of a tree in the backyard.",
+        "descriptionEs": "Un integrante del equipo retira los bloques viejos que forman un borde alrededor del árbol del patio.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2048",
@@ -552,7 +602,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The crew prepares a round opening in the lawn and covers the exposed base before laying the fire pit blocks.",
+        "descriptionEs": "El equipo prepara un círculo en el césped y cubre la base antes de colocar los bloques del fogón.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2049",
@@ -565,7 +620,12 @@
       "size": [654, 872],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A straight edge moves over the gravel to level the round foundation where the fire pit will sit.",
+        "descriptionEs": "Una regla pasa sobre la grava para nivelar la base circular donde se instalará el fogón.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2050",
@@ -578,7 +638,12 @@
       "size": [654, 872],
       "duration": 3,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The first blocks go around the outside edge of the prepared circle to form the base of the fire pit.",
+        "descriptionEs": "Los primeros bloques se colocan sobre el borde del círculo preparado para formar la base del fogón.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2051",
@@ -591,7 +656,12 @@
       "size": [654, 872],
       "duration": 3,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The crew adjusts the spacing between individual blocks to keep the new fire pit ring even.",
+        "descriptionEs": "El equipo ajusta la separación entre los bloques para que el círculo del fogón quede parejo.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2052",
@@ -604,7 +674,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A short look at the clean, round edge where the lawn meets the exposed soil beneath a tree.",
+        "descriptionEs": "Vea el borde circular que separa el césped de la tierra alrededor del tronco del árbol.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2056",
@@ -617,7 +692,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The finished backyard fire pit has a metal insert inside the new block surround and a gravel border outside.",
+        "descriptionEs": "El fogón terminado tiene un aro de metal dentro del muro de bloques y un borde de grava por fuera.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2109",
@@ -630,7 +710,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A crew member arranges stepping stones in a curve on the lawn to check the shape of the new path.",
+        "descriptionEs": "El equipo acomoda las piedras sobre el césped para definir la curva del nuevo sendero.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2110",
@@ -643,7 +728,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A closer view shows the shapes and sizes of the individual stones laid out for the garden walkway.",
+        "descriptionEs": "Esta toma muestra de cerca las distintas formas y tamaños de las piedras elegidas para el sendero del jardín.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2111",
@@ -656,7 +746,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The outline of the curved walkway is visible as the crew prepares the gravel base beside the house.",
+        "descriptionEs": "Se distingue la curva del sendero mientras el equipo prepara la base de grava a un lado de la casa.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2112",
@@ -669,7 +764,12 @@
       "size": [654, 872],
       "duration": 3,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "See how gravel fills the gaps between the finished stepping stones along the curve of the path.",
+        "descriptionEs": "Vea cómo la grava llena los espacios entre las piedras del sendero a lo largo de la curva.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2125",
@@ -682,7 +782,12 @@
       "size": [1280, 1706],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The crew places rows of small paving stones to create a landing immediately outside the shed door.",
+        "descriptionEs": "El equipo coloca hileras de adoquines para formar una entrada al nivel de la puerta del cobertizo.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2134",
@@ -695,7 +800,12 @@
       "size": [720, 1280],
       "duration": 61,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "Watch the crew remove dense shrubs from the front planting bed and clear the area beside the entry walk.",
+        "descriptionEs": "El equipo retira los arbustos tupidos de la jardinera del frente y despeja el área junto al camino de entrada.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2136",
@@ -708,7 +818,12 @@
       "size": [720, 1280],
       "duration": 55,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The camera follows a newly edged planting bed with dark mulch and light blocks along the front and side of the home.",
+        "descriptionEs": "El recorrido muestra el mantillo oscuro y los bloques claros que delimitan las jardineras al frente y al costado de la casa.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2154",
@@ -721,7 +836,12 @@
       "size": [1280, 960],
       "duration": 2,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A level rests across the new rows of pavers to check the landing just outside the shed.",
+        "descriptionEs": "El equipo comprueba con un nivel que las hileras de adoquines estén parejas a la entrada del cobertizo.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2155",
@@ -734,7 +854,12 @@
       "size": [872, 654],
       "duration": 3,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The new paver landing connects the lawn to the open shed doorway with a neat rectangular edge.",
+        "descriptionEs": "La entrada de adoquines forma un rectángulo que conecta el césped con la puerta del cobertizo.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2315",
@@ -747,7 +872,12 @@
       "size": [720, 1280],
       "duration": 60,
       "tags": ["tree-service", "trimming"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "See the branches overhanging a garage and the space above the roof as the crew works in the tree canopy.",
+        "descriptionEs": "Vea las ramas que sobresalen del garaje y el espacio que se abre sobre el techo mientras el equipo poda el árbol.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-2395",
@@ -760,7 +890,12 @@
       "size": [720, 1280],
       "duration": 35,
       "tags": ["leaf-removal"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The crew moves a layer of fallen leaves away from the shed and gathers them along the edge of the yard.",
+        "descriptionEs": "El equipo despeja las hojas que cubren el césped junto al cobertizo y las reúne en el borde del patio.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-7968",
@@ -773,7 +908,12 @@
       "size": [720, 1280],
       "duration": 60,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A walk along the house shows the fresh black mulch around the foundation, downspout and edge of the driveway.",
+        "descriptionEs": "Un recorrido junto a la casa muestra el mantillo negro alrededor de los cimientos, el desagüe y la entrada.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-8116",
@@ -786,7 +926,12 @@
       "size": [128, 224],
       "duration": 142,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "Follow the curve of the planting beds past low shrubs, taller grasses and the entrance to the house.",
+        "descriptionEs": "Siga la curva de las jardineras entre los arbustos bajos, las plantas altas y la entrada de la casa.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-aaac6c86",
@@ -799,7 +944,12 @@
       "size": [480, 856],
       "duration": 141,
       "tags": ["lawn-care"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "Watch the mowing crew make long passes across an open stretch of lawn and shorter turns around the trees.",
+        "descriptionEs": "El equipo hace recorridos largos en las áreas abiertas del césped y giros más cortos alrededor de los árboles.",
+        "publicationDate": "2026-02-13T15:19:44-06:00"
+      }
     },
     {
       "id": "video-3587",
@@ -812,7 +962,12 @@
       "size": [540, 960],
       "duration": 106,
       "tags": ["leaf-removal"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The crew gathers fallen leaves beneath mature trees and along the edge of the lawn, clearing the grass as they go.",
+        "descriptionEs": "El equipo reúne las hojas caídas bajo los árboles y a lo largo del patio para despejar el césped.",
+        "publicationDate": "2026-04-03T23:16:26-05:00"
+      }
     },
     {
       "id": "video-3597",
@@ -825,7 +980,12 @@
       "size": [128, 224],
       "duration": 132,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A walk around the home shows the bare planting beds, existing shrubs and lawn edges before the crew adds mulch.",
+        "descriptionEs": "Vea las jardineras, los arbustos y los bordes del césped alrededor de la casa antes de que el equipo coloque el mantillo.",
+        "publicationDate": "2026-04-03T23:16:26-05:00"
+      }
     },
     {
       "id": "video-3611",
@@ -838,7 +998,12 @@
       "size": [540, 960],
       "duration": 147,
       "tags": ["landscaping"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A finished stretch of dark mulch follows the brick foundation, curves around shrubs and continues to the planting bed by the street.",
+        "descriptionEs": "El mantillo oscuro sigue la pared de ladrillo, rodea los arbustos y llega hasta la jardinera junto a la calle.",
+        "publicationDate": "2026-04-03T23:16:26-05:00"
+      }
     },
     {
       "id": "video-fd6c2970",
@@ -855,7 +1020,7 @@
       "sitemap": {
         "description": "A Hernandez Landscape & Tree Service LLC stump grinder working a stump down below grade after a tree removal in DeKalb County.",
         "descriptionEs": "Vea cómo la máquina tritura un tocón por debajo del nivel del suelo después de retirar un árbol en el condado de DeKalb.",
-        "publicationDate": "2026-11-15T00:00:00-06:00"
+        "publicationDate": "2026-11-15T14:40:13-06:00"
       }
     },
     {
@@ -873,7 +1038,7 @@
       "sitemap": {
         "description": "The Hernandez Landscape & Tree Service LLC crew grinding out a stump after a tree removal, with the brush stacked for haul-away.",
         "descriptionEs": "El equipo tritura un tocón después de la tala. Las ramas ya están apiladas para retirarlas.",
-        "publicationDate": "2026-11-15T00:00:00-06:00"
+        "publicationDate": "2026-11-15T14:40:13-06:00"
       }
     },
     {
@@ -887,7 +1052,12 @@
       "size": [720, 1280],
       "duration": 56,
       "tags": ["tree-service", "stump-grinding"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A compact stump grinder works beside a wooden fence. The final view shows the wood chips and the cleared spot at the fence line.",
+        "descriptionEs": "Una trituradora compacta trabaja junto a una cerca de madera. Al final se ven las astillas y el espacio despejado al pie de la cerca.",
+        "publicationDate": "2026-11-15T14:40:13-06:00"
+      }
     },
     {
       "id": "video-6123",
@@ -900,7 +1070,12 @@
       "size": [720, 1280],
       "duration": 73,
       "tags": ["tree-service"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "The crew cuts back brush beside a house and deck, then gathers the branches from the side yard.",
+        "descriptionEs": "El equipo retira árboles pequeños y maleza junto a una casa y su terraza, y reúne las ramas del patio lateral.",
+        "publicationDate": "2026-11-15T14:40:13-06:00"
+      }
     },
     {
       "id": "video-6128",
@@ -913,7 +1088,12 @@
       "size": [720, 1280],
       "duration": 68,
       "tags": ["tree-service"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "Walk along the cleared side of the house as a crew member rakes remaining twigs and leaves from the grass.",
+        "descriptionEs": "Recorra el costado de la casa mientras el equipo rastrilla el césped y recoge las últimas ramas y hojas.",
+        "publicationDate": "2026-11-15T14:40:13-06:00"
+      }
     },
     {
       "id": "crew-promo-2026-en",
@@ -933,7 +1113,7 @@
       "sitemap": {
         "description": "Our family crew mows lawns, trims grass and edges walks for homes and businesses in DeKalb County. This introduction is in English.",
         "descriptionEs": "Presentación en inglés de nuestro equipo familiar. Vea el corte de césped y el perfilado de bordes en casas y negocios del condado de DeKalb.",
-        "publicationDate": "2026-10-29T00:00:00-05:00"
+        "publicationDate": "2026-10-29T19:16:31-05:00"
       }
     },
     {
@@ -954,7 +1134,7 @@
       "sitemap": {
         "description": "A Spanish introduction to our family crew, with weekly mowing, trimming and edging for homes and businesses in DeKalb County.",
         "descriptionEs": "Conozca en español a nuestro equipo familiar y vea cómo cortamos el césped y perfilamos los bordes de casas y negocios en el condado de DeKalb.",
-        "publicationDate": "2026-10-29T00:00:00-05:00"
+        "publicationDate": "2026-10-29T19:16:31-05:00"
       }
     },
     {
@@ -969,7 +1149,28 @@
       "size": [540, 960],
       "duration": 18,
       "tags": ["landscaping"],
-      "featured": true
+      "featured": true,
+      "sitemap": {
+        "description": "See how stone follows the edge of the house around a window well, along the lawn and up to the fence.",
+        "descriptionEs": "Vea cómo la piedra decorativa rodea el hueco de una ventana, sigue el borde del césped y llega hasta la cerca.",
+        "publicationDate": "2026-09-19T19:12:54-05:00"
+      },
+      "watch": {
+        "slug": "stone-garden-beds",
+        "next": "landscape-cleanup-reel",
+        "en": {
+          "title": "Stone beds along the house",
+          "imageAlt": "Light decorative stone around a basement window well",
+          "note": "The stone bed follows a narrow strip between the siding and the lawn. The camera moves around the window well and utility pipes, then follows the new edge all the way to the gate.",
+          "tip": "A photo of the space and its approximate length help us estimate a similar stone bed."
+        },
+        "es": {
+          "title": "Jardineras de piedra junto a la casa",
+          "imageAlt": "Piedra decorativa clara alrededor de una ventana del sótano",
+          "note": "La franja de piedra ocupa el espacio estrecho entre la pared y el césped. El recorrido muestra el borde alrededor de la ventana del sótano y las tuberías, y sigue hasta la reja.",
+          "tip": "Una foto del espacio y el largo aproximado de la jardinera nos ayudan a preparar su cotización."
+        }
+      }
     },
     {
       "id": "landscape-cleanup-reel",
@@ -983,7 +1184,28 @@
       "size": [540, 960],
       "duration": 18,
       "tags": ["landscaping"],
-      "featured": true
+      "featured": true,
+      "sitemap": {
+        "description": "Watch the area beside a garage change from overgrown shrubs to a cleared planting bed along the wall.",
+        "descriptionEs": "Vea cómo cambia el espacio junto al garaje al retirar los arbustos crecidos y despejar la jardinera al pie de la pared.",
+        "publicationDate": "2026-09-19T19:12:54-05:00"
+      },
+      "watch": {
+        "slug": "garden-bed-cleanup",
+        "next": "stone-bed-refresh-reel",
+        "en": {
+          "title": "Clearing a bed by the garage",
+          "imageAlt": "Dense shrubs in a planting bed beside a garage",
+          "note": "The first view shows shrubs filling the space beside the garage. The camera returns to the same corner after the plants are cleared, revealing the bed along the wall and the low stone border.",
+          "tip": "When you request cleanup, let us know which plants to keep and which ones you want removed."
+        },
+        "es": {
+          "title": "Limpieza junto al garaje",
+          "imageAlt": "Arbustos tupidos en una jardinera junto al garaje",
+          "note": "Al principio, los arbustos ocupan el espacio junto al garaje. La cámara vuelve a la misma esquina después de la limpieza y se ven la jardinera junto a la pared y el borde bajo de piedra.",
+          "tip": "Al pedir la limpieza, indíquenos qué plantas desea conservar y cuáles quiere retirar."
+        }
+      }
     },
     {
       "id": "retaining-wall-finished",
@@ -1161,7 +1383,7 @@
       "id": "video-6348",
       "type": "video",
       "title": "Climber taking down a tall evergreen",
-      "titleEs": "Descenso por secciones de un pino alto",
+      "titleEs": "Retiro de un pino alto por secciones",
       "src": "hernandez_images/web_IMG_6348.mp4",
       "poster": "hernandez_images/web_IMG_6348_poster.jpg",
       "posterSmall": "hernandez_images/w/web_IMG_6348_poster-480.webp",
@@ -1170,9 +1392,29 @@
       "tags": ["tree-service"],
       "featured": false,
       "sitemap": {
-        "description": "A Hernandez Landscape & Tree Service LLC climber working up a tall evergreen and removing it in sections in DeKalb County.",
-        "descriptionEs": "Un integrante del equipo sube a un pino alto en el condado de DeKalb y lo retira por secciones.",
-        "publicationDate": "2026-11-24T00:00:00-06:00"
+        "description": "Watch a Hernandez crew member climb a tall evergreen in DeKalb County and remove branches above a pile of fresh cuttings.",
+        "descriptionEs": "Vea cómo un integrante de Hernandez sube a un pino alto en el condado de DeKalb y corta las ramas por secciones.",
+        "publicationDate": "2026-11-24T18:04:42-06:00"
+      },
+      "soundCaptions": {
+        "en": "hernandez_images/evergreen-removal-en.vtt",
+        "es": "hernandez_images/evergreen-removal-es.vtt"
+      },
+      "watch": {
+        "slug": "evergreen-removal",
+        "next": "video-6354",
+        "en": {
+          "title": "Removing a tall evergreen",
+          "imageAlt": "A tall evergreen with a climber near the canopy",
+          "note": "The camera starts on a pile of cut boughs and follows the trunk up to the climber. In the wide view, you can see how little space separates this pine from its neighbors.",
+          "tip": "For an estimate, tell us what’s near the tree and whether you’d like us to remove the wood."
+        },
+        "es": {
+          "title": "Retiro de un pino alto",
+          "imageAlt": "Un pino alto con un trabajador cerca de la copa",
+          "note": "La cámara parte de una pila de ramas y sube por el tronco hasta donde está el trabajador. En la toma amplia se aprecia el poco espacio que hay entre este pino y los demás árboles.",
+          "tip": "Para su cotización, cuéntenos qué hay cerca del árbol y si quiere que nos llevemos la madera."
+        }
       }
     },
     {
@@ -1186,7 +1428,32 @@
       "size": [540, 960],
       "duration": 81,
       "tags": ["tree-service", "stump-grinding"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "Watch a compact stump grinder work across the base of an evergreen at the edge of a wooded yard in DeKalb County.",
+        "descriptionEs": "Vea cómo una trituradora compacta rebaja el tocón de un pino al borde de una zona arbolada en el condado de DeKalb.",
+        "publicationDate": "2026-11-24T18:04:42-06:00"
+      },
+      "soundCaptions": {
+        "en": "hernandez_images/pine-stump-grinding-en.vtt",
+        "es": "hernandez_images/pine-stump-grinding-es.vtt"
+      },
+      "watch": {
+        "slug": "pine-stump-grinding",
+        "next": "video-6355",
+        "en": {
+          "title": "Grinding a pine stump",
+          "imageAlt": "A crew member guiding a yellow stump grinder beside the trees",
+          "note": "The tree is down, but the stump still stands above the ground. Watch the yellow grinder pass across the exposed wood and leave a layer of chips at the edge of the yard.",
+          "tip": "If you plan to seed the spot or make a new bed, mention it when you ask about stump grinding."
+        },
+        "es": {
+          "title": "Trituración de un tocón de pino",
+          "imageAlt": "Un trabajador guía una trituradora amarilla junto a los árboles",
+          "note": "El árbol ya se retiró, pero el tocón todavía sobresale del suelo. La trituradora amarilla pasa sobre la madera y deja una capa de astillas al borde del patio.",
+          "tip": "Si piensa sembrar césped o hacer una jardinera en ese espacio, coméntelo al pedir su cotización."
+        }
+      }
     },
     {
       "id": "video-6355",
@@ -1199,7 +1466,32 @@
       "size": [720, 1280],
       "duration": 39,
       "tags": ["tree-service", "stump-grinding"],
-      "featured": false
+      "featured": false,
+      "sitemap": {
+        "description": "A wider view shows the grinder, the cut branches on the grass and a second crew member gathering debris at the edge of the yard.",
+        "descriptionEs": "Una toma amplia muestra la trituradora, las ramas en el césped y a otro trabajador que recoge los restos al borde del patio.",
+        "publicationDate": "2026-11-24T18:04:42-06:00"
+      },
+      "soundCaptions": {
+        "en": "hernandez_images/stump-and-brush-cleanup-en.vtt",
+        "es": "hernandez_images/stump-and-brush-cleanup-es.vtt"
+      },
+      "watch": {
+        "slug": "stump-and-brush-cleanup",
+        "next": "video-6348",
+        "en": {
+          "title": "Stump and brush cleanup",
+          "imageAlt": "A yellow stump grinder working beside a pile of pine branches",
+          "note": "This wider angle shows two parts of the cleanup at once. One crew member works on the stump while another gathers loose material beside the grass. Cut limbs are stacked in the foreground.",
+          "tip": "Let us know if you want to keep the cut wood or have the crew haul it away."
+        },
+        "es": {
+          "title": "Limpieza de ramas y tocones",
+          "imageAlt": "Una trituradora amarilla junto a un montón de ramas de pino",
+          "note": "La toma amplia muestra dos tareas a la vez. Un trabajador tritura el tocón mientras otro recoge los restos junto al césped. Al frente se ven las ramas apiladas.",
+          "tip": "Díganos si quiere conservar la madera cortada o si prefiere que el equipo se la lleve."
+        }
+      }
     }
   ],
   "surfaces": {
@@ -1312,12 +1604,52 @@
     "sitemapVideos": [
       "crew-promo-2026-en",
       "crew-promo-2026-es",
+      "video-6348",
+      "video-6354",
+      "video-6355",
       "video-fd6c2970",
       "video-3736",
+      "video-3730",
+      "video-6123",
+      "video-6128",
+      "stone-bed-refresh-reel",
+      "landscape-cleanup-reel",
       "video-0434",
       "video-1095",
       "video-2055",
-      "video-6348"
+      "video-1139",
+      "video-1229",
+      "video-1268",
+      "video-1425",
+      "video-1464",
+      "video-1878",
+      "video-1953",
+      "video-2031",
+      "video-2046",
+      "video-2047",
+      "video-2048",
+      "video-2049",
+      "video-2050",
+      "video-2051",
+      "video-2052",
+      "video-2056",
+      "video-2109",
+      "video-2110",
+      "video-2111",
+      "video-2112",
+      "video-2125",
+      "video-2134",
+      "video-2136",
+      "video-2154",
+      "video-2155",
+      "video-2315",
+      "video-2395",
+      "video-7968",
+      "video-8116",
+      "video-aaac6c86",
+      "video-3587",
+      "video-3597",
+      "video-3611"
     ]
   }
 }
