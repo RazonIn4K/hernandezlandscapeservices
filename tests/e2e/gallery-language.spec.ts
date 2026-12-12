@@ -2,12 +2,12 @@ import { expect, test } from '@playwright/test';
 
 test('gallery photos have visible context in English and Spanish', async ({ page }) => {
   for (const [route, language, caption] of [
-    ['/gallery/', 'en', 'Gray block wall with cap stones, a stepped end, and a new paver landing beside the patio.'],
-    ['/es/gallery/', 'es', 'Muro de bloques grises con remate, extremo escalonado y un descanso nuevo de adoquines.'],
+    ['/gallery/', 'en', 'Down to the stump: a crew member with the saw, standing on what is left of the tree.'],
+    ['/es/gallery/', 'es', 'Hasta el tocón: un trabajador con la motosierra, de pie sobre lo que quedó del árbol.'],
   ]) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('lang', language);
-    await expect(page.locator('.gallery-item')).toHaveCount(26);
+    await expect(page.locator('.gallery-item')).toHaveCount(31);
     await expect(page.locator('.gallery-caption p').first()).toHaveText(caption);
     await expect(page.locator('.gallery-caption p').first()).toBeVisible();
   }
@@ -18,7 +18,7 @@ test('Spanish gallery keeps the quote, language switch, and comparison control u
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://hernandezlandscapeservices.com/es/gallery/');
   await expect(page.locator('#header .lang-link').first()).toHaveAttribute('href', '/gallery/');
   await expect(page.locator('#header .header-cta')).toHaveAttribute('href', '/es/#quote');
-  await expect(page.locator('.gallery-item img').first()).toHaveAttribute('alt', /Muro de bloques grises/);
+  await expect(page.locator('.gallery-item img').first()).toHaveAttribute('alt', /Hasta el tocón/);
 
   const slider = page.getByRole('slider', { name: 'Mostrar la foto del después' });
   await slider.focus();

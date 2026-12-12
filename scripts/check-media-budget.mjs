@@ -25,7 +25,9 @@ const BUDGETS = {
   // 7 -> 7.5 MB (2026-11-25): before/after photos of the November tree removal
   // added. Gallery cards serve the 480/800 WebP variants; this total counts the
   // full-size JPEGs, which are only fetched as the largest srcset candidate.
-  galleryPageImagesTotal: 7.5 * MB,
+  // 7.5 -> 9 MB (2026-12-11): five photos of the December large-tree removal
+  // added (31 cards, about 280 KB each on average).
+  galleryPageImagesTotal: 9 * MB,
   // Cards use preload="none", so this is storage/publish weight, not page weight.
   // Raised 350 -> 600 MB on 2026-10-29: the published site was 385 MB of GitHub
   // Pages' 1 GB limit; prepare-publish.mjs separately stops deploys at 900 MB.
