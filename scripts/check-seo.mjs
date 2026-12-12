@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import fs from 'node:fs';
+import { imageSize } from './image-size.mjs';
 import { TWINS } from './site-header.mjs';
 import { serviceLinks } from './services.mjs';
 import path from 'node:path';
@@ -20,10 +21,8 @@ const EXCLUDED_DIRS = new Set([
   'test-results',
   'tmp',
 ]);
-// privacy/terms are utility pages; gallery.html/videos.html are meta-refresh
-// redirect stubs for the old .html routes (canonical points at /gallery/ and
-// /videos/) — none of them need the full OG/Twitter card set.
-const UTILITY_INDEXABLE = new Set(['privacy.html', 'terms.html', 'gallery.html', 'videos.html']);
+// Legacy redirects share their destination's canonical and link preview.
+const REDIRECTS = new Set(['gallery.html', 'videos.html']);
 const BANNED_EXTERNAL_LINKS = [
   {
     label: 'incorrect Yelp entity link',
@@ -216,12 +215,12 @@ for (const relPath of htmlFiles) {
         fail(`${relPath}: meta description is ${decodedLength} characters (must be ${DESCRIPTION_MIN_LENGTH}-${DESCRIPTION_MAX_LENGTH})`);
       }
     }
-    if (canonical && !['gallery.html', 'videos.html'].includes(relPath)) {
+    if (canonical && !REDIRECTS.has(relPath)) {
       if (indexableCanonicals.has(canonical)) fail(`Duplicate canonical: ${canonical}`);
       indexableCanonicals.set(canonical, relPath);
     }
 
-    if (!UTILITY_INDEXABLE.has(relPath)) {
+    if (!REDIRECTS.has(relPath)) {
       const ogTitle = extractProperty(html, 'og:title');
       const ogDescription = extractProperty(html, 'og:description');
       const ogImage = extractProperty(html, 'og:image');
@@ -245,6 +244,12 @@ for (const relPath of htmlFiles) {
       if (!twitterImageAlt) fail(`${relPath}: missing twitter:image:alt`);
       if (ogImage && !fileExistsForPublicUrl(ogImage)) {
         fail(`${relPath}: og:image does not map to a local public file: ${ogImage}`);
+      } else if (ogImage) {
+        const [width, height] = imageSize(localPathForUrl(ogImage));
+        if (Number(extractProperty(html, 'og:image:width')) !== width ||
+            Number(extractProperty(html, 'og:image:height')) !== height) {
+          fail(`${relPath}: expected og:image dimensions of ${width} × ${height}`);
+        }
       }
       if (twitterImage && !fileExistsForPublicUrl(twitterImage)) {
         fail(`${relPath}: twitter:image does not map to a local public file: ${twitterImage}`);
@@ -271,6 +276,7 @@ for (const relPath of htmlFiles) {
 // alone is not an entry point for a visitor looking for a service or town.
 const pages = new Map();
 const titles = new Map();
+const pairedRoutes = ['/', ...TWINS];
 for (const [canonical, file] of indexableCanonicals) {
   const html = read(file);
   const title = decodeEntities(extractTitle(html));
@@ -282,9 +288,14 @@ for (const [canonical, file] of indexableCanonicals) {
   const body = html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
   const ids = new Set([...body.matchAll(/\sid=["']([^"']+)["']/gi)].map((m) => m[1]));
   const links = new Set();
-  for (const match of body.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) {
+  for (const match of body.matchAll(/<a\b[^>]*\shref=["']([^"']+)["'][^>]*>/gi)) {
     const link = new URL(decodeEntities(match[1]), canonical);
-    if (link.origin === SITE_ORIGIN) links.add(link.href);
+    if (link.origin !== SITE_ORIGIN) continue;
+    if (file.startsWith('es/') && pairedRoutes.includes(link.pathname) &&
+        !/\s(?:href)?lang=["']en["']/i.test(match[0])) {
+      fail(`${file}: use /es${link.pathname} or mark the language switch explicitly`);
+    }
+    links.add(link.href);
   }
   pages.set(canonical, { file, html, ids, links });
 }
@@ -310,7 +321,6 @@ for (const [url, { file }] of pages) {
   if (!reached.has(url)) fail(`${file}: no path of internal links from the homepage`);
 }
 
-const pairedRoutes = ['/', ...TWINS];
 for (const route of pairedRoutes) {
   const en = SITE_ORIGIN + route;
   const es = SITE_ORIGIN + '/es' + route;
@@ -322,6 +332,10 @@ for (const route of pairedRoutes) {
     }
     const { file, html } = page;
     if (matchAttr(html, /<html\b[^>]+>/i, 'lang') !== lang) fail(`${file}: wrong document language`);
+    if (extractProperty(html, 'og:locale') !== lang + '_US' ||
+        extractProperty(html, 'og:locale:alternate') !== (lang === 'es' ? 'en_US' : 'es_US')) {
+      fail(`${file}: link preview language does not match the bilingual page pair`);
+    }
     const links = [...html.matchAll(/<link\b[^>]*\bhreflang=["']([^"']+)["'][^>]*>/gi)];
     for (const [code, expected] of Object.entries({ en, es, 'x-default': en })) {
       const matches = links.filter((m) => m[1] === code);

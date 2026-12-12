@@ -350,151 +350,97 @@ window.addEventListener("scroll", function () {
   }
 });
 
-const mobileMenu = document.getElementById("mobileMenu");
-const mobileMenuButton = document.getElementById("mobileMenuButton");
-
-function setMobileMenuOpen(isOpen, { returnFocus = false } = {}) {
-  if (!mobileMenu || !mobileMenuButton) {
-    return;
-  }
-
-  mobileMenu.classList.toggle("hidden", !isOpen);
-  mobileMenu.setAttribute("aria-hidden", String(!isOpen));
-  mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
-
-  if (isOpen) {
-    mobileMenu.querySelector("a, button")?.focus();
-  } else if (returnFocus) {
-    mobileMenuButton.focus();
-  }
-}
-
-function toggleMobileMenu() {
-  const isOpen = mobileMenuButton?.getAttribute("aria-expanded") === "true";
-  setMobileMenuOpen(!isOpen, { returnFocus: isOpen });
-}
-
-window.toggleMobileMenu = toggleMobileMenu;
-
-if (mobileMenu && mobileMenuButton) {
-  mobileMenu.setAttribute("aria-hidden", "true");
-  mobileMenuButton.addEventListener("click", toggleMobileMenu);
-  mobileMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMobileMenuOpen(false));
+// One divider for both the gallery and the homepage. The left side is "before".
+function initComparison(slider) {
+  const handle = slider.querySelector(".slider-handle");
+  if (!handle || !slider.querySelector(".after-image")) return;
+  const spanish = document.documentElement.lang === "es";
+  const choices = document.createElement("div");
+  choices.className = "comparison-choices";
+  choices.setAttribute("role", "group");
+  choices.setAttribute("aria-label", spanish ? "Comparar fotos" : "Compare photos");
+  const labels = spanish ? ["Antes", "Ambas", "Después"] : ["Before", "Split", "After"];
+  const buttons = [100, 50, 0].map((value, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = labels[index];
+    if (spanish && value === 50) button.setAttribute("aria-label", "Ambas fotos, vista dividida");
+    button.value = value;
+    button.setAttribute("aria-controls", slider.id);
+    button.addEventListener("click", (event) => update(value, event.detail > 0));
+    choices.append(button);
+    return button;
   });
 
-  document.addEventListener("click", (event) => {
-    if (
-      mobileMenuButton.getAttribute("aria-expanded") === "true" &&
-      !mobileMenu.contains(event.target) &&
-      !mobileMenuButton.contains(event.target)
-    ) {
-      setMobileMenuOpen(false);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      mobileMenuButton.getAttribute("aria-expanded") === "true"
-    ) {
-      setMobileMenuOpen(false, { returnFocus: true });
-    }
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 1024) {
-      setMobileMenuOpen(false);
-    }
-  });
-}
-
-const slider = document.getElementById("beforeAfterSlider");
-const handle = document.getElementById("sliderHandle");
-if (slider && handle) {
-  let isSliding = false;
-  const afterImage = slider.querySelector(".after-image");
-
-  const updateSlider = (percentage) => {
-    if (!afterImage) {
-      return;
-    }
-    const constrained = Math.max(0, Math.min(100, percentage));
-    afterImage.style.clipPath = `polygon(${constrained}% 0, 100% 0, 100% 100%, ${constrained}% 100%)`;
-    handle.style.left = `${constrained}%`;
-    const rounded = Math.round(constrained);
-    handle.setAttribute("aria-valuenow", String(rounded));
-    handle.setAttribute(
-      "aria-valuetext",
-      getMessage(
-        "gallery.slider.value",
-        "Comparison divider at {{value}}%",
-      ).replace("{{value}}", String(rounded)),
+  let current;
+  function update(value, animate = false) {
+    const position = Math.round(Math.max(0, Math.min(100, value)));
+    slider.classList.toggle("compare-ease", animate);
+    if (position === current) return;
+    current = position;
+    slider.style.setProperty("--split", `${position}%`);
+    handle.setAttribute("aria-valuenow", String(position));
+    handle.setAttribute("aria-valuetext",
+      getMessage("gallery.slider.value", "Comparison divider at {{value}}%")
+        .replace("{{value}}", String(position)),
     );
-  };
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(Number(button.value) === position));
+    }
+  }
 
-  handle.addEventListener("mousedown", () => {
-    isSliding = true;
+  // Measure once per gesture. A vertical scroll over the photo never moves the line.
+  let drag;
+  const percentage = (x) => ((x - drag.left) / drag.width) * 100;
+  slider.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const { left, width } = slider.getBoundingClientRect();
+    drag = { id: event.pointerId, left, width, x: event.clientX, y: event.clientY };
+    slider.setPointerCapture(event.pointerId);
+    if (event.pointerType === "mouse") handle.focus({ preventScroll: true });
   });
-  window.addEventListener("mouseup", () => {
-    isSliding = false;
+  slider.addEventListener("pointermove", (event) => {
+    if (drag?.id !== event.pointerId) return;
+    if (!drag.moved) {
+      const dx = Math.abs(event.clientX - drag.x);
+      if (dx < 4 || dx < Math.abs(event.clientY - drag.y)) return;
+      drag.moved = true;
+    }
+    update(percentage(event.clientX));
   });
-  window.addEventListener("mousemove", (e) => {
-    if (!isSliding) return;
-    const rect = slider.getBoundingClientRect();
-    const percentage = ((e.clientX - rect.left) / rect.width) * 100;
-    updateSlider(percentage);
+  slider.addEventListener("pointerup", (event) => {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.moved || Math.abs(event.clientY - drag.y) < 8) {
+      update(percentage(event.clientX), !drag.moved);
+    }
+    drag = null;
   });
-
-  handle.addEventListener(
-    "touchstart",
-    () => {
-      isSliding = true;
-    },
-    { passive: true },
-  );
-  window.addEventListener(
-    "touchend",
-    () => {
-      isSliding = false;
-    },
-    { passive: true },
-  );
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      if (!isSliding) return;
-      const rect = slider.getBoundingClientRect();
-      const percentage =
-        ((e.touches[0].clientX - rect.left) / rect.width) * 100;
-      updateSlider(percentage);
-    },
-    { passive: true },
-  );
-
+  function cancel(event) {
+    if (drag?.id === event.pointerId) drag = null;
+  }
+  slider.addEventListener("pointercancel", cancel);
+  slider.addEventListener("lostpointercapture", cancel);
   handle.addEventListener("keydown", (event) => {
-    const parsedValue = Number(handle.getAttribute("aria-valuenow"));
-    const currentValue = Number.isFinite(parsedValue) ? parsedValue : 50;
-    const keyActions = {
-      ArrowLeft: currentValue - 5,
-      ArrowDown: currentValue - 5,
-      ArrowRight: currentValue + 5,
-      ArrowUp: currentValue + 5,
-      PageDown: currentValue - 10,
-      PageUp: currentValue + 10,
-      Home: 0,
-      End: 100,
+    const keys = {
+      ArrowLeft: current - 5, ArrowDown: current - 5,
+      ArrowRight: current + 5, ArrowUp: current + 5,
+      PageDown: current - 10, PageUp: current + 10, Home: 0, End: 100,
     };
-    if (!(event.key in keyActions)) return;
+    if (!Object.hasOwn(keys, event.key)) return;
     event.preventDefault();
-    updateSlider(keyActions[event.key]);
+    update(keys[event.key]);
   });
 
-  updateSlider(50);
+  update(50);
+  slider.classList.add("compare-ready");
+  slider.parentElement.after(choices);
 }
+
+document.querySelectorAll(".before-after-slider").forEach(initComparison);
 
 const quoteResult = document.getElementById("quoteResult");
 let lastInstantEstimate = null;
+let lastRangeNote = "";
 // NOTE: do NOT add a "ccemail" field to the Web3Forms payload — it is a Pro-only
 // feature and the API hard-rejects the whole submission with 400 on free tier
 // (every lead bounced 2026-06-23 → 2026-07-08 because of this).
@@ -595,11 +541,15 @@ function handoffInstantEstimateToContactForm() {
 
   if (projectDetails) {
     const summary = `${getMessage("instant.handoff.prefix", "Instant estimate request:")} ${lastInstantEstimate.serviceLabel}, ${lastInstantEstimate.sizeLabel}, ZIP ${lastInstantEstimate.zip}. ${getMessage("instant.handoff.range", "Estimated range:")} ${lastInstantEstimate.priceText}.`;
-    if (!projectDetails.value.includes(lastInstantEstimate.priceText)) {
+    // Replace only the exact line previously inserted by the calculator.
+    if (lastRangeNote && projectDetails.value.includes(lastRangeNote)) {
+      projectDetails.value = projectDetails.value.replace(lastRangeNote, () => summary);
+    } else if (!projectDetails.value.includes(summary)) {
       projectDetails.value = projectDetails.value
         ? `${projectDetails.value}\n\n${summary}`
         : summary;
     }
+    lastRangeNote = summary;
     projectDetails.classList.remove("border-red-500");
   }
 
@@ -710,6 +660,19 @@ window.calculateQuote = calculateQuote;
 
 const instantQuoteForm = document.getElementById("quoteForm");
 if (instantQuoteForm) {
+  const inputs = ["serviceType", "propertySize", "zipCode"];
+  function invalidateRange({ target }) {
+    if (!inputs.includes(target.id)) return;
+    lastInstantEstimate = null;
+    quoteResult?.classList.add("hidden");
+  }
+  instantQuoteForm.addEventListener("input", invalidateRange);
+  instantQuoteForm.addEventListener("change", invalidateRange);
+  instantQuoteForm.addEventListener("click", (event) => {
+    if (event.target.closest("#calculateQuoteBtn")) {
+      quoteResult?.classList.toggle("range-pointer", event.detail > 0);
+    }
+  });
   // The browser's required checks would demand contact details before a range.
   instantQuoteForm.noValidate = true;
   instantQuoteForm.addEventListener("submit", (event) => {
@@ -1245,13 +1208,14 @@ if (contactForm) {
 
 const backToTopBtn = document.getElementById("backToTopBtn");
 if (backToTopBtn) {
-  backToTopBtn.addEventListener("click", () => {
+  backToTopBtn.addEventListener("click", (event) => {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     window.scrollTo({
       top: 0,
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: reduceMotion || !event.detail ? "instant" : "smooth",
     });
+    document.getElementById("main-content")?.focus({ preventScroll: true });
   });
 }

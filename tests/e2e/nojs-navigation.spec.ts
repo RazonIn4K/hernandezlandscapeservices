@@ -14,7 +14,9 @@ test.describe('mobile navigation without JavaScript', () => {
   ] as const) {
     test(`${route} exposes localized links through a native menu`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 600 });
-      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      // With scripting disabled, DOMContentLoaded can fire before even the
+      // render-blocking stylesheets arrive. Measure the styled, open menu.
+      await page.goto(route, { waitUntil: 'load' });
       const menu = page.locator('.nojs-menu');
       const summary = menu.locator('summary');
       await expect(summary).toBeVisible();

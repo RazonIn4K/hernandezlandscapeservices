@@ -15,21 +15,33 @@
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#153b2f">
     <link rel="stylesheet" href="/assets/css/storm.css?v=20260923">
-    <script src="/assets/js/404.js"></script>
-    <link rel="stylesheet" href="/assets/css/404.css">
+    <script src="/assets/js/404.js?v=20261212m"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m">
+    <link rel="stylesheet" href="/assets/css/404.css?v=20261212m">
 </head>
-<body>
-    <div class="container">
-        <div class="trail-post" aria-hidden="true"></div>
-        <p class="trail-sign" data-i18n-key="trail.sign">Wrong trail</p>
-        <h1>404</h1>
-        <h2>Page Not Found</h2>
-        <p>The page you're looking for has moved or doesn't exist.</p>
-        <p>Redirecting you to our homepage in 3 seconds...</p>
-        <a href="https://hernandezlandscapeservices.com">Go to Homepage Now</a>
-    </div>
-<script src="/assets/js/analytics.js" defer></script>
-<script src="/assets/js/mobile-call-cta.js?v=20261028nav" defer></script>
-<script src="/assets/js/rings.js?v=20260927a" defer></script>
+<body class="support-page lost">
+    <header class="support-top">
+        <a class="support-brand" href="/"><img alt="" width="56" height="44" src="/hernandez_images/w/hernandez-logo.webp" />Hernandez Landscape</a>
+        <a class="support-return" href="/es/" lang="es">Español</a>
+    </header>
+    <main>
+        <div class="lost-sign" aria-hidden="true">
+            <div class="trail-post"></div>
+            <span class="trail-sign">404</span>
+        </div>
+        <div>
+            <p class="field-label">Error 404</p>
+            <h1>Page not found</h1>
+            <p>The page you’re looking for has moved or the link is out of date.</p>
+            <nav class="support-actions" aria-label="Find another page">
+                <a href="/">Go to homepage</a>
+                <a href="/#services">Browse services</a>
+                <a href="/gallery/">Project photos</a>
+            </nav>
+        </div>
+    </main>
+    <script src="/assets/js/analytics.js" defer></script>
+    <script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
+    <script src="/assets/js/rings.js?v=20261212m" defer></script>
 </body>
 </html>

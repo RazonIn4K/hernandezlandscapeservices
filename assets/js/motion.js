@@ -1,52 +1,48 @@
 (() => {
-  const SELECTOR = ".reveal, .reveal-left, .reveal-right";
-
-  const activateAll = (elements) => {
-    elements.forEach((el) => el.classList.add("active"));
-  };
-
-  const initReveal = () => {
-    const elements = Array.from(document.querySelectorAll(SELECTOR));
+  function initReveal() {
+    const selector = '.reveal, .reveal-left, .reveal-right';
+    const elements = [...document.querySelectorAll(selector)];
     if (!elements.length) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      activateAll(elements);
-      return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let observer;
+    function reveal(element) {
+      element.classList.add('active');
+      observer?.unobserve(element);
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("active");
-          observer.unobserve(entry.target);
-        });
-      },
-      {
-        // A full service card can be taller than a phone viewport. Requiring
-        // 12% of that card to fit at once can leave its content hidden.
-        threshold: 0.01,
-        rootMargin: "0px 0px -8% 0px",
-      },
-    );
-
-    try {
-      elements.forEach((el) => {
-        observer.observe(el);
-        el.classList.add("reveal-pending");
+    function showAll() {
+      observer?.disconnect();
+      elements.forEach((element) => {
+        element.classList.remove('reveal-pending');
+        element.classList.add('active');
       });
-    } catch (_) {
-      observer.disconnect();
-      activateAll(elements);
     }
-  };
+    if (motion.matches || !('IntersectionObserver' in window)) return showAll();
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initReveal, { once: true });
+    // Read geometry together. Never hide anything that has already been painted in view.
+    const belowFold = elements.filter((element) => element.getBoundingClientRect().top >= innerHeight);
+    try {
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+      });
+      for (const element of belowFold) {
+        observer.observe(element);
+        element.classList.add('reveal-pending');
+      }
+      document.addEventListener('focusin', ({ target }) => {
+        for (let el = target.closest(selector); el; el = el.parentElement?.closest(selector)) {
+          el.classList.remove('reveal-pending');
+          reveal(el);
+        }
+      });
+      motion.addEventListener('change', showAll, { once: true });
+      window.addEventListener('beforeprint', showAll, { once: true });
+    } catch {
+      showAll();
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReveal, { once: true });
   } else {
     initReveal();
   }

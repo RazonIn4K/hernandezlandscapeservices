@@ -33,6 +33,8 @@ import { fileURLToPath } from 'node:url';
 import { withIconSprite } from './icons.mjs';
 import { LANG_NAMES, renderVideoCards, renderVideoSchema, videoCategory, watchPath } from './video-library.mjs';
 import { projectVideoPage } from './project-video-page.mjs';
+import { renderPhotoSchema } from './photo-library.mjs';
+import { imageSize } from './image-size.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = path.join(ROOT, 'media', 'gallery.json');
@@ -53,6 +55,7 @@ const dictionary = vm.runInNewContext(`(${i18nSource.slice(dictionaryStart + 'co
 const MARKERS = {
   watchPages: { start: '<!-- PROJECT-VIDEOS:GENERATED:START -->', end: '<!-- PROJECT-VIDEOS:GENERATED:END -->' },
   galleryPage: { start: '<!-- GALLERY:GENERATED:START -->', end: '<!-- GALLERY:GENERATED:END -->' },
+  photoSchema: { start: '<!-- PHOTO-SCHEMA:GENERATED:START -->', end: '<!-- PHOTO-SCHEMA:GENERATED:END -->' },
   videoSchema: { start: '<!-- VIDEO-SCHEMA:GENERATED:START -->', end: '<!-- VIDEO-SCHEMA:GENERATED:END -->' },
   videosPage: { start: '<!-- VIDEOS:GENERATED:START -->', end: '<!-- VIDEOS:GENERATED:END -->' },
   homeGallery: { start: '// GALLERY-DATA:GENERATED:START', end: '// GALLERY-DATA:GENERATED:END' },
@@ -70,7 +73,7 @@ const srcsetFor = (item) =>
   Array.isArray(item.variants) && item.variants.length
     ? [...item.variants.map((w) => `/${variantPath(item.src, w)} ${w}w`), `/${item.src} ${item.size[0]}w`].join(', ')
     : '';
-const GALLERY_SIZES = '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw';
+const GALLERY_SIZES = '(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw';
 
 const errors = [];
 const warnings = [];
@@ -226,8 +229,15 @@ const libraryItems = sitemapVideoItems.filter((item) => !item.watch);
 const languages = ['en', 'es'];
 
 for (const item of galleryPageItems) {
-  if (!item.gallery || (!item.gallery.title && !item.gallery.titleKey)) {
-    fail(`item "${item.id}": used on galleryPage but has no gallery.title`);
+  if (!item.gallery?.title || !dictionary.es[item.gallery.titleKey]) {
+    fail(`item "${item.id}": provide gallery.title and a Spanish translation for gallery.titleKey`);
+  }
+  if (!Array.isArray(item.tags)) fail(`item "${item.id}": gallery tags must be an array`);
+  if (typeof item.src === 'string' && item.src.startsWith('hernandez_images/') && fs.existsSync(path.join(ROOT, item.src))) {
+    const [width, height] = imageSize(item.src);
+    if (item.size?.[0] !== width || item.size?.[1] !== height) {
+      fail(`item "${item.id}": expected photo size [${width}, ${height}]`);
+    }
   }
   const noteKey = `gallery.note.${item.id.replace(/-/g, '_')}`;
   if (typeof dictionary.en[noteKey] !== 'string' || typeof dictionary.es[noteKey] !== 'string') {
@@ -324,11 +334,9 @@ const absUrl = (relPath) => `${baseUrl}/${relPath}`;
 // ---------------------------------------------------------------------------
 
 function renderGalleryCards(list) {
-  const cards = list.map((item, index) => {
-    const loading = index < 3 ? 'eager' : 'lazy';
-    const fetchPriority = index === 0 ? ' fetchpriority="high"' : '';
-    const keyAttr = item.gallery?.titleKey ? ` data-i18n-key="${escapeHtml(item.gallery.titleKey)}"` : '';
-    const title = item.gallery?.title ?? '';
+  const cards = list.map((item) => {
+    const keyAttr = ` data-i18n-key="${escapeHtml(item.gallery.titleKey)}"`;
+    const title = item.gallery.title;
     const noteKey = `gallery.note.${item.id.replace(/-/g, '_')}`;
     const note = dictionary.en[noteKey];
     const alt = note;
@@ -337,10 +345,10 @@ function renderGalleryCards(list) {
       ? ` srcset="${escapeHtml(srcset)}" sizes="${GALLERY_SIZES}" width="${item.size[0]}" height="${item.size[1]}"`
       : '';
     return [
-      '                <figure class="gallery-item">',
-      '                    <div class="gallery-photo">',
-      `                        <img src="/${escapeHtml(item.src)}"${sized} loading="${loading}" decoding="async"${fetchPriority} alt="${escapeHtml(alt)}" data-i18n-alt="${escapeHtml(noteKey)}">`,
-      '                    </div>',
+      `                <figure class="gallery-item" id="photo-${escapeHtml(item.id)}" data-photo="${escapeHtml(item.id)}" data-category="${escapeHtml(item.tags.join(' '))}">`,
+      `                    <a class="gallery-photo" href="/${escapeHtml(item.src)}">`,
+      `                        <img src="/${escapeHtml(item.src)}"${sized} loading="lazy" decoding="async" alt="${escapeHtml(alt)}" data-i18n-alt="${escapeHtml(noteKey)}">`,
+      '                    </a>',
       '                    <figcaption class="gallery-caption">',
       `                        <h3${keyAttr}>${escapeHtml(title)}</h3>`,
       `                        <p data-i18n-key="${escapeHtml(noteKey)}">${escapeHtml(note)}</p>`,
@@ -354,6 +362,7 @@ function renderGalleryCards(list) {
 function renderStaticImagesArray(list) {
   const objects = list.map((item) => [
     '      {',
+    ...(galleryPageItems.includes(item) ? [`        photo: '${escapeJs(item.id)}',`] : []),
     `        src: '${escapeJs(item.src)}',`,
     ...(srcsetFor(item)
       ? [
@@ -477,6 +486,7 @@ console.log(
 
 updateFile('gallery/index.html', [
   { marker: MARKERS.galleryPage, body: renderGalleryCards(galleryPageItems) },
+  { marker: MARKERS.photoSchema, body: renderPhotoSchema('en', dictionary.en) },
 ]);
 updateFile('videos/index.html', [
   { marker: MARKERS.videosPage, body: renderVideoCards(videosPageItems, 'en') },

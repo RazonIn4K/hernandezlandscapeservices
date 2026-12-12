@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hernandez-landscape-v54';
+const CACHE_NAME = 'hernandez-landscape-v55';
 // Round 4 (research 03 R18): install caches only the core shell: the two home
 // pages, the one stylesheet, the scripts they run, and the fonts. Everything else
 // (service and town pages, gallery, videos, images) is cached at runtime on first
@@ -7,18 +7,20 @@ const CACHE_NAME = 'hernandez-landscape-v54';
 const URLS_TO_CACHE = [
   '/',
   '/es/',
-  '/assets/css/site.css?v=20261212',
+  '/assets/css/site.css?v=20261212m',
   '/assets/css/fonts-late.css?v=20260924l',
-  '/assets/js/i18n.js?v=20261212',
-  '/assets/js/main.js?v=20261211p',
-  '/assets/js/rings.js?v=20261211p',
-  '/assets/js/static-gallery.js?v=20260924w',
-  '/assets/js/motion.js?v=20260927a',
+  '/assets/js/i18n.js?v=20261212m',
+  '/assets/js/main.js?v=20261212m',
+  '/assets/js/rings.js?v=20261212m',
+  '/assets/js/static-gallery.js?v=20261212m',
+  '/assets/js/motion.js?v=20261212m',
   '/assets/js/analytics.js?v=20261211',
-  '/assets/js/featured-projects.js?v=20261211',
-  '/assets/js/mobile-call-cta.js?v=20261211',
+  '/assets/js/featured-projects.js?v=20261212m',
+  '/assets/js/photo-navigation.js?v=20261212m',
+  '/assets/js/project-video.js?v=20261212m',
+  '/assets/js/mobile-call-cta.js?v=20261212m',
   '/assets/js/price-range-placeholder.js',
-  '/assets/js/service-nav.js?v=20261211',
+  '/assets/js/service-nav.js?v=20261212m',
   '/assets/fonts/big-shoulders-display-v24-latin-var.woff2',
   '/assets/fonts/public-sans-v21-latin-var.woff2',
   '/assets/fonts/big-shoulders-stencil-display-v30-latin-700.woff2',

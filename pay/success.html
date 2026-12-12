@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Successful | Hernandez Landscape</title>
+    <title>Checkout Complete | Hernandez Landscape</title>
     <meta name="description" content="Payment confirmation page for Hernandez Landscape & Tree Service LLC website care plan checkout.">
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://hernandezlandscapeservices.com/pay/success.html">
@@ -15,124 +15,25 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#153b2f">
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20260519">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m">
     <link rel="stylesheet" href="/assets/css/storm.css?v=20260923">
-    <style>
-        .success-container {
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-        }
-        .success-card {
-            background: white;
-            border-radius: 16px;
-            padding: 3rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            max-width: 500px;
-            width: 100%;
-        }
-        .success-icon {
-            width: 80px;
-            height: 80px;
-            background: #22c55e;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 2rem;
-            font-size: 2rem;
-        }
-        .success-title {
-            color: #2e7d32;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-        .success-message {
-            color: #4a5a4a;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-        }
-        .btn {
-            display: inline-block;
-            padding: 1rem 2rem;
-            background: #2e7d32;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            margin: 0.5rem;
-            transition: background 0.3s;
-        }
-        .btn:hover {
-            background: #1b5e20;
-        }
-        .btn-secondary {
-            background: #4caf50;
-        }
-        .btn-secondary:hover {
-            background: #388e3c;
-        }
-        .stripe-info {
-            background: #f6f8f7;
-            border-radius: 8px;
-            padding: 1rem;
-            margin: 2rem 0;
-            font-size: 0.9rem;
-            color: #666;
-        }
-    </style>
 </head>
-<body class="bg-gray-50">
-    <div class="success-container">
-        <div class="success-card">
-            <div class="success-icon">
-                ✓
-            </div>
-            <h1 class="success-title">Payment Successful!</h1>
-            <p class="success-message">
-                Thank you for choosing Hernandez Landscape & Tree Service! 
-                Your website care plan is now active and we'll begin maintaining your site right away.
-            </p>
-            
-            <div class="stripe-info">
-                <strong>Payment processed securely through Stripe</strong><br>
-                You will receive a receipt email shortly. You can manage or cancel your subscription at any time through your Stripe customer portal.
-                <span id="sid"></span>
-            </div>
-            
-            <div>
-                <a href="/" class="btn">
-                    Return to Website
-                </a>
-                <a href="../pricing.html" class="btn btn-secondary">
-                    View Plans
-                </a>
-            </div>
-            
-            <p style="margin-top: 2rem; color: #666; font-size: 0.9rem;">
-                Questions? Call us at <a href="tel:18155011478">(815) 501-1478</a>
-            </p>
+<body class="support-page">
+    <header class="support-top">
+        <a class="support-brand" href="/"><img alt="" width="56" height="44" src="/hernandez_images/w/hernandez-logo.webp" />Hernandez Landscape</a>
+    </header>
+    <main class="receipt">
+        <div class="receipt-mark" aria-hidden="true">✓</div>
+        <p class="field-label">Website care</p>
+        <h1>Checkout complete</h1>
+        <p>Check your email for the Stripe receipt and details of your website care plan. If you don’t see a receipt, contact us before paying again.</p>
+        <div class="support-actions">
+            <a href="/">Return to website</a>
+            <a href="/pricing.html">View plans</a>
         </div>
-    </div>
-    
-    <script>
-        // Get Stripe session ID from URL if available
-        const urlParams = new URLSearchParams(window.location.search);
-        const sessionId = urlParams.get('session_id');
-        
-        const sessionIdElement = document.getElementById('sid');
-        if (sessionId && sessionIdElement) {
-            sessionIdElement.textContent = sessionId;
-        }
-        
-        // Optional: Track conversion with analytics
-        console.log('Payment conversion tracked');
-    </script>
-<script src="/assets/js/analytics.js" defer></script>
-<script src="/assets/js/mobile-call-cta.js?v=20261028nav" defer></script>
-<script src="/assets/js/rings.js?v=20260927a" defer></script>
+        <p class="receipt-help">Questions? <a href="tel:18155011478">Call (815) 501-1478</a></p>
+    </main>
+    <script src="/assets/js/analytics.js" defer></script>
+    <script src="/assets/js/rings.js?v=20261212m" defer></script>
 </body>
 </html>

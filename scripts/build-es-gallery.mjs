@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Build both Spanish libraries from their English pages. The two languages
 // use the same job photos, clips, captions, comparison control and footer.
+import { shareDimensions } from './image-size.mjs';
 import { renderVideoCards, renderVideoSchema } from './video-library.mjs';
+import { renderPhotoSchema } from './photo-library.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -58,11 +60,13 @@ function buildPage(page, { title, description, image, alt, nav }) {
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
     <meta property="og:image" content="${site}/hernandez_images/${image}">
+    ${shareDimensions('hernandez_images/' + image)}
     <meta property="og:image:alt" content="${alt}">
     <meta property="og:url" content="${url}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hernandez Landscape &amp; Tree Service LLC">
     <meta property="og:locale" content="es_US">
+    <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${title}">
     <meta name="twitter:description" content="${description}">
@@ -89,7 +93,7 @@ function buildPage(page, { title, description, image, alt, nav }) {
     const match = tag.match(/\bhref="([^"]*)"/);
     if (!match) return tag;
     const href = match[1];
-    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/es/')) return tag;
+    if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/es/') || href.startsWith('/hernandez_images/')) return tag;
     const route = href.split(/[?#]/, 1)[0];
     const rest = href.slice(route.length);
     const mapped = route === '/' ? `/es/${rest}` : TWINS.includes(route) ? `/es${route}${rest}` : href;
@@ -137,19 +141,9 @@ function buildPage(page, { title, description, image, alt, nav }) {
     html = html.replace(/(<!-- VIDEO-SCHEMA:GENERATED:START -->\n)[\s\S]*?(\n +<!-- VIDEO-SCHEMA:GENERATED:END -->)/,
       (_, open, close) => open + schema + close);
   } else {
-    const idBySrc = new Map(media.items.map((item) => [`${site}/${item.src}`, item.id]));
-    html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i, (_, open, body, close) => {
-      const schema = JSON.parse(body);
-      schema.name = title;
-      schema.url = url;
-      schema.inLanguage = 'es';
-      for (const image of schema.associatedMedia ?? []) {
-        const id = idBySrc.get(image.contentUrl);
-        if (!id) fail(`gallery schema image not found in media/gallery.json: ${image.contentUrl}`);
-        image.caption = es(`gallery.note.${id.replace(/-/g, '_')}`);
-      }
-      return `${open}\n${JSON.stringify(schema, null, 4)}\n    ${close}`;
-    });
+    const schema = renderPhotoSchema('es', dictionary.es);
+    html = html.replace(/(<!-- PHOTO-SCHEMA:GENERATED:START -->\n)[\s\S]*?(\n +<!-- PHOTO-SCHEMA:GENERATED:END -->)/,
+      (_, open, close) => open + schema + close);
   }
 
   html = withIconSprite(applyBusinessNode(html)).replace(/^[ \t]+$/gm, '');

@@ -1,76 +1,125 @@
-(function () {
-    const mainSlider = document.getElementById('mainSlider');
-    const sliderHandle = document.getElementById('sliderHandle');
+import { initFilters } from './media-filters.js?v=20261212m';
+import { photoNavigation, photoTransition } from './photo-navigation.js?v=20261212m';
 
-    if (!mainSlider || !sliderHandle) {
-        return;
+const library = document.querySelector('#recent-projects');
+const viewer = document.querySelector('.photo-viewer');
+initFilters(library, 'photo');
+
+// Original files remain normal links if dialog support or JavaScript isn't available.
+if (viewer?.showModal) {
+  const cards = [...library.querySelectorAll('[data-photo]')];
+  const stage = viewer.querySelector('.viewer-stage');
+  const original = viewer.querySelector('.viewer-original');
+  const caption = viewer.querySelector('.viewer-caption');
+  const transition = photoTransition(stage);
+  const spanish = document.documentElement.lang === 'es';
+  let group = [];
+  let index = 0;
+  let request = 0;
+  let origin;
+  let pushed = false;
+
+  async function display(card, step, pointer) {
+    const token = ++request;
+    const link = card.querySelector('a');
+    const thumb = link.querySelector('img');
+    const image = new Image();
+    image.alt = thumb.alt;
+    image.src = link.href;
+    stage.setAttribute('aria-busy', 'true');
+    original.href = link.href;
+    const number = `${index + 1} ${spanish ? 'de' : 'of'} ${group.length}`;
+    const text = `${number} · ${card.querySelector('h3').textContent}`;
+    // Reuse the thumbnail on first open. Never stretch or crop the original.
+    if (!stage.firstChild && thumb.naturalWidth) {
+      const preview = new Image();
+      preview.src = thumb.currentSrc;
+      preview.alt = thumb.alt;
+      stage.append(preview);
     }
 
-    let isSliding = false;
-    const afterImage = mainSlider.querySelector('.after-image');
+    try {
+      await image.decode();
+    } catch {
+      if (token !== request) return;
+      image.src = thumb.currentSrc || thumb.src;
+    }
+    if (token !== request || !viewer.open) return;
+    const previous = stage.querySelector('img')?.src;
+    stage.replaceChildren(image);
+    stage.setAttribute('aria-busy', 'false');
+    caption.textContent = text;
+    transition(step ? previous : '', image, caption, step, pointer);
+  }
 
-    const updateSlider = (percentage) => {
-        if (!afterImage) {
-            return;
-        }
-        const constrained = Math.max(0, Math.min(100, percentage));
-        afterImage.style.clipPath = `polygon(${constrained}% 0, 100% 0, 100% 100%, ${constrained}% 100%)`;
-        sliderHandle.style.left = `${constrained}%`;
-        sliderHandle.setAttribute('aria-valuenow', String(Math.round(constrained)));
-        const valueTemplate = window.siteI18n?.t('gallery.slider.value') || 'Comparison divider at {{value}}%';
-        sliderHandle.setAttribute('aria-valuetext', valueTemplate.replace('{{value}}', String(Math.round(constrained))));
-    };
+  function open(card, pointer) {
+    if (card.hidden) return;
+    origin = card.querySelector('a');
+    group = cards.filter((item) => !item.hidden);
+    index = group.indexOf(card);
+    viewer.classList.toggle('viewer-pointer', pointer);
+    if (!viewer.open) viewer.showModal();
+    display(card, 0, false);
+  }
 
-    const onMove = (clientX) => {
-        const rect = mainSlider.getBoundingClientRect();
-        const percentage = ((clientX - rect.left) / rect.width) * 100;
-        updateSlider(percentage);
-    };
+  function move(step, pointer) {
+    index = (index + step + group.length) % group.length;
+    const card = group[index];
+    history.replaceState(history.state, '', '#photo-' + card.dataset.photo);
+    display(card, step, pointer);
+  }
+  photoNavigation(viewer, stage, move);
 
-    sliderHandle.addEventListener('mousedown', () => {
-        isSliding = true;
-    });
-    window.addEventListener('mouseup', () => {
-        isSliding = false;
-    });
-    window.addEventListener('mousemove', (event) => {
-        if (isSliding) {
-            onMove(event.clientX);
-        }
-    });
+  library.addEventListener('click', (event) => {
+    const link = event.target.closest('.gallery-photo');
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const card = link.closest('[data-photo]');
+    const photoFilter = library.querySelector('[aria-pressed="true"]').dataset.filter;
+    // A single Back closes the viewer even after paging through several photos.
+    history.pushState({ photoFilter }, '', '#photo-' + card.dataset.photo);
+    pushed = true;
+    open(card, event.detail > 0);
+  });
 
-    sliderHandle.addEventListener('touchstart', () => {
-        isSliding = true;
-    }, { passive: true });
-    window.addEventListener('touchend', () => {
-        isSliding = false;
-    }, { passive: true });
-    window.addEventListener('touchmove', (event) => {
-        if (isSliding) {
-            onMove(event.touches[0].clientX);
-        }
-    }, { passive: true });
+  function close() {
+    if (pushed) {
+      history.back();
+    } else {
+      history.replaceState(history.state, '', location.pathname + location.search + '#recent-projects');
+      viewer.close();
+    }
+  }
+  viewer.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
+  });
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer || event.target.closest('[data-close]')) close();
+  });
+  viewer.addEventListener('close', () => {
+    if (viewer.open) return;
+    ++request;
+    stage.replaceChildren();
+    caption.textContent = '';
+    origin?.focus({ preventScroll: pushed });
+    pushed = false;
+  });
 
-    sliderHandle.addEventListener('keydown', (event) => {
-        const currentValue = Number(sliderHandle.getAttribute('aria-valuenow')) || 50;
-        const keyActions = {
-            ArrowLeft: currentValue - 5,
-            ArrowDown: currentValue - 5,
-            ArrowRight: currentValue + 5,
-            ArrowUp: currentValue + 5,
-            PageDown: currentValue - 10,
-            PageUp: currentValue + 10,
-            Home: 0,
-            End: 100
-        };
-
-        if (!(event.key in keyActions)) {
-            return;
-        }
-
-        event.preventDefault();
-        updateSlider(keyActions[event.key]);
-    });
-
-    updateSlider(50);
-})();
+  function readPhoto() {
+    const card = cards.find((item) => '#photo-' + item.dataset.photo === location.hash);
+    if (card) open(card, false);
+    else if (viewer.open) viewer.close();
+  }
+  window.addEventListener('hashchange', readPhoto);
+  readPhoto();
+  // Initial fragment scrolling in WebKit and Chromium can move focus back to
+  // the document after showModal(). Keep the close button reachable on load.
+  if (viewer.open) {
+    window.addEventListener('load', () => {
+      if (viewer.open && document.activeElement === document.body) {
+        viewer.querySelector('[data-close]').focus({ preventScroll: true });
+      }
+    }, { once: true });
+  }
+}

@@ -13,20 +13,37 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#153b2f">
-    <link rel="stylesheet" href="assets/css/print-stickers.css">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m">
+    <link rel="stylesheet" href="/assets/css/print-stickers.css?v=20261212m">
+    <script src="/assets/js/print-stickers.js?v=20261212m" defer></script>
 </head>
-<body>
-
-    <div class="controls no-print">
-        <h1>Printable QR Stickers (Avery 8160 Compatible)</h1>
-        <p>Use standard address labels (30 per sheet). Print at 100% scale.</p>
-        <button onclick="window.print()" class="btn">Print Stickers</button>
-    </div>
-
-    <div class="sheet">
-        <!-- Generate 30 stickers -->
-    <script src="assets/js/print-stickers.js" defer></script>
-    </div>
-
+<body class="support-page">
+    <header class="support-top no-print">
+        <a class="support-brand" href="/"><img alt="" width="56" height="44" src="/hernandez_images/w/hernandez-logo.webp" />Hernandez Landscape</a>
+        <a class="support-return" href="/card.html">Open contact card</a>
+    </header>
+    <main>
+        <div class="controls no-print">
+            <p class="field-label">Avery 8160 · 30 labels</p>
+            <h1>Contact card stickers</h1>
+            <p>Use US Letter paper at 100% scale with headers and footers off. Check alignment on plain paper first.</p>
+            <div class="support-actions">
+                <button type="button" disabled>Print stickers</button>
+            </div>
+            <p role="status"></p>
+            <noscript>Enable JavaScript to prepare your sheet.</noscript>
+        </div>
+        <div class="sheet" aria-hidden="true"></div>
+        <template id="label">
+            <div class="sticker">
+                <img src="/assets/media/contact-card-qr.svg" width="72" height="72" alt="">
+                <div>
+                    <strong>Hernandez<br>Landscape</strong>
+                    <span>Scan for a free quote</span>
+                    <b>815-501-1478</b>
+                </div>
+            </div>
+        </template>
+    </main>
 </body>
 </html>

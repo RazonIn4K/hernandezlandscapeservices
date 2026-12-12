@@ -1,106 +1,71 @@
-      .plan-card {
-        background: #fff;
-        border-radius: 1rem;
-        padding: 1.75rem;
-        min-width: 0;
-        box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
-      }
-      .pricing-grid {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-      }
-      .pricing-btn {
-        display: block;
-        text-align: center;
-        padding: 0.75rem;
-        border-radius: 9999px;
-        font-weight: 600;
-        border: 1px solid #d1d5db;
-        transition: all 0.2s;
-        text-decoration: none;
-      }
-      .pricing-btn:hover {
-        border-color: #15803d;
-        color: #15803d;
-      }
-      .best-value {
-        background: #15803d;
-        color: #fff;
-        border-color: #15803d;
-      }
-      .best-value:hover {
-        background: #166534;
-        color: #fff;
-      }
-      .secondary {
-        font-size: 0.9rem;
-        color: #334155;
-        border-style: dashed;
-      }
-      .secondary:hover {
-        border-color: #15803d;
-        color: #15803d;
-      }
-      body {
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
-        background: #f9fafb;
-        color: #1f2937;
-        line-height: 1.6;
-      }
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: clamp(1rem, 4vw, 2rem);
-      }
-      h1 {
-        text-align: center;
-        font-size: clamp(1.875rem, 6vw, 2.5rem);
-        font-weight: 700;
-        color: #1f2937;
-        margin-bottom: 1rem;
-      }
-      .subtitle {
-        text-align: center;
-        color: #6b7280;
-        margin-bottom: 3rem;
-        font-size: 1.1rem;
-        overflow-wrap: anywhere;
-      }
-      .updated-notice {
-        background: #dcfce7;
-        border: 2px solid #22c55e;
-        border-radius: 8px;
-        padding: 1rem;
-        margin-bottom: 2rem;
-        text-align: center;
-        color: #166534;
-        font-weight: 600;
-      }
-      .language-toggle {
-        text-align: center;
-        margin-bottom: 1.5rem;
-      }
-      .lang-btn {
-        padding: 0.5rem 1.5rem;
-        border: 2px solid #22c55e;
-        background: white;
-        color: #1f2937;
-        cursor: pointer;
-        font-weight: 600;
-        transition: all 0.2s;
-        margin: 0 0.25rem;
-        border-radius: 0.5rem;
-        font-size: 0.95rem;
-      }
-      .lang-btn.active {
-        background: #22c55e;
-        color: white;
-      }
-      .lang-btn:hover:not(.active) {
-        background: #f0fdf4;
-      }
-      .hidden {
-        display: none;
-      }
+
+.plans { width: min(92%, 72rem); margin: clamp(2rem, 5vw, 4rem) auto; }
+.plans h1 { font-size: clamp(2rem, 4.4vw, 4rem); }
+.plans .subtitle { max-width: 64ch; font-size: 1.05rem; }
+.language-toggle {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #a8b9ac;
+    padding: 3px;
+}
+.lang-btn {
+    padding: 0.5rem 1rem;
+    min-height: 44px;
+    border-radius: 9px;
+    font-weight: 650;
+}
+.lang-btn.active { background: var(--forest); color: #fff; }
+.lang-btn:hover:not(.active) { background: #edf3e7; }
+.pricing-grid {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.8rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin-top: 2.25rem;
+}
+.plan-card {
+    background: #fff;
+    border: 1px solid #c5d6c9;
+    border-top: 4px solid #48805a;
+    border-radius: 6px 6px 16px 16px;
+    padding: clamp(1rem, 2.2vw, 1.65rem);
+    min-width: 0;
+}
+.plan-card:not(.hidden) { display: flex; flex-direction: column; }
+.plan-card h2 {
+    font: 600 clamp(1.55rem, 2.3vw, 2rem)/1.2 var(--title-face);
+    letter-spacing: -0.035em;
+    margin-bottom: 0.7rem;
+}
+.plan-audience {
+    background: #f1f5eb;
+    padding: 0.75rem;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+.plan-card ul { margin-bottom: 1.4rem; }
+.plan-card li { padding-left: 1.2rem; position: relative; }
+.plan-card li::before { content: "✓" / ""; position: absolute; left: 0; color: #285c3e; }
+.plan-card > div { margin-top: auto; }
+.pricing-btn {
+    display: grid;
+    align-items: center;
+    min-height: 48px;
+    text-align: center;
+    padding: 0.7rem 0.3rem;
+    border-radius: 8px;
+    font-weight: 650;
+    border: 1px solid #aec7b3;
+    color: var(--forest);
+}
+.best-value { background: var(--forest); color: #fff; border-color: transparent; }
+.secondary { font-size: 0.93rem; }
+.plans footer p { color: #40564c; font-size: 0.95rem; }
+@media (hover: hover) and (pointer: fine) {
+    .pricing-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pricing-btn { transition: transform var(--release) var(--ease); }
+    .pricing-btn:active:not(:focus-visible) { transform: scale(.98); transition-duration: var(--press); }
+}

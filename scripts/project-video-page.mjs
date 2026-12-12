@@ -1,10 +1,11 @@
 // Generate a shareable page only for projects that have their own field notes.
 // Keep playback native, with the complete frame and controls available without JS.
+import { shareDimensions } from './image-size.mjs';
 import { renderSiteHeader, altFor } from './site-header.mjs';
 import { serviceLinks } from './services.mjs';
 import { businessNode } from './business-node.mjs';
 import { withIconSprite, icon } from './icons.mjs';
-import { captionTracks, escape, videoObject, videoService, watchPath } from './video-library.mjs';
+import { captionTracks, escape, videoCategory, videoObject, videoService, watchPath } from './video-library.mjs';
 
 export function projectVideoPage(item, next, lang, site) {
   const es = lang === 'es';
@@ -17,9 +18,11 @@ export function projectVideoPage(item, next, lang, site) {
   const [width, height] = item.size;
   const [slug, enName, esName] = videoService(item);
   const service = serviceLinks(lang).find((s) => s.route === home + slug + '/');
-  const header = renderSiteHeader({ lang, alt: altFor(route), quoteHref: service.quoteHref });
-  const seconds = Math.round(item.duration);
-  const clock = Math.floor(seconds / 60) + ':' + ('0' + seconds % 60).slice(-2);
+  const header = renderSiteHeader({ lang, alt: altFor(route), quoteHref: service.quoteHref, current: 'videos' });
+  function clock(duration) {
+    const seconds = Math.round(duration);
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
   const library = home + 'videos/';
   const share = es ? 'Copiar enlace' : 'Copy link';
   const graph = {
@@ -67,8 +70,10 @@ export function projectVideoPage(item, next, lang, site) {
     <meta property="og:description" content="${escape(video.description)}">
     <meta property="og:url" content="${url}">
     <meta property="og:locale" content="${lang}_US">
+    <meta property="og:locale:alternate" content="${es ? 'en_US' : 'es_US'}">
     <meta property="og:site_name" content="Hernandez Landscape &amp; Tree Service LLC">
     <meta property="og:image" content="${video.thumbnailUrl}">
+    ${shareDimensions(item.poster)}
     <meta property="og:image:alt" content="${escape(copy.imageAlt)}">
     <meta property="og:video" content="${video.contentUrl}">
     <meta property="og:video:type" content="video/mp4">
@@ -85,7 +90,7 @@ export function projectVideoPage(item, next, lang, site) {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#103b2d">
-    <link rel="stylesheet" href="/assets/css/site.css?v=20261211p">
+    <link rel="stylesheet" href="/assets/css/site.css?v=20261212m">
     <link rel="preload" as="image" href="/${item.poster}">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin>
@@ -112,7 +117,7 @@ ${captionTracks(item, lang).map((track) => '                    ' + track + '\n'
                 <button type="button" class="watch-play" aria-label="${es ? 'Reproducir video' : 'Play video'}" aria-controls="${item.id}" hidden>${icon('play-circle')}</button>
             </div>
             <div class="watch-story">
-                <p class="watch-label">${es ? 'Condado de DeKalb' : 'DeKalb County'} <span aria-hidden="true">·</span> <time datetime="${video.duration}">${clock}</time></p>
+                <p class="watch-label">${es ? 'Condado de DeKalb' : 'DeKalb County'} <time datetime="${video.duration}">${clock(item.duration)}</time></p>
                 <h1 id="video-title">${escape(copy.title)}</h1>
                 <p id="video-summary">${escape(copy.note)}</p>
                 <a class="watch-service" href="${service.route}">${escape(es ? esName : enName)} ${icon('arrow-right')}</a>
@@ -120,19 +125,24 @@ ${captionTracks(item, lang).map((track) => '                    ' + track + '\n'
                 <a class="watch-quote" href="${service.quoteHref}">${es ? 'Cotización gratis' : 'Get a free quote'} ${icon('arrow-right')}</a>
             </div>
         </article>
-        <a class="watch-next" href="${watchPath(next, lang)}">
-            <img src="/${next.posterSmall}" width="66" height="82" alt="" loading="lazy">
-            <span><small>${es ? 'Siguiente video' : 'Next video'}</small>${escape(next.watch[lang].title)}</span>
-            ${icon('arrow-right')}
-        </a>
+        <nav class="watch-more" aria-label="${es ? 'Más trabajos' : 'More projects'}">
+            <a class="watch-next" href="${watchPath(next, lang)}">
+                <img src="/${next.posterSmall}" width="88" height="104" alt="" loading="lazy" decoding="async">
+                <span><small>${es ? 'Siguiente video' : 'Next video'} · <time datetime="PT${Math.round(next.duration)}S">${clock(next.duration)}</time></small>${escape(next.watch[lang].title)}</span>
+                ${icon('arrow-right')}
+            </a>
+            <a class="watch-photos" href="${home}gallery/#service-${videoCategory(item)}">
+                ${es ? 'Ver fotos de trabajos similares' : 'See photos of similar work'} ${icon('arrow-right')}
+            </a>
+        </nav>
     </main>
     <footer class="watch-footer">
         <a href="${home}">Hernandez Landscape &amp; Tree Service LLC</a>
         <a href="tel:18155011478">(815) 501-1478</a>
         <a href="${home}gallery/">${es ? 'Fotos de proyectos' : 'Project photos'}</a>
     </footer>
-    <script src="/assets/js/service-nav.js?v=20261211" defer></script>
-    <script src="/assets/js/project-video.js?v=20261211p" defer></script>
+    <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
+    <script src="/assets/js/project-video.js?v=20261212m" defer></script>
     <script src="/assets/js/analytics.js?v=20261211" defer></script>
 </body>
 </html>

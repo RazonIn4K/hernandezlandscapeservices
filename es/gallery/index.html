@@ -10,11 +10,14 @@
     <meta property="og:title" content="Fotos de jardinería y árboles en DeKalb | Hernandez">
     <meta property="og:description" content="Compare el césped antes y después de la limpieza y vea los proyectos de retiro de árboles, jardinería y muros de piedra en el condado de DeKalb.">
     <meta property="og:image" content="https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg">
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="900" />
     <meta property="og:image:alt" content="Camioneta de Hernandez Landscape junto a dos remolques">
     <meta property="og:url" content="https://hernandezlandscapeservices.com/es/gallery/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hernandez Landscape &amp; Tree Service LLC">
     <meta property="og:locale" content="es_US">
+    <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Fotos de jardinería y árboles en DeKalb | Hernandez">
     <meta name="twitter:description" content="Compare el césped antes y después de la limpieza y vea los proyectos de retiro de árboles, jardinería y muros de piedra en el condado de DeKalb.">
@@ -34,13 +37,13 @@
     <meta name="theme-color" content="#153b2f">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20261211">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261212m">
 
-    <link rel="stylesheet" href="/assets/css/gallery.css?v=20261211">
+    <link rel="stylesheet" href="/assets/css/gallery.css?v=20261212m">
     <!-- Growth Rings: self-hosted fonts and icons, then the design layer -->
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-v40-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/public-sans-v21-latin-var.woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/css/rings.css?v=20261211" />
+    <link rel="stylesheet" href="/assets/css/rings.css?v=20261212m" />
 </head>
 <body class="bg-gray-50 media-page">
     <!-- @icons: scripts/icons.mjs (symbols this page uses; generated) -->
@@ -113,14 +116,14 @@
         <a href="/es/videos/"><span data-i18n-key="media.videos">Ver videos de proyectos</span><svg class="icon icon-arrow-right" width="0.875em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
     </section>
 
-    <!-- Featured Transformation -->
-    <section class="py-16 bg-white featured-comparison">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-12">
-                <span class="text-green-600 font-bold tracking-wider uppercase text-sm" data-i18n-key="gallery.featured.eyebrow">Cuidado del césped</span>
-                <h2 class="text-3xl md:text-4xl font-bold mt-2 text-gray-800" data-i18n-key="gallery.featured.heading">Antes y después de la limpieza</h2>
-            </div>
-
+    <section class="featured-comparison" aria-labelledby="comparison-title">
+        <div class="comparison-copy">
+            <p class="field-label" data-i18n-key="gallery.featured.eyebrow">Cuidado del césped</p>
+            <h2 id="comparison-title" data-i18n-key="gallery.featured.heading">Antes y después de la limpieza</h2>
+            <p data-i18n-key="gallery.featured.story">Fíjese en el pasto junto a la casa para ver cómo quedó el jardín después de la limpieza.</p>
+            <a href="#recent-projects"><span data-i18n-key="gallery.browse">Ver fotos de proyectos</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="comparison-tool">
             <div class="before-after-container">
                 <div class="before-after-slider" id="mainSlider">
                     <img src="/hernandez_images/web_Before1.jpeg" srcset="/hernandez_images/w/web_Before1-480.webp 480w, /hernandez_images/w/web_Before1-800.webp 800w, /hernandez_images/web_Before1.jpeg 1200w" sizes="(min-width: 1024px) 800px, 92vw" alt="Antes del servicio de césped: crecido y desordenado" data-i18n-alt="alt.before" class="before-image" width="800" height="600" decoding="async">
@@ -141,323 +144,332 @@
                     ></div>
                 </div>
             </div>
-            <p id="comparison-instructions" class="text-center text-gray-500 mt-6 italic" data-i18n-key="gallery.featured.instructions">Arrastre el control o use las flechas del teclado para comparar las fotos de antes y después.</p>
+            <p id="comparison-instructions" data-i18n-key="gallery.featured.instructions">Toque la foto, arrastre el separador o use las flechas del teclado.</p>
         </div>
     </section>
 
-    <!-- Photo Grid: prints taped into the crew's field notebook (round 2) -->
-    <section class="py-16 bg-gray-50 field-notebook" id="recent-projects">
-        <div class="container mx-auto px-4">
-            <p class="notebook-label stencil" data-i18n-key="notebook.label">Del cuaderno de campo del equipo</p>
-            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800" data-i18n-key="gallery.recent.heading">Proyectos Recientes</h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+    <section class="field-notebook" id="recent-projects" aria-labelledby="photos-title">
+        <div>
+            <p class="notebook-label field-label" data-i18n-key="notebook.label">Del cuaderno de campo del equipo</p>
+            <h2 id="photos-title" data-i18n-key="gallery.recent.heading">Proyectos Recientes</h2>
+            <p class="photo-hint" data-i18n-key="gallery.open">Seleccione una foto para verla completa.</p>
+            <div class="video-filters" hidden>
+                <div role="group" aria-label="Filtrar fotos por servicio" data-i18n-aria-label="gallery.filter">
+                    <button type="button" data-filter="all" aria-pressed="true" data-i18n-key="gallery.all">Todas las fotos</button>
+                    <button id="service-tree-service" type="button" data-filter="tree-service" aria-pressed="false" data-i18n-key="video.filter.tree">Árboles</button>
+                    <button id="service-landscaping" type="button" data-filter="landscaping" aria-pressed="false" data-i18n-key="video.filter.landscape">Jardinería</button>
+                    <button id="service-lawn-care" type="button" data-filter="lawn-care" aria-pressed="false" data-i18n-key="video.filter.lawn">Césped</button>
+                    <button id="service-cleanup" type="button" data-filter="cleanup" aria-pressed="false" data-i18n-key="gallery.cleanup">Limpieza del jardín</button>
+                </div>
+                <p role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="photo-grid">
                 <!-- Cards generated from media/gallery.json by scripts/update-media.mjs (npm run media:update). Do not edit by hand. -->
                 <!-- GALLERY:GENERATED:START -->
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-12-tree-removal-stump.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-stump-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-stump-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-stump.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high" alt="Hasta el tocón: un trabajador con la motosierra, de pie sobre lo que quedó del árbol." data-i18n-alt="gallery.note.dec_tree_removal_stump">
-                    </div>
+                <figure class="gallery-item" id="photo-dec-tree-removal-stump" data-photo="dec-tree-removal-stump" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-12-tree-removal-stump.jpg">
+                        <img src="/hernandez_images/job-2026-12-tree-removal-stump.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-stump-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-stump-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-stump.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Hasta el tocón: un trabajador con la motosierra, de pie sobre lo que quedó del árbol." data-i18n-alt="gallery.note.dec_tree_removal_stump">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.dec_tree_removal_stump">Retiro de árbol grande: hasta el tocón</h3>
                         <p data-i18n-key="gallery.note.dec_tree_removal_stump">Hasta el tocón: un trabajador con la motosierra, de pie sobre lo que quedó del árbol.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-12-tree-removal-climb.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-climb-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-climb-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-climb.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="eager" decoding="async" alt="Un trabajador asegurado con cuerdas a media altura de un árbol grande junto a una casa." data-i18n-alt="gallery.note.dec_tree_removal_climb">
-                    </div>
+                <figure class="gallery-item" id="photo-dec-tree-removal-climb" data-photo="dec-tree-removal-climb" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-12-tree-removal-climb.jpg">
+                        <img src="/hernandez_images/job-2026-12-tree-removal-climb.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-climb-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-climb-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-climb.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Un trabajador asegurado con cuerdas a media altura de un árbol grande junto a una casa." data-i18n-alt="gallery.note.dec_tree_removal_climb">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.dec_tree_removal_climb">Retiro de árbol grande: la subida</h3>
                         <p data-i18n-key="gallery.note.dec_tree_removal_climb">Un trabajador asegurado con cuerdas a media altura de un árbol grande junto a una casa.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-limbs-off-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-limbs-off-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-limbs-off.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="eager" decoding="async" alt="A medio trabajo: ya se quitó la mayoría de las ramas y los trozos están en el suelo." data-i18n-alt="gallery.note.dec_tree_removal_limbs_off">
-                    </div>
+                <figure class="gallery-item" id="photo-dec-tree-removal-limbs-off" data-photo="dec-tree-removal-limbs-off" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg">
+                        <img src="/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-limbs-off-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-limbs-off-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-limbs-off.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="A medio trabajo: ya se quitó la mayoría de las ramas y los trozos están en el suelo." data-i18n-alt="gallery.note.dec_tree_removal_limbs_off">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.dec_tree_removal_limbs_off">Retiro de árbol grande: quitando ramas</h3>
                         <p data-i18n-key="gallery.note.dec_tree_removal_limbs_off">A medio trabajo: ya se quitó la mayoría de las ramas y los trozos están en el suelo.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-12-tree-removal-trunk.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-trunk-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-trunk-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-trunk.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Solo quedan en pie los troncos principales, con los leños apilados al pie." data-i18n-alt="gallery.note.dec_tree_removal_trunk">
-                    </div>
+                <figure class="gallery-item" id="photo-dec-tree-removal-trunk" data-photo="dec-tree-removal-trunk" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-12-tree-removal-trunk.jpg">
+                        <img src="/hernandez_images/job-2026-12-tree-removal-trunk.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-trunk-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-trunk-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-trunk.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Solo quedan en pie los troncos principales, con los leños apilados al pie." data-i18n-alt="gallery.note.dec_tree_removal_trunk">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.dec_tree_removal_trunk">Retiro de árbol grande: solo el tronco</h3>
                         <p data-i18n-key="gallery.note.dec_tree_removal_trunk">Solo quedan en pie los troncos principales, con los leños apilados al pie.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-12-tree-removal-rounds.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-rounds-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-rounds-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-rounds.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="El tronco ya en el suelo, en rodajas gruesas, mientras la cuadrilla las parte." data-i18n-alt="gallery.note.dec_tree_removal_rounds">
-                    </div>
+                <figure class="gallery-item" id="photo-dec-tree-removal-rounds" data-photo="dec-tree-removal-rounds" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-12-tree-removal-rounds.jpg">
+                        <img src="/hernandez_images/job-2026-12-tree-removal-rounds.jpg" srcset="/hernandez_images/w/job-2026-12-tree-removal-rounds-480.webp 480w, /hernandez_images/w/job-2026-12-tree-removal-rounds-800.webp 800w, /hernandez_images/job-2026-12-tree-removal-rounds.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="El tronco ya en el suelo, en rodajas gruesas, mientras la cuadrilla las parte." data-i18n-alt="gallery.note.dec_tree_removal_rounds">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.dec_tree_removal_rounds">Retiro de árbol grande: tronco en rodajas</h3>
                         <p data-i18n-key="gallery.note.dec_tree_removal_rounds">El tronco ya en el suelo, en rodajas gruesas, mientras la cuadrilla las parte.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-retaining-wall-finished.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-finished-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-finished-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-finished.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Muro de bloques grises con remate, extremo escalonado y un descanso nuevo de adoquines." data-i18n-alt="gallery.note.retaining_wall_finished">
-                    </div>
+                <figure class="gallery-item" id="photo-retaining-wall-finished" data-photo="retaining-wall-finished" data-category="landscaping hardscaping">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-retaining-wall-finished.jpg">
+                        <img src="/hernandez_images/job-2026-11-retaining-wall-finished.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-finished-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-finished-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-finished.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Muro de bloques grises con remate, extremo escalonado y un descanso nuevo de adoquines." data-i18n-alt="gallery.note.retaining_wall_finished">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.retaining_wall_finished">Muro de contención del patio reconstruido</h3>
                         <p data-i18n-key="gallery.note.retaining_wall_finished">Muro de bloques grises con remate, extremo escalonado y un descanso nuevo de adoquines.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-retaining-wall-before.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-before-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-before-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-before.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Un trabajador desmonta el muro viejo junto al fogatero antes de reconstruirlo." data-i18n-alt="gallery.note.retaining_wall_before">
-                    </div>
+                <figure class="gallery-item" id="photo-retaining-wall-before" data-photo="retaining-wall-before" data-category="landscaping hardscaping">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-retaining-wall-before.jpg">
+                        <img src="/hernandez_images/job-2026-11-retaining-wall-before.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-before-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-before-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-before.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Un trabajador desmonta el muro viejo junto al fogatero antes de reconstruirlo." data-i18n-alt="gallery.note.retaining_wall_before">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.retaining_wall_before">Muro de contención: antes</h3>
                         <p data-i18n-key="gallery.note.retaining_wall_before">Un trabajador desmonta el muro viejo junto al fogatero antes de reconstruirlo.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-retaining-wall-in-progress.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-in-progress-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-in-progress-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-in-progress.jpg 1200w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1200" height="675" loading="lazy" decoding="async" alt="Primeras hiladas de bloque nuevo a lo largo del borde del patio." data-i18n-alt="gallery.note.retaining_wall_in_progress">
-                    </div>
+                <figure class="gallery-item" id="photo-retaining-wall-in-progress" data-photo="retaining-wall-in-progress" data-category="landscaping hardscaping">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-retaining-wall-in-progress.jpg">
+                        <img src="/hernandez_images/job-2026-11-retaining-wall-in-progress.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-in-progress-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-in-progress-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-in-progress.jpg 1200w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1200" height="675" loading="lazy" decoding="async" alt="Primeras hiladas de bloque nuevo a lo largo del borde del patio." data-i18n-alt="gallery.note.retaining_wall_in_progress">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.retaining_wall_in_progress">Muro de contención: en proceso</h3>
                         <p data-i18n-key="gallery.note.retaining_wall_in_progress">Primeras hiladas de bloque nuevo a lo largo del borde del patio.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-patio-side-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-patio-side-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-patio-side.jpg 1200w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1200" height="675" loading="lazy" decoding="async" alt="El muro terminado visto desde el patio, con el césped y la cerca al fondo." data-i18n-alt="gallery.note.retaining_wall_patio_side">
-                    </div>
+                <figure class="gallery-item" id="photo-retaining-wall-patio-side" data-photo="retaining-wall-patio-side" data-category="landscaping hardscaping">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg">
+                        <img src="/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg" srcset="/hernandez_images/w/job-2026-11-retaining-wall-patio-side-480.webp 480w, /hernandez_images/w/job-2026-11-retaining-wall-patio-side-800.webp 800w, /hernandez_images/job-2026-11-retaining-wall-patio-side.jpg 1200w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1200" height="675" loading="lazy" decoding="async" alt="El muro terminado visto desde el patio, con el césped y la cerca al fondo." data-i18n-alt="gallery.note.retaining_wall_patio_side">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.retaining_wall_patio_side">Muro terminado desde el patio</h3>
                         <p data-i18n-key="gallery.note.retaining_wall_patio_side">El muro terminado visto desde el patio, con el césped y la cerca al fondo.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-pine-removal-before.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-before-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-before-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-before.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Dos árboles altos de hoja perenne al borde del patio antes de que la cuadrilla los retirara." data-i18n-alt="gallery.note.pine_removal_before">
-                    </div>
+                <figure class="gallery-item" id="photo-pine-removal-before" data-photo="pine-removal-before" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-pine-removal-before.jpg">
+                        <img src="/hernandez_images/job-2026-11-pine-removal-before.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-before-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-before-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-before.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Dos árboles altos de hoja perenne al borde del patio antes de que la cuadrilla los retirara." data-i18n-alt="gallery.note.pine_removal_before">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.pine_removal_before">Retiro de árboles: antes</h3>
                         <p data-i18n-key="gallery.note.pine_removal_before">Dos árboles altos de hoja perenne al borde del patio antes de que la cuadrilla los retirara.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-pine-removal-after.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-after-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-after-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-after.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="El mismo lugar después del retiro: ya no están los árboles y un trabajador limpia el área." data-i18n-alt="gallery.note.pine_removal_after">
-                    </div>
+                <figure class="gallery-item" id="photo-pine-removal-after" data-photo="pine-removal-after" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-pine-removal-after.jpg">
+                        <img src="/hernandez_images/job-2026-11-pine-removal-after.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-after-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-after-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-after.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="El mismo lugar después del retiro: ya no están los árboles y un trabajador limpia el área." data-i18n-alt="gallery.note.pine_removal_after">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.pine_removal_after">Retiro de árboles: después</h3>
                         <p data-i18n-key="gallery.note.pine_removal_after">El mismo lugar después del retiro: ya no están los árboles y un trabajador limpia el área.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-pine-removal-climber.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-climber-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-climber-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-climber.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Trabajador con casco y arnés junto al árbol, listo para subir." data-i18n-alt="gallery.note.pine_removal_climber">
-                    </div>
+                <figure class="gallery-item" id="photo-pine-removal-climber" data-photo="pine-removal-climber" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-pine-removal-climber.jpg">
+                        <img src="/hernandez_images/job-2026-11-pine-removal-climber.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-climber-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-climber-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-climber.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Trabajador con casco y arnés junto al árbol, listo para subir." data-i18n-alt="gallery.note.pine_removal_climber">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.pine_removal_climber">Retiro de árboles: listo para subir</h3>
                         <p data-i18n-key="gallery.note.pine_removal_climber">Trabajador con casco y arnés junto al árbol, listo para subir.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/job-2026-11-pine-removal-crew.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-crew-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-crew-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-crew.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Dos integrantes del equipo al pie del árbol en un patio arbolado." data-i18n-alt="gallery.note.pine_removal_crew">
-                    </div>
+                <figure class="gallery-item" id="photo-pine-removal-crew" data-photo="pine-removal-crew" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/job-2026-11-pine-removal-crew.jpg">
+                        <img src="/hernandez_images/job-2026-11-pine-removal-crew.jpg" srcset="/hernandez_images/w/job-2026-11-pine-removal-crew-480.webp 480w, /hernandez_images/w/job-2026-11-pine-removal-crew-800.webp 800w, /hernandez_images/job-2026-11-pine-removal-crew.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Dos integrantes del equipo al pie del árbol en un patio arbolado." data-i18n-alt="gallery.note.pine_removal_crew">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.pine_removal_crew">Cuadrilla para el retiro de árboles</h3>
                         <p data-i18n-key="gallery.note.pine_removal_crew">Dos integrantes del equipo al pie del árbol en un patio arbolado.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg" srcset="/hernandez_images/w/facebook-2026-fire-pit-lawn-finish-480.webp 480w, /hernandez_images/w/facebook-2026-fire-pit-lawn-finish-800.webp 800w, /hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Fogatero de piedra con borde de grava clara, césped y jardineras oscuras." data-i18n-alt="gallery.note.fire_pit_lawn_finish">
-                    </div>
+                <figure class="gallery-item" id="photo-fire-pit-lawn-finish" data-photo="fire-pit-lawn-finish" data-category="lawn-care landscaping">
+                    <a class="gallery-photo" href="/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg">
+                        <img src="/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg" srcset="/hernandez_images/w/facebook-2026-fire-pit-lawn-finish-480.webp 480w, /hernandez_images/w/facebook-2026-fire-pit-lawn-finish-800.webp 800w, /hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Fogatero de piedra con borde de grava clara, césped y jardineras oscuras." data-i18n-alt="gallery.note.fire_pit_lawn_finish">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.fire_pit">Césped terminado y fogatero</h3>
                         <p data-i18n-key="gallery.note.fire_pit_lawn_finish">Fogatero de piedra con borde de grava clara, césped y jardineras oscuras.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg" srcset="/hernandez_images/w/facebook-2026-side-yard-lawn-finish-480.webp 480w, /hernandez_images/w/facebook-2026-side-yard-lawn-finish-800.webp 800w, /hernandez_images/facebook-2026-side-yard-lawn-finish.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Césped lateral, jardineras oscuras, arco de jardín y losas para caminar." data-i18n-alt="gallery.note.side_yard_lawn_finish">
-                    </div>
+                <figure class="gallery-item" id="photo-side-yard-lawn-finish" data-photo="side-yard-lawn-finish" data-category="lawn-care cleanup">
+                    <a class="gallery-photo" href="/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg">
+                        <img src="/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg" srcset="/hernandez_images/w/facebook-2026-side-yard-lawn-finish-480.webp 480w, /hernandez_images/w/facebook-2026-side-yard-lawn-finish-800.webp 800w, /hernandez_images/facebook-2026-side-yard-lawn-finish.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Césped lateral, jardineras oscuras, arco de jardín y losas para caminar." data-i18n-alt="gallery.note.side_yard_lawn_finish">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.side_yard">Acabado fresco del patio lateral</h3>
                         <p data-i18n-key="gallery.note.side_yard_lawn_finish">Césped lateral, jardineras oscuras, arco de jardín y losas para caminar.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-photos-2026-brush-pile-removal.webp" srcset="/hernandez_images/w/google-photos-2026-brush-pile-removal-480.webp 480w, /hernandez_images/google-photos-2026-brush-pile-removal.webp 655w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="655" height="873" loading="lazy" decoding="async" alt="Ramas cortadas y maleza reunidas junto a un patio con césped." data-i18n-alt="gallery.note.brush_pile_removal">
-                    </div>
+                <figure class="gallery-item" id="photo-brush-pile-removal" data-photo="brush-pile-removal" data-category="cleanup tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/google-photos-2026-brush-pile-removal.webp">
+                        <img src="/hernandez_images/google-photos-2026-brush-pile-removal.webp" srcset="/hernandez_images/w/google-photos-2026-brush-pile-removal-480.webp 480w, /hernandez_images/google-photos-2026-brush-pile-removal.webp 655w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="655" height="873" loading="lazy" decoding="async" alt="Ramas cortadas y maleza reunidas junto a un patio con césped." data-i18n-alt="gallery.note.brush_pile_removal">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.brush_removal">Montón de ramas</h3>
                         <p data-i18n-key="gallery.note.brush_pile_removal">Ramas cortadas y maleza reunidas junto a un patio con césped.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp" srcset="/hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-480.webp 480w, /hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-800.webp 800w, /hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp 1164w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1164" height="873" loading="lazy" decoding="async" alt="Pilas de leña y vegetación crecida junto a un patio cubierto de hojas." data-i18n-alt="gallery.note.woodpile_yard_cleanup">
-                    </div>
+                <figure class="gallery-item" id="photo-woodpile-yard-cleanup" data-photo="woodpile-yard-cleanup" data-category="cleanup tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp">
+                        <img src="/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp" srcset="/hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-480.webp 480w, /hernandez_images/w/google-photos-2026-woodpile-yard-cleanup-800.webp 800w, /hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp 1164w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1164" height="873" loading="lazy" decoding="async" alt="Pilas de leña y vegetación crecida junto a un patio cubierto de hojas." data-i18n-alt="gallery.note.woodpile_yard_cleanup">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.woodpile_cleanup">Leña y vegetación crecida</h3>
                         <p data-i18n-key="gallery.note.woodpile_yard_cleanup">Pilas de leña y vegetación crecida junto a un patio cubierto de hojas.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-photos-2026-backyard-lawn-finish.webp" srcset="/hernandez_images/w/google-photos-2026-backyard-lawn-finish-480.webp 480w, /hernandez_images/w/google-photos-2026-backyard-lawn-finish-800.webp 800w, /hernandez_images/google-photos-2026-backyard-lawn-finish.webp 1164w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1164" height="873" loading="lazy" decoding="async" alt="Césped verde, árboles y jardineras elevadas detrás de una construcción pequeña." data-i18n-alt="gallery.note.backyard_lawn_finish">
-                    </div>
+                <figure class="gallery-item" id="photo-backyard-lawn-finish" data-photo="backyard-lawn-finish" data-category="lawn-care landscaping">
+                    <a class="gallery-photo" href="/hernandez_images/google-photos-2026-backyard-lawn-finish.webp">
+                        <img src="/hernandez_images/google-photos-2026-backyard-lawn-finish.webp" srcset="/hernandez_images/w/google-photos-2026-backyard-lawn-finish-480.webp 480w, /hernandez_images/w/google-photos-2026-backyard-lawn-finish-800.webp 800w, /hernandez_images/google-photos-2026-backyard-lawn-finish.webp 1164w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1164" height="873" loading="lazy" decoding="async" alt="Césped verde, árboles y jardineras elevadas detrás de una construcción pequeña." data-i18n-alt="gallery.note.backyard_lawn_finish">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.backyard_finish">Acabado del césped trasero</h3>
                         <p data-i18n-key="gallery.note.backyard_lawn_finish">Césped verde, árboles y jardineras elevadas detrás de una construcción pequeña.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-profile-2024-mulch-bed-edging.jpg" srcset="/hernandez_images/w/google-profile-2024-mulch-bed-edging-480.webp 480w, /hernandez_images/w/google-profile-2024-mulch-bed-edging-800.webp 800w, /hernandez_images/google-profile-2024-mulch-bed-edging.jpg 901w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="901" height="676" loading="lazy" decoding="async" alt="Jardinera con mantillo rojo, borde de piedra, arbustos y bebedero para aves." data-i18n-alt="gallery.note.mulch_bed_edging">
-                    </div>
+                <figure class="gallery-item" id="photo-mulch-bed-edging" data-photo="mulch-bed-edging" data-category="landscaping mulching">
+                    <a class="gallery-photo" href="/hernandez_images/google-profile-2024-mulch-bed-edging.jpg">
+                        <img src="/hernandez_images/google-profile-2024-mulch-bed-edging.jpg" srcset="/hernandez_images/w/google-profile-2024-mulch-bed-edging-480.webp 480w, /hernandez_images/w/google-profile-2024-mulch-bed-edging-800.webp 800w, /hernandez_images/google-profile-2024-mulch-bed-edging.jpg 901w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="901" height="676" loading="lazy" decoding="async" alt="Jardinera con mantillo rojo, borde de piedra, arbustos y bebedero para aves." data-i18n-alt="gallery.note.mulch_bed_edging">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.mulch_edging">Mantillo y bordes definidos</h3>
                         <p data-i18n-key="gallery.note.mulch_bed_edging">Jardinera con mantillo rojo, borde de piedra, arbustos y bebedero para aves.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-profile-2026-branded-truck-trailers.jpg" srcset="/hernandez_images/w/google-profile-2026-branded-truck-trailers-480.webp 480w, /hernandez_images/w/google-profile-2026-branded-truck-trailers-800.webp 800w, /hernandez_images/google-profile-2026-branded-truck-trailers.jpg 1200w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Camioneta con el nombre de Hernandez junto a dos remolques." data-i18n-alt="gallery.note.branded_truck_trailers">
-                    </div>
+                <figure class="gallery-item" id="photo-branded-truck-trailers" data-photo="branded-truck-trailers" data-category="equipment">
+                    <a class="gallery-photo" href="/hernandez_images/google-profile-2026-branded-truck-trailers.jpg">
+                        <img src="/hernandez_images/google-profile-2026-branded-truck-trailers.jpg" srcset="/hernandez_images/w/google-profile-2026-branded-truck-trailers-480.webp 480w, /hernandez_images/w/google-profile-2026-branded-truck-trailers-800.webp 800w, /hernandez_images/google-profile-2026-branded-truck-trailers.jpg 1200w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1200" height="900" loading="lazy" decoding="async" alt="Camioneta con el nombre de Hernandez junto a dos remolques." data-i18n-alt="gallery.note.branded_truck_trailers">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.crew_equipment">Equipo identificado de la cuadrilla</h3>
                         <p data-i18n-key="gallery.note.branded_truck_trailers">Camioneta con el nombre de Hernandez junto a dos remolques.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-profile-2026-tree-climber-canopy.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-canopy-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-canopy-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-canopy.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Integrante del equipo y cuerdas entre las ramas de un árbol maduro." data-i18n-alt="gallery.note.tree_climber_canopy">
-                    </div>
+                <figure class="gallery-item" id="photo-tree-climber-canopy" data-photo="tree-climber-canopy" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/google-profile-2026-tree-climber-canopy.jpg">
+                        <img src="/hernandez_images/google-profile-2026-tree-climber-canopy.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-canopy-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-canopy-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-canopy.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Integrante del equipo y cuerdas entre las ramas de un árbol maduro." data-i18n-alt="gallery.note.tree_climber_canopy">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.canopy_work">Trabajo en la copa del árbol</h3>
                         <p data-i18n-key="gallery.note.tree_climber_canopy">Integrante del equipo y cuerdas entre las ramas de un árbol maduro.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-removal-cut-logs-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-removal-cut-logs-800.webp 800w, /hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Secciones de tronco cortadas y reunidas entre dos edificios." data-i18n-alt="gallery.note.tree_removal_cut_logs">
-                    </div>
+                <figure class="gallery-item" id="photo-tree-removal-cut-logs" data-photo="tree-removal-cut-logs" data-category="tree-service cleanup">
+                    <a class="gallery-photo" href="/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg">
+                        <img src="/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-removal-cut-logs-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-removal-cut-logs-800.webp 800w, /hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Secciones de tronco cortadas y reunidas entre dos edificios." data-i18n-alt="gallery.note.tree_removal_cut_logs">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.removal_cleanup">Troncos cortados en el sitio</h3>
                         <p data-i18n-key="gallery.note.tree_removal_cut_logs">Secciones de tronco cortadas y reunidas entre dos edificios.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-profile-2026-tree-climber-roofline.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-roofline-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-roofline-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-roofline.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Integrante del equipo en un árbol junto al techo; ramas cortadas abajo." data-i18n-alt="gallery.note.tree_climber_roofline">
-                    </div>
+                <figure class="gallery-item" id="photo-tree-climber-roofline" data-photo="tree-climber-roofline" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/google-profile-2026-tree-climber-roofline.jpg">
+                        <img src="/hernandez_images/google-profile-2026-tree-climber-roofline.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-roofline-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-roofline-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-roofline.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Integrante del equipo en un árbol junto al techo; ramas cortadas abajo." data-i18n-alt="gallery.note.tree_climber_roofline">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.roofline_work">Trabajo de árboles cerca del techo</h3>
                         <p data-i18n-key="gallery.note.tree_climber_roofline">Integrante del equipo en un árbol junto al techo; ramas cortadas abajo.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-profile-2026-tree-climber-full-tree.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-full-tree-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-full-tree-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-full-tree.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Cuerdas, escalera, ramas cortadas y equipo junto a un árbol alto." data-i18n-alt="gallery.note.tree_climber_full_tree">
-                    </div>
+                <figure class="gallery-item" id="photo-tree-climber-full-tree" data-photo="tree-climber-full-tree" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/google-profile-2026-tree-climber-full-tree.jpg">
+                        <img src="/hernandez_images/google-profile-2026-tree-climber-full-tree.jpg" srcset="/hernandez_images/w/google-profile-2026-tree-climber-full-tree-480.webp 480w, /hernandez_images/w/google-profile-2026-tree-climber-full-tree-800.webp 800w, /hernandez_images/google-profile-2026-tree-climber-full-tree.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Cuerdas, escalera, ramas cortadas y equipo junto a un árbol alto." data-i18n-alt="gallery.note.tree_climber_full_tree">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.residential_tree">Cuidado de árboles residenciales</h3>
                         <p data-i18n-key="gallery.note.tree_climber_full_tree">Cuerdas, escalera, ramas cortadas y equipo junto a un árbol alto.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/google-profile-2026-completed-yard-equipment.jpg" srcset="/hernandez_images/w/google-profile-2026-completed-yard-equipment-480.webp 480w, /hernandez_images/w/google-profile-2026-completed-yard-equipment-800.webp 800w, /hernandez_images/google-profile-2026-completed-yard-equipment.jpg 900w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="900" height="1200" loading="lazy" decoding="async" alt="Franja de césped cortado entre edificios, con un remolque cargado a un lado." data-i18n-alt="gallery.note.completed_yard_equipment">
-                    </div>
+                <figure class="gallery-item" id="photo-completed-yard-equipment" data-photo="completed-yard-equipment" data-category="lawn-care equipment">
+                    <a class="gallery-photo" href="/hernandez_images/google-profile-2026-completed-yard-equipment.jpg">
+                        <img src="/hernandez_images/google-profile-2026-completed-yard-equipment.jpg" srcset="/hernandez_images/w/google-profile-2026-completed-yard-equipment-480.webp 480w, /hernandez_images/w/google-profile-2026-completed-yard-equipment-800.webp 800w, /hernandez_images/google-profile-2026-completed-yard-equipment.jpg 900w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="900" height="1200" loading="lazy" decoding="async" alt="Franja de césped cortado entre edificios, con un remolque cargado a un lado." data-i18n-alt="gallery.note.completed_yard_equipment">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.finished_yard">Trabajo de patio y remolque</h3>
                         <p data-i18n-key="gallery.note.completed_yard_equipment">Franja de césped cortado entre edificios, con un remolque cargado a un lado.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg" srcset="/hernandez_images/w/web_Wideshot_Bestlandscape_Person-480.webp 480w, /hernandez_images/w/web_Wideshot_Bestlandscape_Person-800.webp 800w, /hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg 1200w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Integrante del equipo trabajando en una jardinera con borde junto al césped." data-i18n-alt="gallery.note.wideshot_bestlandscape_person">
-                    </div>
+                <figure class="gallery-item" id="photo-wideshot-bestlandscape-person" data-photo="wideshot-bestlandscape-person" data-category="landscaping">
+                    <a class="gallery-photo" href="/hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg">
+                        <img src="/hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg" srcset="/hernandez_images/w/web_Wideshot_Bestlandscape_Person-480.webp 480w, /hernandez_images/w/web_Wideshot_Bestlandscape_Person-800.webp 800w, /hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg 1200w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1200" height="900" loading="lazy" decoding="async" alt="Integrante del equipo trabajando en una jardinera con borde junto al césped." data-i18n-alt="gallery.note.wideshot_bestlandscape_person">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.landscaper">Trabajo en una jardinera</h3>
                         <p data-i18n-key="gallery.note.wideshot_bestlandscape_person">Integrante del equipo trabajando en una jardinera con borde junto al césped.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/web_Wideshot_Bestlandscape2.jpeg" srcset="/hernandez_images/w/web_Wideshot_Bestlandscape2-480.webp 480w, /hernandez_images/w/web_Wideshot_Bestlandscape2-800.webp 800w, /hernandez_images/web_Wideshot_Bestlandscape2.jpeg 1200w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Césped delantero, línea de setos, borde de piedra y herramientas de jardín." data-i18n-alt="gallery.note.wideshot_bestlandscape2">
-                    </div>
+                <figure class="gallery-item" id="photo-wideshot-bestlandscape2" data-photo="wideshot-bestlandscape2" data-category="landscaping">
+                    <a class="gallery-photo" href="/hernandez_images/web_Wideshot_Bestlandscape2.jpeg">
+                        <img src="/hernandez_images/web_Wideshot_Bestlandscape2.jpeg" srcset="/hernandez_images/w/web_Wideshot_Bestlandscape2-480.webp 480w, /hernandez_images/w/web_Wideshot_Bestlandscape2-800.webp 800w, /hernandez_images/web_Wideshot_Bestlandscape2.jpeg 1200w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1200" height="900" loading="lazy" decoding="async" alt="Césped delantero, línea de setos, borde de piedra y herramientas de jardín." data-i18n-alt="gallery.note.wideshot_bestlandscape2">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.modern_design">Setos del jardín delantero</h3>
                         <p data-i18n-key="gallery.note.wideshot_bestlandscape2">Césped delantero, línea de setos, borde de piedra y herramientas de jardín.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/web_IMG_1953.webp" srcset="/hernandez_images/w/web_IMG_1953-480.webp 480w, /hernandez_images/web_IMG_1953.webp 640w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="640" height="896" loading="lazy" decoding="async" alt="Sección de tronco cortada y sostenida entre ramas con cuerdas." data-i18n-alt="gallery.note.img_1953">
-                    </div>
+                <figure class="gallery-item" id="photo-img-1953" data-photo="img-1953" data-category="tree-service">
+                    <a class="gallery-photo" href="/hernandez_images/web_IMG_1953.webp">
+                        <img src="/hernandez_images/web_IMG_1953.webp" srcset="/hernandez_images/w/web_IMG_1953-480.webp 480w, /hernandez_images/web_IMG_1953.webp 640w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="640" height="896" loading="lazy" decoding="async" alt="Sección de tronco cortada y sostenida entre ramas con cuerdas." data-i18n-alt="gallery.note.img_1953">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.tree_service">Cuidado profesional de árboles</h3>
                         <p data-i18n-key="gallery.note.img_1953">Sección de tronco cortada y sostenida entre ramas con cuerdas.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/web_After1.jpeg" srcset="/hernandez_images/w/web_After1-480.webp 480w, /hernandez_images/w/web_After1-800.webp 800w, /hernandez_images/web_After1.jpeg 1200w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="1200" height="900" loading="lazy" decoding="async" alt="Césped cortado y jardinera angosta junto a una casa." data-i18n-alt="gallery.note.after1">
-                    </div>
+                <figure class="gallery-item" id="photo-after1" data-photo="after1" data-category="lawn-care">
+                    <a class="gallery-photo" href="/hernandez_images/web_After1.jpeg">
+                        <img src="/hernandez_images/web_After1.jpeg" srcset="/hernandez_images/w/web_After1-480.webp 480w, /hernandez_images/w/web_After1-800.webp 800w, /hernandez_images/web_After1.jpeg 1200w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="1200" height="900" loading="lazy" decoding="async" alt="Césped cortado y jardinera angosta junto a una casa." data-i18n-alt="gallery.note.after1">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.lawn_care">Céspedes impecables</h3>
                         <p data-i18n-key="gallery.note.after1">Césped cortado y jardinera angosta junto a una casa.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/web_IMG_0434_poster.jpg" srcset="/hernandez_images/w/web_IMG_0434_poster-480.webp 480w, /hernandez_images/web_IMG_0434_poster.jpg 720w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="720" height="1280" loading="lazy" decoding="async" alt="Borde curvo de mantillo oscuro alrededor del césped y el fogatero." data-i18n-alt="gallery.note.img_0434_poster">
-                    </div>
+                <figure class="gallery-item" id="photo-img-0434-poster" data-photo="img-0434-poster" data-category="lawn-care">
+                    <a class="gallery-photo" href="/hernandez_images/web_IMG_0434_poster.jpg">
+                        <img src="/hernandez_images/web_IMG_0434_poster.jpg" srcset="/hernandez_images/w/web_IMG_0434_poster-480.webp 480w, /hernandez_images/web_IMG_0434_poster.jpg 720w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="720" height="1280" loading="lazy" decoding="async" alt="Borde curvo de mantillo oscuro alrededor del césped y el fogatero." data-i18n-alt="gallery.note.img_0434_poster">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.precision_edging">Bordes precisos</h3>
                         <p data-i18n-key="gallery.note.img_0434_poster">Borde curvo de mantillo oscuro alrededor del césped y el fogatero.</p>
                     </figcaption>
                 </figure>
 
-                <figure class="gallery-item">
-                    <div class="gallery-photo">
-                        <img src="/hernandez_images/web_IMG_1464_poster.jpg" srcset="/hernandez_images/w/web_IMG_1464_poster-480.webp 480w, /hernandez_images/web_IMG_1464_poster.jpg 540w" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 92vw" width="540" height="960" loading="lazy" decoding="async" alt="Integrante del equipo recortando un seto alto junto a una casa." data-i18n-alt="gallery.note.img_1464_poster">
-                    </div>
+                <figure class="gallery-item" id="photo-img-1464-poster" data-photo="img-1464-poster" data-category="landscaping">
+                    <a class="gallery-photo" href="/hernandez_images/web_IMG_1464_poster.jpg">
+                        <img src="/hernandez_images/web_IMG_1464_poster.jpg" srcset="/hernandez_images/w/web_IMG_1464_poster-480.webp 480w, /hernandez_images/web_IMG_1464_poster.jpg 540w" sizes="(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw" width="540" height="960" loading="lazy" decoding="async" alt="Integrante del equipo recortando un seto alto junto a una casa." data-i18n-alt="gallery.note.img_1464_poster">
+                    </a>
                     <figcaption class="gallery-caption">
                         <h3 data-i18n-key="gallery.item.hedge_trimming">Recorte de setos</h3>
                         <p data-i18n-key="gallery.note.img_1464_poster">Integrante del equipo recortando un seto alto junto a una casa.</p>
@@ -481,6 +493,19 @@
         </div>
     </section>
     </main>
+    <dialog class="photo-viewer" aria-labelledby="viewer-title">
+        <div class="viewer-bar">
+            <p id="viewer-title" data-i18n-key="gallery.page.title">Fotos de proyectos</p>
+            <a class="viewer-original" data-i18n-key="gallery.original">Ver tamaño original</a>
+            <button class="viewer-control" type="button" data-close autofocus aria-label="Cerrar foto" data-i18n-aria-label="gallery.close"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="viewer-stage"></div>
+        <div class="viewer-navigation">
+            <button class="viewer-control" type="button" data-step="-1" aria-label="Foto anterior" data-i18n-aria-label="gallery.prev"><span aria-hidden="true">←</span></button>
+            <p class="viewer-caption" aria-live="polite" aria-atomic="true"></p>
+            <button class="viewer-control" type="button" data-step="1" aria-label="Foto siguiente" data-i18n-aria-label="gallery.next"><span aria-hidden="true">→</span></button>
+        </div>
+    </dialog>
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-white pt-16 pb-8">
@@ -579,13 +604,15 @@
     </footer>
 
     <!-- Scripts -->
+    <!-- PHOTO-SCHEMA:GENERATED:START -->
     <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "ImageGallery",
-    "name": "Fotos de jardinería y árboles en DeKalb | Hernandez",
-    "url": "https://hernandezlandscapeservices.com/es/gallery/",
-    "about": {
+    {
+      "@context": "https://schema.org",
+      "@type": "ImageGallery",
+      "name": "Fotos de proyectos",
+      "url": "https://hernandezlandscapeservices.com/es/gallery/",
+      "inLanguage": "es",
+      "about": {
         "@type": "HomeAndConstructionBusiness",
         "@id": "https://hernandezlandscapeservices.com/#organization",
         "name": "Hernandez Landscape & Tree Service LLC",
@@ -595,127 +622,399 @@
         "telephone": "+1-815-501-1478",
         "email": "hernandezlandscapetreeservices@gmail.com",
         "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "1029 Lewis St",
-            "addressLocality": "DeKalb",
-            "addressRegion": "IL",
-            "postalCode": "60115",
-            "addressCountry": "US"
+          "@type": "PostalAddress",
+          "streetAddress": "1029 Lewis St",
+          "addressLocality": "DeKalb",
+          "addressRegion": "IL",
+          "postalCode": "60115",
+          "addressCountry": "US"
         },
         "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 41.935162495016,
-            "longitude": -88.740720124283
+          "@type": "GeoCoordinates",
+          "latitude": 41.935162495016,
+          "longitude": -88.740720124283
         },
         "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday"
-                ],
-                "opens": "08:00",
-                "closes": "17:00"
-            }
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "08:00",
+            "closes": "17:00"
+          }
         ],
         "priceRange": "$$",
         "areaServed": [
-            {
-                "@type": "City",
-                "name": "DeKalb",
-                "containedInPlace": {
-                    "@type": "State",
-                    "name": "Illinois"
-                }
-            },
-            {
-                "@type": "City",
-                "name": "Sycamore",
-                "containedInPlace": {
-                    "@type": "State",
-                    "name": "Illinois"
-                }
-            },
-            {
-                "@type": "City",
-                "name": "Cortland",
-                "containedInPlace": {
-                    "@type": "State",
-                    "name": "Illinois"
-                }
-            },
-            {
-                "@type": "City",
-                "name": "Malta",
-                "containedInPlace": {
-                    "@type": "State",
-                    "name": "Illinois"
-                }
-            },
-            {
-                "@type": "City",
-                "name": "Genoa",
-                "containedInPlace": {
-                    "@type": "State",
-                    "name": "Illinois"
-                }
-            },
-            {
-                "@type": "City",
-                "name": "Kingston",
-                "containedInPlace": {
-                    "@type": "State",
-                    "name": "Illinois"
-                }
+          {
+            "@type": "City",
+            "name": "DeKalb",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Illinois"
             }
+          },
+          {
+            "@type": "City",
+            "name": "Sycamore",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Illinois"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Cortland",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Illinois"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Malta",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Illinois"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Genoa",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Illinois"
+            }
+          },
+          {
+            "@type": "City",
+            "name": "Kingston",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Illinois"
+            }
+          }
         ],
         "sameAs": [
-            "https://www.facebook.com/people/Hernandez-Landscape-and-Tree-Services-LLC/61557568376084/"
+          "https://www.facebook.com/people/Hernandez-Landscape-and-Tree-Services-LLC/61557568376084/"
         ],
         "knowsLanguage": [
-            "English",
-            "Spanish"
+          "English",
+          "Spanish"
         ]
-    },
-    "associatedMedia": [
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://hernandezlandscapeservices.com/es/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Fotos de proyectos",
+            "item": "https://hernandezlandscapeservices.com/es/gallery/"
+          }
+        ]
+      },
+      "associatedMedia": [
         {
-            "@type": "ImageObject",
-            "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg",
-            "caption": "Fogatero de piedra con borde de grava clara, césped y jardineras oscuras."
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-dec-tree-removal-stump",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-stump.jpg",
+          "name": "Retiro de árbol grande: hasta el tocón",
+          "caption": "Hasta el tocón: un trabajador con la motosierra, de pie sobre lo que quedó del árbol.",
+          "width": 900,
+          "height": 1200
         },
         {
-            "@type": "ImageObject",
-            "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg",
-            "caption": "Césped lateral, jardineras oscuras, arco de jardín y losas para caminar."
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-dec-tree-removal-climb",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-climb.jpg",
+          "name": "Retiro de árbol grande: la subida",
+          "caption": "Un trabajador asegurado con cuerdas a media altura de un árbol grande junto a una casa.",
+          "width": 900,
+          "height": 1200
         },
         {
-            "@type": "ImageObject",
-            "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg",
-            "caption": "Camioneta con el nombre de Hernandez junto a dos remolques."
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-dec-tree-removal-limbs-off",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-limbs-off.jpg",
+          "name": "Retiro de árbol grande: quitando ramas",
+          "caption": "A medio trabajo: ya se quitó la mayoría de las ramas y los trozos están en el suelo.",
+          "width": 900,
+          "height": 1200
         },
         {
-            "@type": "ImageObject",
-            "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg",
-            "caption": "Integrante del equipo y cuerdas entre las ramas de un árbol maduro."
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-dec-tree-removal-trunk",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-trunk.jpg",
+          "name": "Retiro de árbol grande: solo el tronco",
+          "caption": "Solo quedan en pie los troncos principales, con los leños apilados al pie.",
+          "width": 900,
+          "height": 1200
         },
         {
-            "@type": "ImageObject",
-            "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg",
-            "caption": "Secciones de tronco cortadas y reunidas entre dos edificios."
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-dec-tree-removal-rounds",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-12-tree-removal-rounds.jpg",
+          "name": "Retiro de árbol grande: tronco en rodajas",
+          "caption": "El tronco ya en el suelo, en rodajas gruesas, mientras la cuadrilla las parte.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-retaining-wall-finished",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-finished.jpg",
+          "name": "Muro de contención del patio reconstruido",
+          "caption": "Muro de bloques grises con remate, extremo escalonado y un descanso nuevo de adoquines.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-retaining-wall-before",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-before.jpg",
+          "name": "Muro de contención: antes",
+          "caption": "Un trabajador desmonta el muro viejo junto al fogatero antes de reconstruirlo.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-retaining-wall-in-progress",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-in-progress.jpg",
+          "name": "Muro de contención: en proceso",
+          "caption": "Primeras hiladas de bloque nuevo a lo largo del borde del patio.",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-retaining-wall-patio-side",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-retaining-wall-patio-side.jpg",
+          "name": "Muro terminado desde el patio",
+          "caption": "El muro terminado visto desde el patio, con el césped y la cerca al fondo.",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-pine-removal-before",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-before.jpg",
+          "name": "Retiro de árboles: antes",
+          "caption": "Dos árboles altos de hoja perenne al borde del patio antes de que la cuadrilla los retirara.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-pine-removal-after",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-after.jpg",
+          "name": "Retiro de árboles: después",
+          "caption": "El mismo lugar después del retiro: ya no están los árboles y un trabajador limpia el área.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-pine-removal-climber",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-climber.jpg",
+          "name": "Retiro de árboles: listo para subir",
+          "caption": "Trabajador con casco y arnés junto al árbol, listo para subir.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-pine-removal-crew",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/job-2026-11-pine-removal-crew.jpg",
+          "name": "Cuadrilla para el retiro de árboles",
+          "caption": "Dos integrantes del equipo al pie del árbol en un patio arbolado.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-fire-pit-lawn-finish",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-fire-pit-lawn-finish.jpg",
+          "name": "Césped terminado y fogatero",
+          "caption": "Fogatero de piedra con borde de grava clara, césped y jardineras oscuras.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-side-yard-lawn-finish",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/facebook-2026-side-yard-lawn-finish.jpg",
+          "name": "Acabado fresco del patio lateral",
+          "caption": "Césped lateral, jardineras oscuras, arco de jardín y losas para caminar.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-brush-pile-removal",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-brush-pile-removal.webp",
+          "name": "Montón de ramas",
+          "caption": "Ramas cortadas y maleza reunidas junto a un patio con césped.",
+          "width": 655,
+          "height": 873
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-woodpile-yard-cleanup",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-woodpile-yard-cleanup.webp",
+          "name": "Leña y vegetación crecida",
+          "caption": "Pilas de leña y vegetación crecida junto a un patio cubierto de hojas.",
+          "width": 1164,
+          "height": 873
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-backyard-lawn-finish",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-photos-2026-backyard-lawn-finish.webp",
+          "name": "Acabado del césped trasero",
+          "caption": "Césped verde, árboles y jardineras elevadas detrás de una construcción pequeña.",
+          "width": 1164,
+          "height": 873
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-mulch-bed-edging",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2024-mulch-bed-edging.jpg",
+          "name": "Mantillo y bordes definidos",
+          "caption": "Jardinera con mantillo rojo, borde de piedra, arbustos y bebedero para aves.",
+          "width": 901,
+          "height": 676
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-branded-truck-trailers",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-branded-truck-trailers.jpg",
+          "name": "Equipo identificado de la cuadrilla",
+          "caption": "Camioneta con el nombre de Hernandez junto a dos remolques.",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-tree-climber-canopy",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-canopy.jpg",
+          "name": "Trabajo en la copa del árbol",
+          "caption": "Integrante del equipo y cuerdas entre las ramas de un árbol maduro.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-tree-removal-cut-logs",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-removal-cut-logs.jpg",
+          "name": "Troncos cortados en el sitio",
+          "caption": "Secciones de tronco cortadas y reunidas entre dos edificios.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-tree-climber-roofline",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-roofline.jpg",
+          "name": "Trabajo de árboles cerca del techo",
+          "caption": "Integrante del equipo en un árbol junto al techo; ramas cortadas abajo.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-tree-climber-full-tree",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-tree-climber-full-tree.jpg",
+          "name": "Cuidado de árboles residenciales",
+          "caption": "Cuerdas, escalera, ramas cortadas y equipo junto a un árbol alto.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-completed-yard-equipment",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/google-profile-2026-completed-yard-equipment.jpg",
+          "name": "Trabajo de patio y remolque",
+          "caption": "Franja de césped cortado entre edificios, con un remolque cargado a un lado.",
+          "width": 900,
+          "height": 1200
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-wideshot-bestlandscape-person",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/web_Wideshot_Bestlandscape_Person.jpeg",
+          "name": "Trabajo en una jardinera",
+          "caption": "Integrante del equipo trabajando en una jardinera con borde junto al césped.",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-wideshot-bestlandscape2",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/web_Wideshot_Bestlandscape2.jpeg",
+          "name": "Setos del jardín delantero",
+          "caption": "Césped delantero, línea de setos, borde de piedra y herramientas de jardín.",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-img-1953",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1953.webp",
+          "name": "Cuidado profesional de árboles",
+          "caption": "Sección de tronco cortada y sostenida entre ramas con cuerdas.",
+          "width": 640,
+          "height": 896
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-after1",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/web_After1.jpeg",
+          "name": "Céspedes impecables",
+          "caption": "Césped cortado y jardinera angosta junto a una casa.",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-img-0434-poster",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/web_IMG_0434_poster.jpg",
+          "name": "Bordes precisos",
+          "caption": "Borde curvo de mantillo oscuro alrededor del césped y el fogatero.",
+          "width": 720,
+          "height": 1280
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://hernandezlandscapeservices.com/es/gallery/#photo-img-1464-poster",
+          "contentUrl": "https://hernandezlandscapeservices.com/hernandez_images/web_IMG_1464_poster.jpg",
+          "name": "Recorte de setos",
+          "caption": "Integrante del equipo recortando un seto alto junto a una casa.",
+          "width": 540,
+          "height": 960
         }
-    ],
-    "inLanguage": "es"
-}
+      ]
+    }
     </script>
-    <script src="/assets/js/i18n.js?v=20261211" defer></script>
-    <script src="/assets/js/main.js?v=20261211" defer></script>
-    <script src="/assets/js/gallery.js?v=20261005a" defer></script>
+    <!-- PHOTO-SCHEMA:GENERATED:END -->
+    <script src="/assets/js/i18n.js?v=20261212m" defer></script>
+    <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
+    <script src="/assets/js/main.js?v=20261212m" defer></script>
+    <script type="module" src="/assets/js/gallery.js?v=20261212m"></script>
 <script src="/assets/js/analytics.js?v=20261211" defer></script>
-<script src="/assets/js/mobile-call-cta.js?v=20261211" defer></script>
-  <script src="/assets/js/rings.js?v=20260927a" defer></script>
+<script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
+  <script src="/assets/js/rings.js?v=20261212m" defer></script>
 </body>
 </html>
