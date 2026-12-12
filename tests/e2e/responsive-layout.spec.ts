@@ -6,7 +6,7 @@ const routes = [
   '/lawn-care/', '/es/lawn-care/', '/tree-removal/', '/es/tree-removal/',
   '/emergency-tree-removal/', '/es/emergency-tree-removal/',
   '/service-areas/', '/es/service-areas/dekalb-il/',
-  '/pricing.html', '/card.html', '/privacy.html', '/terms.html',
+  '/pay/success.html', '/pay/cancel.html', '/card.html', '/privacy.html', '/terms.html',
 ];
 const widths = [320, 375, 640, 768, 1024, 1280, 1440, 1920];
 const services = [
@@ -169,25 +169,25 @@ test('video players keep a usable minimum width across screen sizes', async ({ p
   }
 });
 
-test('pricing cards and subtitles fit in English and Spanish', async ({ page }) => {
-  for (const width of [320, 375, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/pricing.html', { waitUntil: 'load' });
-    for (const lang of ['en', 'es']) {
-      await page.locator(`button[data-lang="${lang}"]`).click();
-      const subtitleOverflow = await page.locator('.subtitle:visible').evaluate((el) =>
-        el.scrollWidth - el.clientWidth,
-      );
-      expect(subtitleOverflow, `${lang} subtitle at ${width}px`).toBeLessThanOrEqual(1);
-      const cards = page.locator('.plan-card:visible');
-      await expect(cards).toHaveCount(3);
-      for (const card of await cards.all()) {
-        const box = await card.boundingBox();
-        expect(box!.width, `${lang} plan at ${width}px`).toBeGreaterThanOrEqual(272);
-        expect(await card.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
-      }
-    }
+test('retired offers stay unavailable and returns contain no payment links', async ({ request, page }) => {
+  for (const path of ['/pricing.html', '/pricing', '/pricing/', '/assets/css/pricing.css']) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(404);
   }
+  await page.goto('/404.html');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  for (const status of ['success', 'cancel']) {
+    await page.goto('/pay/' + status + '.html?session_id=EXAMPLE_ONLY');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    await expect(page.locator('meta[name="referrer"]')).toHaveAttribute('content', 'no-referrer');
+    await expect(page.locator('script, link[rel="canonical"]')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText('EXAMPLE_ONLY');
+    const destinations = await page.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    expect(new Set(destinations)).toEqual(new Set(['/', 'tel:18155011478']));
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).not.toContain('/pay/');
+  expect(sitemap).not.toContain('/pricing');
 });
 
 test('standalone legal pages retain their authored paragraph spacing', async ({ page }) => {

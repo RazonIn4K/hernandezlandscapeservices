@@ -68,15 +68,7 @@ unexpectedly, check `Get-MpThreatDetection` and restore with
    budget regressions. A June 2026 media pass compressed referenced photos,
    posters, and videos in place; do not re-add raw originals to generated
    surfaces unless they are optimized first.
-4. **Verify billing artifacts before touching them** — `pricing.html` + `/pay/*` are
-   website-care billing (Stripe payment links). Confirm account ownership/liveness
-   in Stripe, then either add test coverage or retire the pages and remove them
-   from the `sw.js` pre-cache (the success page's missing `#sid` element was
-   fixed 2026-07-06; the keep/retire decision itself is still open).
-   Do not delete before that check. The payment-link inventory and decision log
-   live in the private `highencode-ops` repo (`billing/stripe-links.md`).
-   ~~`scripts/send-renewal.js`~~ moved to `highencode-ops/billing/` 2026-06-10 and
-   removed from this repo (it was developer billing tooling, not site code).
+4. **Keep private offers off the public site.** The plan page was retired on December 12, 2026. Keep client-specific terms, payment links and proposal screenshots in private records. The two existing payment returns offer generic help, do not load analytics and must stay out of the sitemap and caches. The publish script checks for private checkout URLs and retired files.
 5. **Remove stale artifacts (each needs one check first)** — Firebase env injection
    in `deploy.yml` (confirm the Firebase project is dead), placeholder Google-review
    URL in the QR/card flow (needs the real review link from the owner).

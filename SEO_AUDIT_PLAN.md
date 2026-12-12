@@ -27,9 +27,9 @@
 | `/gallery.html` | gallery.html | yes | Legacy .html route (mixed style) |
 | `/videos.html` | videos.html | yes | Legacy .html route (mixed style) |
 | `/privacy.html`, `/terms.html` | privacy.html, terms.html | yes | OG/Twitter exempt (check-seo.mjs UTILITY_INDEXABLE) |
-| `/pricing.html` | pricing.html | noindex,nofollow | Stripe payment links; keep/retire pending owner (MAINTENANCE_PLAN.md:44-51) |
+| Retired plan page | Removed | HTTP 404 | Excluded from published files and the sitemap |
 | `/card.html` | card.html | noindex,follow | QR/NFC landing page (printed stickers target it) |
-| `/pay/success.html`, `/pay/cancel.html` | pay/ | noindex | Stripe return URLs |
+| Payment return pages | pay/ | noindex, nofollow | Generic payment help only. No tracking or checkout links. |
 | `/404.html` | 404.html | noindex | GitHub Pages custom 404 |
 | `/qr-stickers-print.html` | qr-stickers-print.html | noindex,nofollow | Print utility; no viewport meta |
 | **MISSING** `/service-areas/malta-il/`, `/genoa-il/`, `/kingston-il/` | — | — | Confirmed cities with no page |
@@ -53,7 +53,7 @@
 | Breadcrumbs | PARTIAL | Proper 2-level (service) and 3-level (city) BreadcrumbList on subpages (dekalb-il:118-126); homepage/schema.jsonld carries a useless single-item list (index.html:2657-2668; schema.jsonld:228-239) |
 | Sitemap | PARTIAL | Structure PASS: all locs resolve, noindex pages excluded, image/video extensions, CI cross-checked. But lastmod is hand-maintained and batch-dated (all core URLs = 2026-07-06); no automation |
 | Robots | PASS | Absolute Sitemap ref (robots.txt:9), full crawl allowed (robots.txt:5). Minor: dead `Disallow: /playwright-report/` (robots.txt:6) — path never published |
-| NAP single-source consistency | PARTIAL | Address/phone/email/hours byte-consistent across all marketing pages + JSON-LD (verified). Exceptions: pricing.html:327,330 shows **(331) 645-1372** (not the confirmed number); tel: format drift (card.html:38 `tel:8155011478`; pay/success.html:106, pay/cancel.html:95,109 `tel:815-501-1478` vs sitewide `tel:18155011478`); CC recipient tiogilh@gmail.com (assets/js/main.js:327, index.html:1939) ≠ confirmed business email. No automated NAP drift gate exists |
+| Business contact consistency | PASS | Published phone links and structured data share the main landscaping number. The contact audit permits no phone exceptions. |
 | Mobile CTA (click-to-call) | PASS | assets/js/mobile-call-cta.js sticky call button on all public pages except qr-stickers-print.html (verified); correct tel:18155011478, 54px target, safe-area insets, aria-label. Not emergency-specific (generic "Call Now") |
 | Menu/services crawlability | PASS | All services rendered as real HTML text (h2/h3/ul/li) — no image/PDF menus anywhere |
 | Per-city coverage | FAIL | Only 3 of 6 confirmed cities have pages (dekalb-il, sycamore-il, cortland-il exist; malta/genoa/kingston verified absent). Footer renders Genoa/Malta as non-linked spans (index.html:2331-2338). City lists also contradict each other (see Section 3) |
@@ -64,9 +64,9 @@
 ## 3. VALUES TO FILL (owner confirmation required)
 
 - **Real Google Business Profile review short-link** — card.html:58 still ships the literal placeholder `https://g.page/r/YOUR_GOOGLE_REVIEW_LINK`; card.html is the printed-QR landing page (assets/js/print-stickers.js:3). Roadmap already tracks this (.github/MAINTENANCE_PLAN.md:52-54). Do not invent the ID.
-- **Ownership of (331) 645-1372** — pricing.html:327,330 displays this number (plain text, not tel:) under the business name; does not match confirmed (815) 501-1478. Confirm whether it is the web agency's care-plan line (then relabel clearly) or an error (then replace/remove).
+- **Main phone confirmed.** Use (815) 501-1478 for calls to the business.
 - **Authoritative service-city list** — brief confirms 6: DeKalb, Sycamore, Cortland, Malta, Genoa, Kingston. But index.html FAQ schema (line 2694) + areaServed (index.html:2489-2570; schema.jsonld:60) also claim Rochelle, Hinckley, St. Charles, West Chicago; card.html:33 says "DeKalb • Sycamore • St. Charles" (omits Cortland). One list must win before citations/new pages expand further.
-- **Stripe pages keep/retire decision** — pricing.html + pay/success.html + pay/cancel.html; open decision pending Stripe account verification (.github/MAINTENANCE_PLAN.md:44-51). Determines whether to fix or remove the `#sid` bug and precache entries.
+- **Publication decision on December 12, 2026.** Keep individual client proposals and checkout links private. Only neutral return pages remain.
 - **Bilingual architecture decision** — real indexable `/es/` URLs with bidirectional hreflang (recommended for the "Se Habla Español" brand) vs. extending the JS toggle to all pages vs. status quo. Do not implement hreflang against the current single-URL toggle.
 - **tiogilh@gmail.com** (assets/js/main.js:327 `FORM_CC_RECIPIENT`; index.html:1939 hidden `ccemail` field) — confirm this is an authorized form-notification recipient or replace with the confirmed business email. (The Web3Forms access key in index.html is public by design — not a leaked secret.)
 - **beautifullandscapes.net testimonial source** (index.html:1573) — confirm the directory listing is claimed/legitimate and the quoted review ("Robert Tolito") is accurately sourced before relying on it as a trust signal.
@@ -115,8 +115,8 @@
 - [x] P1-1 Normalize mixed routes: migrate gallery.html → /gallery/, videos.html → /videos/; update every internal href (e.g. index.html:128,134,221,228; service-areas nav), canonicals, sitemap.xml, sw.js precache, scripts/prepare-publish.mjs DIRECTORIES; leave `<meta http-equiv="refresh">`+canonical stubs at old .html paths. NOTE: gallery/videos content is generated from media/gallery.json — move markers intact, use `npm run media:update`. *Accept:* clean URLs in sitemap; stubs redirect; `media:check` + `seo:check` + `publish:check-layout` green.
 - [x] P1-2 Shorten the 6 over-length titles (snow-removal 73→≤60 chars, etc.) and 6 over-length descriptions (≤155); then add title-length + description-length assertions to scripts/check-seo.mjs (tighten the 70-180 band at :136). *Accept:* `seo:check` fails on a 61+-char title fixture and passes on the repo.
 - [x] P1-3 Add a NAP drift gate: new scripts/verify-nap.mjs (or extension of check-seo.mjs:172-210) that greps the confirmed tuple (`1029 Lewis St`, `(815) 501-1478`/`+1-815-501-1478`/`tel:18155011478`, `hernandezlandscapetreeservices@gmail.com`, hours 07:00-18:00/08:00-16:00) across all shipped HTML + schema.jsonld, diffs schema.jsonld vs index.html's embedded block, and fails on drift; wire into `test:ci` (package.json:11). *Accept:* gate fails if any file's phone is edited; green on fixed repo.
-- [x] P1-4 Normalize tel:/sms: URIs to `tel:18155011478` / `sms:18155011478` in card.html:38,43, pay/success.html:106, pay/cancel.html:95,109. *Accept:* repo-wide grep shows a single tel format (pricing.html's number pending B-2).
-- [x] P1-5 Fix pay/success.html:114-118 — add the missing `<span id="sid"></span>` or remove the dead session-id script (per keep/retire decision B-4; MAINTENANCE_PLAN.md:44-46). *Accept:* no null-deref path; page renders confirmation or script removed.
+- [x] P1-4 Normalize tel:/sms: URIs to `tel:18155011478` / `sms:18155011478` in card.html:38,43, pay/success.html:106, pay/cancel.html:95,109. *Accept:* repo-wide grep shows a single tel format.
+- [x] P1-5 Fix pay/success.html:114-118 — add the missing `<span id="sid"></span>` or remove the dead session-id script (see B-4; MAINTENANCE_PLAN.md:44-46). *Accept:* no null-deref path; page renders confirmation or script removed.
 - [x] P1-6 Standardize CSS href to absolute versioned `/assets/css/styles.css?v=<version>` on index.html:71, gallery.html:38, videos.html:38 (currently unversioned relative; service pages already versioned, e.g. dekalb-il:23); ideally stamp the version alongside scripts/stamp-sw-version.mjs. *Accept:* all pages request the same versioned URL.
 - [x] P1-7 Resync sw.js precache (URLS_TO_CACHE lines 2-36): add `/assets/js/mobile-call-cta.js`, align CSS entry (line 24) with the versioned URL strategy, reflect P1-1 route changes; prefer generating the list from prepare-publish.mjs data. *Accept:* precache list matches shipped assets; no 404s in SW install.
 - [x] P1-8 Standardize the favicon/manifest head block (icon.ico + 32/16 + apple-touch-icon + manifest + theme-color) across all pages — city pages have only favicon.ico (e.g. dekalb-il:22); privacy/terms/404/card/pricing/pay/qr pages have none; add a favicon-presence assertion to check-seo.mjs. *Accept:* identical block on every page; new gate green.
@@ -141,7 +141,7 @@
 
 ### Review round 2026-07-06 (independent multi-agent review of the PR diff)
 
-- [x] R-1 `verify-nap` hardened: paren-no-space phone forms ("(331)645-1372") and bare 10/11-digit runs are now caught; hours check normalizes unicode dashes and accepts ":00" forms of the correct hours (was a false-positive/false-negative trap).
+- [x] R-1 `verify-nap` hardened: paren-no-space phone forms ("(815)501-1478") and bare 10/11-digit runs are now caught; hours check normalizes unicode dashes and accepts ":00" forms of the correct hours (was a false-positive/false-negative trap).
 - [x] R-2 Every city page (all 6 + hub) and all 4 new service pages now embed a slim but **resolvable** `#organization` node (canonical NAP, byte-identical) — the P0-2 bare `@id` refs were unresolvable to per-page validators, silently removing LocalBusiness from the exact pages this PR targets. The exhaustive org definition still lives on the homepage/schema.jsonld.
 - [x] R-3 `hasOfferCatalog` (index.html + schema.jsonld, identical) extended with the 4 new services using the pages' own descriptions + URLs.
 - [x] R-4 404.html asset refs absolutized — nested missing URLs (e.g. `/gutter-cleaning/typo`) previously rendered the 404 unstyled with its script never running.
@@ -154,9 +154,9 @@
 ### Blocked on owner (do not start until the named value lands)
 
 - [ ] B-1 Replace `https://g.page/r/YOUR_GOOGLE_REVIEW_LINK` at card.html:58 with the real GBP review short-link. **Blocked on:** real review link (Section 3). Then remove/keep the P1-10 lint exception.
-- [ ] B-2 Fix or relabel the (331) 645-1372 number at pricing.html:327,330 (if kept, make it a tel: link with a clear "website care plan" label distinct from the landscaping business line). **Blocked on:** ownership confirmation.
+- [x] B-2 Removed the retired phone exception. All published phone numbers must match the main landscaping line.
 - [ ] B-3 Reconcile the service-city list across index.html FAQ schema (:2694), areaServed (:2489-2570; schema.jsonld:60), and card.html:33; trim or confirm Rochelle/Hinckley/St. Charles/West Chicago. **Blocked on:** authoritative city list.
-- [ ] B-4 Keep vs retire pricing.html + pay/* Stripe pages; if retired, remove from prepare-publish ROOT_FILES, EXTRA_ROUTES, and sw.js. **Blocked on:** Stripe account decision (MAINTENANCE_PLAN.md:44-51).
+- [x] B-4 Retired the plan page and links. Retained only non-indexable return pages for existing visitors. The checkout provider is unchanged.
 - [ ] B-5 Implement the chosen bilingual architecture (preferred: `/es/` routes for homepage + service + city pages with bidirectional hreflang + x-default, `<html lang="es">` baked in, sourced from i18n.js `translations.es`; alternative: extend the toggle to all pages). **Blocked on:** architecture decision + budget.
 - [ ] B-6 Replace or confirm tiogilh@gmail.com CC recipient (assets/js/main.js:327; index.html:1939; asserted in tests/e2e/instant-estimate.spec.ts:66). **Blocked on:** owner confirmation.
 - [ ] B-7 Strip unused admin.* i18n keys (i18n.js:68+) if the admin panel is dead code. **Blocked on:** planned-feature confirmation.
@@ -183,7 +183,7 @@ npm run publish:check-layout   # headless-Chromium 320/390/768/1440px overflow +
 # NAP grep sweep (expect ONLY confirmed values; flag anything else)
 grep -rn "1029 Lewis" --include="*.html" . --exclude-dir=node_modules --exclude-dir=publish
 grep -rnE "tel:[0-9+-]+" --include="*.html" . --exclude-dir=node_modules --exclude-dir=publish | grep -v "tel:18155011478"   # should be empty after P1-4
-grep -rn "331) 645\|331-645" --include="*.html" . --exclude-dir=node_modules   # pricing.html until B-2 resolves
+npm run nap:check
 grep -rn "hernandezlandscapetreeservices@gmail.com" --include="*.html" . --exclude-dir=node_modules
 
 # Placeholder / broken-link checks
@@ -217,7 +217,7 @@ node -e "const s=require('fs').readFileSync('schema.jsonld','utf8'); JSON.parse(
 - `check-seo.mjs` BANNED_EXTERNAL_LINKS (wrong Chicago Yelp entity) must stay; extend, never remove.
 - SW cache-busting is stamped per-deploy by scripts/stamp-sw-version.mjs — don't hand-edit CACHE_NAME.
 - Keep the sticky mobile call CTA (assets/js/mobile-call-cta.js) wired on every new page template.
-- Noindex set (pricing, card, pay/*, 404, qr-stickers-print) and their sitemap exclusion are deliberate — preserve.
+- Noindex set (card, pay/*, 404, qr-stickers-print) and their sitemap exclusion are deliberate — preserve.
 - Blast radius: no typography, brand-color, or logo changes anywhere in Phase 2.
 - NAP: use only the confirmed values (1029 Lewis St, DeKalb, IL 60115 / (815) 501-1478 / hernandezlandscapetreeservices@gmail.com / Mon-Fri 7am-6pm, Sat 8am-4pm) or `{{PLACEHOLDER}}` tokens pending Section 3 answers — never guess.
 

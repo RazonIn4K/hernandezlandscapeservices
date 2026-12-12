@@ -39,7 +39,6 @@ const ROOT_FILES = [
   'googlee573592846ba27d6.html',
   'index.html',
   'manifest.json',
-  'pricing.html',
   'privacy.html',
   'qr-stickers-print.html',
   'robots.txt',
@@ -88,6 +87,8 @@ const copiedMedia = new Set();
 const shouldSkip = (name) => name === '.DS_Store' || name.startsWith('.');
 
 const FORBIDDEN_PUBLISH_BASENAMES = new Set([
+  'pricing.html',
+  'pricing.css',
   'credentials.json',
   'firebase-config.js',
   'service-account.json',
@@ -185,6 +186,8 @@ const copyReferencedMedia = (refs) => {
 };
 
 const SECRET_PATTERNS = [
+  ['private checkout link', /\b(?:buy|checkout)\.stripe\.com\b/i],
+  ['retired plan page', /\bpricing\.html\b|website care (?:&(?:amp;)? maintenance )?plans/i],
   ['private key block', /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/],
   ['cloud service-account private key', /["']private_key["']\s*:/i],
   ['server-only credential assignment', /(?:TELEGRAM_BOT_TOKEN|N8N_WEBHOOK_URL|ADMIN_PHONE_ALLOWLIST)\s*[:=]/i],

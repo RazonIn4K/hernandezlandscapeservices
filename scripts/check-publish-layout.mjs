@@ -20,7 +20,6 @@ const EXTRA_ROUTES = [
   '/',
   '/404.html',
   '/card.html',
-  '/pricing.html',
   '/pay/success.html',
   '/pay/cancel.html',
   '/privacy.html',

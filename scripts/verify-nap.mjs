@@ -14,15 +14,6 @@
  *   Hours   : Mon-Sat 08:00-17:00, Sun closed
  *
  * ==========================================================================
- * DOCUMENTED EXCEPTIONS — each is pending an owner decision and must be
- * removed from EXCEPTIONS below once resolved:
- *
- *   TODO(B-2): pricing.html displays (331) 645-1372 (plain text, lines ~327
- *   and ~330). Ownership of that number is unconfirmed — it may be the web
- *   agency's care-plan line or an error. Pending the owner decision in
- *   SEO_AUDIT_PLAN.md Section 3 / B-2, this gate allows that number ONLY in
- *   pricing.html. Remove the exception when B-2 lands.
- *
  *   TODO(B-6): index.html carries a hidden `ccemail` form field with
  *   tiogilh@gmail.com (form CC recipient, also in assets/js/main.js). Pending
  *   owner confirmation (SEO_AUDIT_PLAN.md Section 3 / B-6), this gate allows
@@ -64,9 +55,8 @@ const CONFIRMED = {
   saturdayHours: { opens: '08:00', closes: '17:00' },
 };
 
-// See the TODO(B-2) / TODO(B-6) header blocks above before touching these.
+// See the TODO(B-6) email note above.
 const EXCEPTIONS = {
-  phones: [{ file: 'pricing.html', digits: '3316451372', ref: 'TODO(B-2)' }],
   emails: [{ file: 'index.html', email: 'tiogilh@gmail.com', ref: 'TODO(B-6)' }],
 };
 
@@ -93,17 +83,6 @@ function walk(dir = ROOT) {
 const digitsOf = (text) => text.replace(/\D/g, '');
 const toNational = (digits) => (digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits);
 
-function phoneAllowed(relPath, digits) {
-  const national = toNational(digits);
-  if (national === CONFIRMED.phoneDigits) return true;
-  const exception = EXCEPTIONS.phones.find((e) => e.file === relPath && e.digits === national);
-  if (exception) {
-    warn(`${relPath}: non-business phone allowed by documented ${exception.ref} exception: ${digits}`);
-    return true;
-  }
-  return false;
-}
-
 function emailAllowed(relPath, email) {
   if (email.toLowerCase() === CONFIRMED.email) return true;
   const exception = EXCEPTIONS.emails.find(
@@ -120,7 +99,7 @@ function checkText(relPath, text) {
   // tel:/sms: URIs
   for (const match of text.matchAll(/\b(?:tel|sms):([0-9+().\- ]+)/gi)) {
     const digits = digitsOf(match[1]);
-    if (!phoneAllowed(relPath, digits)) {
+    if (toNational(digits) !== CONFIRMED.phoneDigits) {
       fail(`${relPath}: tel/sms URI does not carry the confirmed phone: ${match[0].trim()}`);
     }
   }
@@ -137,16 +116,16 @@ function checkText(relPath, text) {
   for (const match of text.matchAll(/(?<![\d-])(?:\+1[-. ]?)?(?:\(\d{3}\)\s?|\d{3}[-. ])\d{3}[-. ]\d{4}(?![\d-])/g)) {
     const digits = digitsOf(match[0]);
     if (digits.length < 10 || digits.length > 11) continue;
-    if (!phoneAllowed(relPath, digits)) {
+    if (toNational(digits) !== CONFIRMED.phoneDigits) {
       fail(`${relPath}: phone number does not match the confirmed NAP phone: "${match[0]}"`);
     }
   }
 
-  // Bare 10/11-digit runs (e.g. "3316451372") in isolation are phone candidates
+  // Bare 10/11-digit runs in isolation are phone candidates
   // too; word-char guards keep hex hashes, IDs, and URL tokens from matching.
   for (const match of text.matchAll(/(?<![\w.\-])1?\d{10}(?![\w.\-])/g)) {
     const digits = digitsOf(match[0]);
-    if (!phoneAllowed(relPath, digits)) {
+    if (toNational(digits) !== CONFIRMED.phoneDigits) {
       fail(`${relPath}: bare digit run looks like an unconfirmed phone number: "${match[0]}"`);
     }
   }

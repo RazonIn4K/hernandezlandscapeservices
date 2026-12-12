@@ -1,9 +1,8 @@
-const CACHE_NAME = 'hernandez-landscape-v55';
+const CACHE_NAME = 'hernandez-landscape-v56';
 // Round 4 (research 03 R18): install caches only the core shell: the two home
 // pages, the one stylesheet, the scripts they run, and the fonts. Everything else
 // (service and town pages, gallery, videos, images) is cached at runtime on first
-// visit by the fetch handler below; billing pages (/pay/*), card.html and
-// pricing.html are no longer fetched on install at all.
+// visit by the fetch handler below. Payment returns always use the network.
 const URLS_TO_CACHE = [
   '/',
   '/es/',
@@ -53,6 +52,12 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // A checkout return can carry a session ID. Never store it or replay a prior visit.
+  if (requestURL.pathname.startsWith('/pay/')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
+
   const isRangeRequest = event.request.headers.has('range');
   const isMediaRequest = /\.(mp4|webm|mov|m4v|mp3|wav|ogg)$/i.test(requestURL.pathname);
 
@@ -74,12 +79,11 @@ self.addEventListener('fetch', event => {
   }
 });
 
-// Favor fresh HTML so content updates (like pricing changes) deploy immediately.
+// Keep removed pages out of offline navigation, including older query variants.
 async function networkFirst(request) {
+  let networkResponse;
   try {
-    const networkResponse = await fetch(request);
-    await cacheResponseIfSafe(request, networkResponse);
-    return networkResponse;
+    networkResponse = await fetch(request);
   } catch (error) {
     const cachedResponse = await caches.match(request);
     if (cachedResponse) {
@@ -87,6 +91,17 @@ async function networkFirst(request) {
     }
     throw error;
   }
+  try {
+    if (networkResponse.status === 404 || networkResponse.status === 410) {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.delete(request, { ignoreSearch: true });
+    } else {
+      await cacheResponseIfSafe(request, networkResponse);
+    }
+  } catch {
+    // Storage restrictions must never replace a live response with an old copy.
+  }
+  return networkResponse;
 }
 
 async function cacheFirst(request) {

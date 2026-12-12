@@ -21,15 +21,15 @@
 
 ## Page coverage
 
-The review covers 24 English and Spanish pairs, two legal pages, and six supporting pages. The two legacy media URLs retain redirects and offer visible fallback links. The Google verification file stays unchanged.
+The review covers 24 English and Spanish pairs, two legal pages, and five supporting pages. The two legacy media URLs retain redirects and offer visible fallback links. The Google verification file stays unchanged.
 
 - The homepage keeps its crew photo and local contact options. Services connect to examples, seasonal advice, nearby towns and answers. Each town page uses its service photos as illustrations without claiming jobs were completed in that town.
 - The 31 public photos use ordinary [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), localized captions, direct URLs and image metadata generated in gallery order. The [image SEO guidance](https://developers.google.com/search/docs/appearance/google-images) informed the surrounding descriptions. The release check compares [Open Graph](https://ogp.me/) dimensions with the actual files and verifies both language settings.
 - The 48 videos keep native controls. The five individual project films in each language lead to a related service, another film and the corresponding photo group.
-- The contact card, print sheet, 404, plan selection, checkout returns and legal pages use consistent actions. The print proof fits the [Avery 8160](https://www.avery.com/templates/8160) layout. All 30 codes decoded at 203, 300 and 600 dpi in a Letter PDF. A physical sheet has not been printed.
+- The contact card, print sheet, 404, payment help pages and legal pages use consistent actions. The print proof fits the [Avery 8160](https://www.avery.com/templates/8160) layout. All 30 codes decoded at 203, 300 and 600 dpi in a Letter PDF. A physical sheet has not been printed.
 
 ## Reproduction
 
-Run `npm run media:update`, `npm run build` and `npm run test:ci -- --project=chromium`. Then run `npm run publish:prepare` and `npm run publish:check-layout`. The layout sweep exercises 56 routes at 320, 390, 768 and 1440 pixels. The interaction suite covers native menus, photo links, gestures, keyboard access, language, reduced motion, estimate invalidation and the print control. Form submissions in tests are intercepted. No payment or real estimate request is required.
+Run `npm run media:update`, `npm run build` and `npm run test:ci -- --project=chromium`. Then run `npm run publish:prepare` and `npm run publish:check-layout`. The layout sweep exercises 55 routes at 320, 390, 768 and 1440 pixels. The interaction suite covers native menus, photo links, gestures, keyboard access, language, reduced motion, estimate invalidation and the print control. Form submissions in tests are intercepted. No payment or real estimate request is required.
 
 [Gallery before](review/2026-12-12/gallery-before-en.jpg) · [Gallery after](review/2026-12-12/gallery-after-en.jpg) · [Tree service](review/2026-12-12/tree-removal-desktop-en.jpg) · [DeKalb in Spanish](review/2026-12-12/dekalb-mobile-es.jpg) · [Film in Spanish](review/2026-12-12/video-mobile-es.jpg)
