@@ -35,7 +35,7 @@ for (const [language, path, yardLine] of [
     await expect(page.locator('#quoteFormCard')).toBeInViewport();
   });
 
-  test(`${language}: keyboard quote handoffs announce the form and keep a valid selection`, async ({ page }) => {
+  test(`${language}: keyboard quote handoffs announce the form and keep a valid selection`, async ({ page, browserName }) => {
     await page.goto(path);
     await page.locator('#contactForm button[type="submit"]').click();
     await expect(page.locator('#contactService')).toHaveAttribute('aria-invalid', 'true');
@@ -54,7 +54,17 @@ for (const [language, path, yardLine] of [
     await expect(page.locator('#quoteFormCard')).toBeFocused();
     await expect(page.locator('#yardSelectionNotice')).toBeVisible();
     await page.keyboard.press('Tab');
-    await expect(page.locator('#quoteFormCard a[href]:visible, #quoteFormCard button:visible, #quoteFormCard input:not([type="hidden"]):visible, #quoteFormCard select:visible, #quoteFormCard textarea:visible').first()).toBeFocused();
+    // On macOS, Tab may go straight to the first text input. Preserve the
+    // browser's keyboard settings and require visible focus at the form start.
+    const textFieldsFirst = process.platform === 'darwin' && browserName !== 'chromium';
+    const first = textFieldsFirst ? ':is([data-yard-edit], #contactAddress)' : '[data-yard-edit]';
+    await expect(page.locator(`#quoteFormCard ${first}:focus-visible`)).toHaveCount(1);
+    if (process.platform === 'darwin' && browserName === 'webkit') {
+      // Option-Tab includes links even when Tab skips non-text controls.
+      await page.locator('#quoteFormCard').focus();
+      await page.keyboard.press('Alt+Tab');
+      await expect(page.locator('[data-yard-edit]')).toBeFocused();
+    }
   });
 
   test(`${language}: handoff settling stops when the visitor scrolls or types`, async ({ page }) => {

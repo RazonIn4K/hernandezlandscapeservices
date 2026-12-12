@@ -68,6 +68,10 @@ for (const [language, path, lawn, tree, beds, prefix, snow, cleared] of [
     await page.locator('#contactService').selectOption('snow-removal');
     await page.locator('#yard-lawn').check();
     await page.locator('[data-yard-cta]').click();
+    // Follow the visible return link instead of making WebKit auto-scroll
+    // to a checkbox while the form is still positioning below the header.
+    await page.locator('[data-yard-edit]').click();
+    await expect(page.locator('#walk-title')).toBeFocused();
     await page.locator('#yard-tree').check();
     await expect(page.locator('#yardAreasField')).toHaveValue(`${snow} · ${prefix}: ${tree}, ${lawn}`);
     await expect(page.locator('#contactService')).toHaveValue('multiple-services');
@@ -88,6 +92,7 @@ for (const [language, path, lawn, tree, beds, prefix, snow, cleared] of [
     await page.locator('#yard-lawn').check();
     await page.locator('[data-yard-cta]').click();
     await page.locator('#contactService').selectOption('landscaping');
+    await page.locator('[data-yard-edit]').click();
     await page.locator('#yard-tree').check();
     await expect(page.locator('#yardAreasField')).toHaveValue(`${prefix}: ${tree}, ${lawn}`);
     await expect(page.locator('#contactService')).toHaveValue('landscaping');
@@ -105,6 +110,7 @@ for (const [language, path, lawn, tree, beds, prefix, snow, cleared] of [
     await page.locator('#contactService').selectOption('snow-removal');
     await page.locator('#yard-lawn').check();
     await page.locator('[data-yard-cta]').click();
+    await page.locator('[data-yard-edit]').click();
     await page.locator('#yard-lawn').uncheck();
     await expect(page.locator('#contactService')).toHaveValue('snow-removal');
     await expect(page.locator('#yardSelectionNotice')).toBeHidden();
@@ -141,6 +147,7 @@ for (const [language, path, lawn, tree, beds, prefix, snow, cleared] of [
     await page.goto(path);
     await page.locator('#yard-lawn').check();
     await page.locator('[data-yard-cta]').click();
+    await page.locator('[data-yard-edit]').click();
     await page.locator('#yard-beds').check();
     await page.locator('#yard-lawn').uncheck();
     await page.locator('#contactName').fill('Prueba Local');

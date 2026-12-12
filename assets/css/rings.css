@@ -1200,22 +1200,33 @@ html:not(.js-rings) .strip-count,
 .quote-main > .bg-white { border-radius: 18px !important; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7); }
 .quote-side { display: grid; gap: 18px; }
 .quote-contact { padding: 18px 18px 14px; border-radius: 16px; background: rgba(245, 242, 233, 0.08); border: 1px solid rgba(245, 242, 233, 0.2); }
-.site-contact-quote .quote-contact h3 { margin: 0; font-family: var(--display) !important; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: #fff; }
-.quote-contact ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 10px 0 0; padding: 0; list-style: none; }
+.site-contact-quote #quoteFormTitle,
+.site-contact-quote .quote-contact h3,
+.site-contact-quote .price-check h3 {
+  font-family: var(--title-face) !important;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2vw, 1.7rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.site-contact-quote .quote-contact h3 { margin: 0; color: #fff; }
+.quote-contact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 14px 0 0; padding: 0; list-style: none; }
 .quote-contact li { display: flex; gap: 10px; align-items: flex-start; min-width: 0; padding: 4px 0; }
 .quote-contact .quote-contact-wide { grid-column: 1 / -1; }
-.quote-contact a { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; min-width: 0; color: inherit; text-decoration: none; }
+.quote-contact a { display: flex; flex: 1; gap: 10px; align-items: flex-start; min-height: 44px; min-width: 0; color: inherit; text-decoration: none; }
 .quote-contact a:hover strong,
 .quote-contact a:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
 .quote-contact a:focus-visible { outline: 3px solid var(--fresh); outline-offset: 3px; border-radius: 6px; }
 .quote-contact .icon { flex: 0 0 18px; margin-top: 4px; color: var(--fresh); }
 .quote-contact li > span,
-.quote-contact a > span { display: block; min-width: 0; }
-.quote-contact small { display: block; font-family: var(--stencil); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fresh); }
+.quote-contact a > span { display: block; flex: 1; min-width: 0; }
+.quote-contact small { display: block; font-family: var(--body); font-weight: 700; font-size: 0.875rem; line-height: 1.4; color: var(--fresh); }
 .quote-contact strong,
 .quote-contact li > span > span { display: block; color: #fff; font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; }
 .quote-contact strong { font-weight: 800; }
-@media (max-width: 420px) { .quote-contact ul { grid-template-columns: 1fr; } }
+.quote-contact li > span > span { text-wrap: balance; }
+@media (max-width: 374px) { .quote-contact ul { grid-template-columns: 1fr; } }
 .price-check {
   position: relative;
   padding: 24px 20px 20px;
@@ -1227,7 +1238,7 @@ html:not(.js-rings) .strip-count,
   color: var(--ink);
 }
 .price-check-tag { position: absolute; top: -13px; right: 18px; margin: 0; padding: 4px 10px; border-radius: 4px; background: var(--clay-deep); color: #fff; font-size: 0.74rem; transform: rotate(3deg); }
-.site-contact-quote .price-check h3 { margin: 0; font-family: var(--display) !important; font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1; text-transform: uppercase; color: var(--canopy) !important; }
+.site-contact-quote .price-check h3 { margin: 0; color: var(--canopy) !important; }
 .price-check-sub { margin: 8px 0 12px; color: var(--ink-soft); font-size: 0.92rem; }
 .price-check .instant-card .flex.flex-wrap { justify-content: flex-start !important; gap: 6px 16px !important; margin-bottom: 14px !important; font-size: 0.85rem; }
 .price-check label.text-gray-700,
@@ -1408,9 +1419,6 @@ html:not(.js-rings) .strip-count,
   .area-faq #service-area .grid > * { min-width: 0; overflow-wrap: anywhere; }
   .area-faq iframe { height: 12rem; }
 }
-@media (max-width: 360px) { .quote-contact ul { grid-template-columns: 1fr; } }
-@media (min-width: 421px) and (max-width: 1023px) { .quote-contact ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 361px) and (max-width: 420px) { .quote-contact ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) {
   .price-check #quoteForm > .space-y-4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; row-gap: 14px; }
   .price-check #quoteForm > .space-y-4 > * { grid-column: 1 / -1; margin-top: 0 !important; }
@@ -1420,7 +1428,7 @@ html:not(.js-rings) .strip-count,
   .field-notes { padding-block: 56px; }
 }
 .site-contact-quote #pricing.pricing-note { padding: 4px 0 4px 16px !important; margin: 0; }
-.quote-contact a[href^='mailto:'] strong { font-size: clamp(0.7rem, 3.2vw, 0.86rem); }
+.quote-contact a[href^='mailto:'] strong { font-size: clamp(0.8125rem, 3.2vw, 0.91rem); font-weight: 600; }
 .quote-contact li > span > [data-i18n-key^='quote.hours'] { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 420px) {
   .quote-contact li:nth-child(4),
@@ -1501,7 +1509,6 @@ html .strip-track:focus-visible:focus-visible:focus-visible {
 .price-check-tag,
 .when-kicker,
 .notebook-label,
-.quote-contact small,
 .season-ring-center span { font-size: max(0.875rem, 1em) !important; }
 .ring-label .step-no { font-size: 0.875rem !important; }
 .site-header nav > div:first-child p:first-child + p { font-size: 0.875rem; letter-spacing: 0.06em; }

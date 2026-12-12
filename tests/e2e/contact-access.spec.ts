@@ -64,6 +64,32 @@ test('quote heading has readable contrast and each contact action uses its own p
   }
 });
 
+for (const home of ['/', '/es/']) {
+  test(`${home} contact numbers stay together and quote menus have full-sized targets`, async ({ page }) => {
+    await page.goto(home + '#quote');
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const card = page.locator('.quote-contact');
+      // Each value is a block. Counting its rendered lines avoids counting
+      // the optional email break points as text rectangles in Firefox.
+      const lines = await card.locator('a strong').evaluateAll(values => values.map(value =>
+        Math.round(value.getBoundingClientRect().height / parseFloat(getComputedStyle(value).lineHeight))));
+      expect(lines[0], `phone at ${width}px`).toBe(1);
+      expect(lines[1], `text at ${width}px`).toBe(1);
+      expect(lines[2], `email at ${width}px`).toBeLessThanOrEqual(width < 420 ? 2 : 1);
+      expect(lines[3], `social link at ${width}px`).toBe(1);
+      await page.locator('#instant-quote details').evaluateAll(folds => {
+        for (const fold of folds) (fold as HTMLDetailsElement).open = true;
+      });
+      const sizes = await page.locator('#quote select:visible').evaluateAll(menus =>
+        menus.map(el => el.getBoundingClientRect().height));
+      expect(sizes).toHaveLength(5);
+      expect(Math.min(...sizes), `smallest quote menu at ${width}px`).toBeGreaterThanOrEqual(44);
+    }
+  });
+}
+
 test('a sent Spanish request does not claim an appointment or callback deadline', async ({ page }) => {
   let submitted = false;
   await page.route('**/api.web3forms.com/**', async (route) => {

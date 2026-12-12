@@ -223,6 +223,25 @@
 #contactForm select,
 #contactForm button { min-width: 0; max-width: 100%; }
 #contactForm button { overflow-wrap: anywhere; }
+/* Preserve native selection and keyboard behavior while giving Safari the
+   same touch target and visible focus ring as the other quote fields. */
+#quote select:not([multiple]) {
+    appearance: none;
+    min-height: 48px;
+    padding-inline-end: 2.25rem;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23153b2f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+}
+@media (forced-colors: active) {
+    #quote select:not([multiple]) {
+        appearance: auto;
+        background-image: none;
+        padding-inline-end: 12px;
+    }
+}
 /* 390px phones at 200% zoom: give form controls back the side gutters. */
 @media (max-width: 240px) {
     #quote > .container { padding-inline: 8px; }

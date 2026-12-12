@@ -22,6 +22,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* A native fragment scroll must not compete with the quote form's header
+   offset or move a button between pointer down and pointer up. */
+html:has(#quote:target, #quoteFormCard:target) {
+  scroll-behavior: auto;
+}
+
 * {
   box-sizing: border-box;
 }

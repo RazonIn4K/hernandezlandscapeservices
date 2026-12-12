@@ -18,7 +18,10 @@ for (const [home, other] of [['/', '/es/'], ['/es/', '/']]) {
       new FormData(form).get('yard_areas'));
     expect(request).toBe(expected);
     await link.click();
+    await expect(page).toHaveURL(home + '?service=tree-service&yard=lawn-care#quoteFormCard');
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
     await page.locator('[data-yard-clear]').click();
+    await expect(page.locator('#yardSelectionNotice')).toBeHidden();
     await expect(service).toHaveValue('tree-service');
     await expect(link).toHaveAttribute('href', other + '?service=tree-service#quoteFormCard');
   });
@@ -35,6 +38,7 @@ for (const [home, other] of [['/', '/es/'], ['/es/', '/']]) {
     await expect(link).toHaveAttribute('href', other + '?service=snow-removal&town=genoa#quote');
     await link.click();
     await expect(page.locator('#contactService')).toHaveValue('snow-removal');
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
     await expect(page.locator('#contactAddress')).toHaveValue(', Genoa, IL');
     await expect(page.locator('#projectDetails')).toHaveValue('');
   });
