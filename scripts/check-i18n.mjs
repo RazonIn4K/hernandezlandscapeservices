@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DICTIONARY = path.join(ROOT, 'assets', 'js', 'i18n.js');
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'playwright-report', 'publish', 'test-results']);
+// Local worktrees may contain pages that use a different translation dictionary.
+const SKIP_DIRS = new Set(['.claude', '.delta', '.git', 'node_modules', 'playwright-report', 'publish', 'test-results']);
 
 const source = fs.readFileSync(DICTIONARY, 'utf8');
 const esStart = source.indexOf('    es: {');
