@@ -67,6 +67,35 @@ for (const [language, path, yardLine] of [
     }
   });
 
+  test(`${language}: a field reached without a tap stays in view during quote handoff`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 740 });
+    for (const entry of ['focus', 'autofill']) {
+      await page.goto(path);
+      await page.locator('a[data-prefill-service="landscaping"]').click();
+      await expect(page.locator('#quoteFormCard')).toBeInViewport();
+      const field = page.locator(entry === 'focus' ? '#ownerVerify' : '#contactPhone');
+      await field.evaluate((el: HTMLInputElement, method) => {
+        // Assistive focus and browser autofill can bypass pointer and keyboard events.
+        if (method === 'focus') el.focus({ preventScroll: true });
+        else {
+          el.value = '815-555-0131';
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        el.scrollIntoView({ behavior: 'instant', block: 'center' });
+        const spacer = document.createElement('div');
+        spacer.style.height = '10px';
+        document.body.appendChild(spacer);
+      }, entry);
+      // Both delayed alignments and the resize observer must leave the field alone.
+      await page.waitForTimeout(450);
+      await expect(field).toBeInViewport({ ratio: 1, timeout: 1200 });
+      if (entry === 'focus') {
+        await expect(field).toBeFocused();
+        await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+      }
+    }
+  });
+
   test(`${language}: handoff settling stops when the visitor scrolls or types`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);

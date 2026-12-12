@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hernandez-landscape-v58';
+const CACHE_NAME = 'hernandez-landscape-v59';
 // Round 4 (research 03 R18): install caches only the core shell: the two home
 // pages, the one stylesheet, the scripts they run, and the fonts. Everything else
 // (service and town pages, gallery, videos, images) is cached at runtime on first
@@ -6,10 +6,10 @@ const CACHE_NAME = 'hernandez-landscape-v58';
 const URLS_TO_CACHE = [
   '/',
   '/es/',
-  '/assets/css/site.css?v=20261212q',
+  '/assets/css/site.css?v=20261212r',
   '/assets/css/fonts-late.css?v=20260924l',
   '/assets/js/i18n.js?v=20261212p',
-  '/assets/js/main.js?v=20261212m',
+  '/assets/js/main.js?v=20261212r',
   '/assets/js/rings.js?v=20261212m',
   '/assets/js/static-gallery.js?v=20261212q',
   '/assets/js/motion.js?v=20261212p',

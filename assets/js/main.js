@@ -196,13 +196,11 @@ function scrollElementBelowHeader(elementId) {
 
   const header = document.getElementById("header");
   const headerHeight = header ? header.getBoundingClientRect().height : 0;
-  const targetTop = target.getBoundingClientRect().top + window.scrollY;
-  // Service-page handoffs should land at the form immediately. The page's
-  // smooth-scroll CSS otherwise animates repeated stabilization jumps.
-  window.scrollTo({
-    top: Math.max(targetTop - headerHeight - 16, 0),
-    behavior: "instant",
-  });
+  const top = Math.max(target.getBoundingClientRect().top + window.scrollY - headerHeight - 16, 0);
+  // Even a scroll to the current pixel can interrupt pending wheel input.
+  // Ignore fractional rounding after the browser has aligned the form.
+  if (Math.abs(top - window.scrollY) < 1) return;
+  window.scrollTo({ top, behavior: "instant" });
 }
 
 const quoteFormTarget = "quoteFormCard";
@@ -218,6 +216,7 @@ function scheduleScrollElementBelowHeader(elementId) {
   let frame = null;
   let onLoad = null;
   const timers = new Set();
+  const form = document.getElementById(elementId)?.querySelector("form");
   const interactionEvents = ["wheel", "touchstart", "keydown", "pointerdown"];
   const cancel = () => {
     cancelled = true;
@@ -227,6 +226,8 @@ function scheduleScrollElementBelowHeader(elementId) {
     timers.clear();
     if (onLoad) window.removeEventListener("load", onLoad);
     interactionEvents.forEach((name) => window.removeEventListener(name, cancel, true));
+    form?.removeEventListener("focusin", cancel);
+    form?.removeEventListener("input", cancel);
     if (cancelActiveScrollStabilizer === cancel) cancelActiveScrollStabilizer = null;
   };
   cancelActiveScrollStabilizer = cancel;
@@ -249,6 +250,10 @@ function scheduleScrollElementBelowHeader(elementId) {
   // Layout settling can move the form while fonts and photos load. Stop as
   // soon as the visitor interacts so queued callbacks cannot pull them back.
   interactionEvents.forEach((name) => window.addEventListener(name, cancel, { capture: true, passive: true }));
+  // Assistive navigation and autofill may enter a field without a tap or key.
+  // Listen inside the form so focusing the enclosing region still aligns it.
+  form?.addEventListener("focusin", cancel);
+  form?.addEventListener("input", cancel);
   later(cancel, 2500);
   if ("ResizeObserver" in window && document.body) {
     observer = new ResizeObserver(scrollToElement);

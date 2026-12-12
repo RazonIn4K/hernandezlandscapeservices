@@ -22,9 +22,9 @@ html {
   scroll-behavior: smooth;
 }
 
-/* A native fragment scroll must not compete with the quote form's header
-   offset or move a button between pointer down and pointer up. */
-html:has(#quote:target, #quoteFormCard:target) {
+/* Keep the form still between pointer down and pointer up. In-page quote
+   links use replaceState, so focus can enter the card without a :target. */
+html:has(#quote:target, #quoteFormCard:target, #quoteFormCard:focus-within) {
   scroll-behavior: auto;
 }
 
