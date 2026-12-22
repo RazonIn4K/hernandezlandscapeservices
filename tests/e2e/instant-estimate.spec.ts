@@ -224,6 +224,7 @@ test.describe('Instant estimate lead handoff', () => {
     await page.fill('#propertyAddress', '1234 Main St, DeKalb');
     await page.click('#sendInstantRequestBtn');
     await expect(page.locator('#isOwner')).toBeFocused();
+    await expect(page.locator('#quoteSendError')).toContainText('owner or an authorized agent');
     expect(requests).toHaveLength(0);
   });
 

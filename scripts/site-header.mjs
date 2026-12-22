@@ -34,7 +34,7 @@ const COPY = {
     home: '/es/',
     homeLabel: 'Inicio Hernandez Landscape',
     logoAlt: 'Logo de Hernandez Landscape & Tree Service LLC',
-    tagline: 'Jardinería y servicio de árboles en DeKalb County',
+    tagline: 'Jardinería y servicio de árboles en el condado de DeKalb',
     // Spanish navigation stays on Spanish pages where those pages exist.
     nav: [
       ['services', '/es/#services', 'Servicios'],
@@ -126,6 +126,8 @@ ${mob}
 
 // English pages with a Spanish twin, and the reverse.
 export const TWINS = [
+  '/privacy.html',
+  '/terms.html',
   '/gallery/',
   '/videos/',
   ...gallery.items.filter((item) => item.watch).map((item) => `/videos/${item.watch.slug}/`),

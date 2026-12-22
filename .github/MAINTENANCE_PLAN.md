@@ -97,3 +97,10 @@ unexpectedly, check `Get-MpThreatDetection` and restore with
    checklist alone does not establish production status. Hours kept as site/schema. Still open: citation
    claiming; field CWV after deploy; owner GBP hours confirmation; owner
    review URL for card.html.
+8. **December 22, 2026 content review** — Spanish privacy and terms pages added
+   (`es/privacy.html`, `es/terms.html`; edit them together with the English
+   pages). Umami is off in `assets/js/analytics.js` because its tracker stopped
+   answering. The price check no longer sends "morning" when nobody picked a
+   callback time. Still open, owner to confirm: whether Cortland and Malta are
+   primary areas (the homepage map says yes; the FAQ, the service policy and the
+   town buttons in the quote form name only DeKalb and Sycamore).

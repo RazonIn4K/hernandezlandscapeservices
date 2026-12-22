@@ -27,7 +27,8 @@ test('Spanish entry opens a localized request and keeps the selected service', a
   await expect(page.locator('#contactService')).toHaveValue('lawn-care');
   await expect(page.locator('[data-i18n-key="quote.formHeading"]')).toHaveText('Solicite una cotización gratis');
   await expect(page.locator('#quoteFormHelper')).toContainText('no confirma una cita');
-  await expect(page.locator('#instantBestTime option')).toHaveText(['Mañana', 'Tarde', 'Noche']);
+  await expect(page.locator('#instantBestTime option')).toHaveText(['Sin preferencia', 'Mañana', 'Tarde', 'Noche']);
+  await expect(page.locator('#instantBestTime')).toHaveValue('');
   await expect(page.locator('#bestTime option:not([value=""])')).toHaveText(['Mañana', 'Tarde', 'Noche']);
 
   await page.locator('#header .lang-link:visible').click();

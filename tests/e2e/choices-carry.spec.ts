@@ -200,6 +200,8 @@ for (const [lang, path, yardLine, rangePrefix, snowLine, treeLine] of [
       expect([...p.names].sort()).toEqual(['access_key', 'subject', 'from_name', 'form_loaded_at', 'name', 'phone', 'email', 'address', 'service', 'best_time', 'message', 'botcheck', 'response_instructions'].sort());
       expect(p.get('service')).toBe('tree-service');
       expect(p.get('message')).toContain('$280 - $420');
+      // Nobody opened the optional callback list, so the lead must not claim a time.
+      expect(p.get('best_time') ?? '').toBe('');
     });
   });
 }
