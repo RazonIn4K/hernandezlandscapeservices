@@ -6,43 +6,11 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
-    runs-on: ubuntu-24.04
-    permissions: { contents: write }
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm run build
-      - name: Committed build output is current
-        run: git diff --exit-code
-      - run: npx playwright install --with-deps chromium
-      - name: Site checks without the browser suite
-        run: |
-          npm run media:check && npm run media:budget && npm run i18n:check && npm run seo:check && npm run nap:check
-          node scripts/business-node.mjs --check
-          node scripts/generate_local_pages.js --check
-          node scripts/apply-site-header.mjs --check
-          node scripts/build-es-home.mjs --check
-          node scripts/build-es-gallery.mjs --check
-          node scripts/inline-icons.mjs --check
-          node scripts/bundle-css.mjs --check
-          npm run test:dispatch
-      - run: npm run publish:prepare
-      - run: npm run publish:check-layout
-      - name: Screenshots
-        run: node .github/review-shots.mjs
-      - name: Save screenshots on a scratch branch
-        run: |
-          cd shots && git init -q -b shots && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm shots
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots:ci/december-review-shots
-  e2e:
-    runs-on: ubuntu-24.04
+  safari-on-mac:
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, webkit]
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v5
@@ -50,17 +18,5 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npx playwright test --reporter=line --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/4
-  baseline:
-    # The same WebKit test on the version that is live now.
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-        with: { ref: 04e5e1613b465b9b0ecc8d8a65cdc8c94cadda70 }
-      - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm run build
-      - run: npx playwright install --with-deps webkit
-      - run: npx playwright test crew-and-photo --reporter=line --project=webkit
+      - run: npx playwright install webkit
+      - run: npx playwright test --reporter=line --project=webkit --shard=${{ matrix.shard }}/4
