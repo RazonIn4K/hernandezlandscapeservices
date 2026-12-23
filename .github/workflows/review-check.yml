@@ -1,0 +1,51 @@
+# Temporary: runs on this side branch only. Never merged, never deploys.
+name: Review check
+on:
+  push:
+    branches: [ci/december-website-review]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Committed build output is current
+        run: git diff --exit-code
+      - run: npx playwright install --with-deps chromium
+      - name: Site checks without the browser suite
+        run: |
+          npm run media:check && npm run media:budget && npm run i18n:check && npm run seo:check && npm run nap:check
+          node scripts/business-node.mjs --check
+          node scripts/generate_local_pages.js --check
+          node scripts/apply-site-header.mjs --check
+          node scripts/build-es-home.mjs --check
+          node scripts/build-es-gallery.mjs --check
+          node scripts/inline-icons.mjs --check
+          node scripts/bundle-css.mjs --check
+          npm run test:dispatch
+      - run: npm run publish:prepare
+      - run: npm run publish:check-layout
+      - name: Screenshots
+        run: node .github/review-shots.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }
+  e2e:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --reporter=line --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/4
