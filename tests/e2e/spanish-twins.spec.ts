@@ -114,7 +114,8 @@ test('privacy and terms are available in Spanish and link both ways', async ({ p
     await expect(page.locator('h1')).toHaveText(heading);
     await expect(page.locator('.support-return')).toHaveAttribute('href', '/es/');
     await page.locator('.support-footer a[lang="en"]').click();
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    // The local test server drops ".html" from the address; GitHub Pages keeps it.
+    await expect(page).toHaveURL(new RegExp(`:\\d+${path.replace('.html', '')}(?:\\.html)?$`));
     await expect(page.locator('.support-footer a[lang="es"]')).toHaveAttribute('href', `/es${path}`);
   }
 });
