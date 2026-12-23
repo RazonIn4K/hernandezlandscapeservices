@@ -42,7 +42,7 @@ test.describe('QR contact page', () => {
       '/es/tree-removal/',
       '/es/lawn-care/',
       '/es/landscaping-design/',
-      '/es/?service=leaf-removal#quote',
+      '/es/leaf-removal/',
     ]);
     await expect(page.locator('.project-landscape')).toHaveAttribute('href', '/es/lawn-care/');
     await expect(page.locator('.project-tree')).toHaveAttribute('href', '/es/tree-removal/');

@@ -21,3 +21,12 @@ for (const prefix of ['', '/es']) {
     await expect(page.locator('#recent-project')).toBeVisible();
   });
 }
+
+test('the town map names the same primary areas as the service policy', async ({ page }) => {
+  for (const path of ['/', '/es/']) {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.field-plot a.is-primary'), path).toHaveText(['Sycamore', 'DeKalb']);
+    await expect(page.locator('#service-area [data-i18n-key="serviceArea.policy1"]'), path).toContainText('DeKalb/Sycamore');
+    await expect(page.locator('#fieldMapDesc'), path).toContainText(/DeKalb (?:and|y) Sycamore/);
+  }
+});

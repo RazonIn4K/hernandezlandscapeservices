@@ -6,7 +6,7 @@ const routes = [
   '/lawn-care/', '/es/lawn-care/', '/tree-removal/', '/es/tree-removal/',
   '/emergency-tree-removal/', '/es/emergency-tree-removal/',
   '/service-areas/', '/es/service-areas/dekalb-il/',
-  '/pay/success.html', '/pay/cancel.html', '/card.html', '/privacy.html', '/terms.html',
+  '/pay/success.html', '/pay/cancel.html', '/card.html', '/privacy.html', '/terms.html', '/es/privacy.html', '/es/terms.html',
 ];
 const widths = [320, 375, 640, 768, 1024, 1280, 1440, 1920];
 const services = [
@@ -191,7 +191,7 @@ test('retired offers stay unavailable and returns contain no payment links', asy
 });
 
 test('standalone legal pages retain their authored paragraph spacing', async ({ page }) => {
-  for (const route of ['/privacy.html', '/terms.html']) {
+  for (const route of ['/privacy.html', '/terms.html', '/es/privacy.html', '/es/terms.html']) {
     await page.goto(route, { waitUntil: 'load' });
     await expect(page.locator('main section > p').first(), route).toHaveCSS('line-height', '28px');
   }

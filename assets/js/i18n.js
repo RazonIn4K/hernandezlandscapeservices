@@ -136,6 +136,7 @@
       "whyChoose.subheading": "A local crew with clear communication from the first estimate through cleanup.",
       "services.tree.item4": "Storm damage cleanup",
       "instant.label.bestTime": "Preferred Callback Time",
+      "instant.time.none": "No preference",
       "instant.trust.response": "Availability confirmed by our team",
       "hero.badge.licensed": "Local Crew",
       "hero.badge.insured": "Project Details",
@@ -212,7 +213,7 @@
       "serviceArea.description": "Choose a town to see services and request an estimate for your property.",
       "serviceArea.info": "Nearby but don’t see your town? Call to check availability.",
       "serviceArea.mapTitle": "Towns we serve around DeKalb (not to scale)",
-      "serviceArea.mapDesc": "DeKalb is our base. Sycamore, Cortland and Malta are primary areas. We also serve Genoa and Kingston.",
+      "serviceArea.mapDesc": "DeKalb is our base. DeKalb and Sycamore are primary areas. We also serve Cortland, Malta, Genoa and Kingston.",
       "serviceArea.legendPrimary": "Primary areas",
       "serviceArea.legendAlso": "Also serving",
       "serviceArea.fieldMapNote": "Based in DeKalb. Map not to scale.",
@@ -297,7 +298,7 @@
       "instant.privacy":
         "Send Free Estimate Request submits your lead now. Starting range is optional guidance only.",
       "alerts.instant.sendMissing":
-        "Please enter your name, mobile number, service, address, and ZIP code.",
+        "Please enter your name, mobile number, service, address, and ZIP code, and confirm you are the owner or an authorized agent.",
       "alerts.instant.sendSuccess":
         "Your estimate request was sent. Your appointment is not yet confirmed; our team will contact you about availability and timing.",
       "alerts.instant.sendError":
@@ -316,7 +317,7 @@
       "testimonials.googleTitle": "Google reviews",
       "testimonials.googleScore": "3.2 out of 5",
       "testimonials.googleCount": "9 reviews",
-      "testimonials.googleDate": "As of November 22, 2026",
+      "testimonials.googleDate": "As of December 22, 2026",
       "testimonials.googleLink": "Read reviews on Google Maps",
       "testimonials.ctaEyebrow": "Ready for your quote?",
       "testimonials.ctaText":
@@ -720,7 +721,7 @@
       "instant.label.address": "Dirección de la propiedad",
       "instant.placeholder.address": "ej., 1234 Main St, DeKalb",
       "instant.label.isOwner":
-        "Soy el propietario y estaré presente durante el estimado.",
+        "Soy el propietario o un representante autorizado y estaré presente para el estimado.",
       "instant.label.serviceType": "Tipo de servicio",
       "instant.option.servicePlaceholder": "Seleccione un servicio...",
       "instant.option.lawn": "Corte de césped (semanal)",
@@ -738,6 +739,7 @@
       "instant.placeholder.zip": "ej., 60115",
       "instant.title.zip": "Ingrese un código postal válido de 5 dígitos",
       "instant.label.bestTime": "Horario preferido para recibir la llamada",
+      "instant.time.none": "Sin preferencia",
       "instant.button.calculate": "Calcular precio aproximado",
       "instant.button.send": "Enviar solicitud de cotización gratis",
       "instant.result.heading": "Rango de precio inicial:",
@@ -747,7 +749,7 @@
       "instant.privacy":
         "Enviar solicitud de cotización gratis envía su pedido ahora. El rango inicial es solo una guía.",
       "alerts.instant.sendMissing":
-        "Ingrese su nombre, celular, servicio, dirección y código postal.",
+        "Ingrese su nombre, celular, servicio, dirección y código postal, y confirme que es el propietario o un representante autorizado.",
       "alerts.instant.sendSuccess":
         "Su solicitud de cotización fue enviada. Su cita aún no está confirmada; nuestro equipo se comunicará con usted para confirmar la disponibilidad y el horario.",
       "alerts.instant.sendError":
@@ -913,9 +915,9 @@
         "Opinión de un cliente publicada en el directorio Beautiful Landscapes.",
       "testimonials.reviewSource": "Ver la reseña original",
       "testimonials.googleTitle": "Reseñas en Google",
-      "testimonials.googleScore": "3,2 de 5",
+      "testimonials.googleScore": "3.2 de 5",
       "testimonials.googleCount": "9 reseñas",
-      "testimonials.googleDate": "Al 22 de noviembre de 2026",
+      "testimonials.googleDate": "Al 22 de diciembre de 2026",
       "testimonials.googleLink": "Leer reseñas en Google Maps",
       "testimonials.ctaEyebrow": "¿Listo para su cotización?",
       "testimonials.ctaText":
@@ -927,7 +929,7 @@
       "serviceArea.description": "Elija su localidad para ver los servicios y solicitar una cotización para su propiedad.",
       "serviceArea.info": "¿Vive cerca y no ve su localidad? Llámenos para consultar la disponibilidad.",
       "serviceArea.mapTitle": "Localidades que atendemos cerca de DeKalb (mapa sin escala)",
-      "serviceArea.mapDesc": "Nuestra base está en DeKalb. Sycamore, Cortland y Malta son zonas principales. También atendemos a Genoa y Kingston.",
+      "serviceArea.mapDesc": "Nuestra base está en DeKalb. DeKalb y Sycamore son zonas principales. También atendemos Cortland, Malta, Genoa y Kingston.",
       "serviceArea.legendPrimary": "Zonas principales",
       "serviceArea.legendAlso": "También atendemos",
       "serviceArea.fieldMapNote": "Nuestra base está en DeKalb. Mapa sin escala.",
@@ -1011,12 +1013,12 @@
       "storm.notice": "Aviso de tormenta",
       "hero.scrollCue": "Ver nuestros servicios",
       "alt.hero": "Dos integrantes del equipo de Hernandez al pie de un árbol de hoja perenne en un jardín arbolado",
-      "alt.service.lawn": "Césped verde y recién cortado en un patio lateral después del servicio de Hernandez Landscape en DeKalb County",
+      "alt.service.lawn": "Césped verde y recién cortado en un patio lateral después del servicio de Hernandez Landscape en el condado de DeKalb",
       "alt.service.tree": "Trabajador de Hernandez en un árbol junto a dos ramas cortadas",
       "alt.service.landscaping": "Diseño de jardín con mantillo, plantas y muro de contención",
       "alt.before": "Antes del servicio de césped: crecido y desordenado",
       "alt.after": "Después del servicio de césped: limpio y bien cuidado",
-      "alt.print.roofline": "Equipo de servicio de árboles trabajando cerca del techo de una casa en DeKalb County",
+      "alt.print.roofline": "Equipo de servicio de árboles trabajando cerca del techo de una casa en el condado de DeKalb",
       "alt.print.truck": "Camioneta y remolques con la marca de Hernandez Landscape and Tree Service",
       "alt.print.logs": "Troncos cortados después de un retiro seguro de árboles",
       "alt.upload.retainingWall": "Muro de contención nuevo de bloques grises con remate y descanso de adoquines junto a un patio",
@@ -1041,7 +1043,7 @@
       "quote.error.phone": "Escriba un número de teléfono de al menos 10 dígitos.",
       "quote.error.email": "Revise el correo electrónico o déjelo en blanco.",
       "quote.error.address": "Escriba la dirección de la propiedad.",
-      "quote.error.verify": "Confirme que es el propietario o un agente autorizado.",
+      "quote.error.verify": "Confirme que es el propietario o un representante autorizado.",
       "quote.error.bestTime": "Elija un horario para la llamada.",
       "quote.error.service": "Elija un servicio.",
       "quote.error.project": "Cuéntenos un poco sobre el trabajo.",
@@ -1063,7 +1065,7 @@
       "quote.select.tree": "Servicio de árboles",
       "quote.select.landscaping": "Paisajismo",
       "quote.select.snow": "Remoción de nieve",
-      "quote.select.leaf": "Retiro de hojas",
+      "quote.select.leaf": "Recolección de hojas",
       "quote.select.gutter": "Limpieza de canaletas",
       "quote.select.pressure": "Lavado a presión",
       "quote.select.multiple": "Múltiples servicios",
@@ -1095,7 +1097,7 @@
       "alerts.instant.missing":
         "Seleccione un tipo de servicio, tamaño de propiedad e ingrese su código postal.",
       "alerts.contact.invalid":
-        "Completa todos los campos requeridos correctamente.",
+        "Complete correctamente todos los campos obligatorios.",
       "alerts.contact.success":
         "Su solicitud de cotización fue enviada. Su cita aún no está confirmada; nuestro equipo se comunicará con usted para confirmar la disponibilidad y el horario.",
       "alerts.contact.error":
@@ -1104,10 +1106,10 @@
       "instant.handoff.prefix": "Solicitud de presupuesto instantáneo:",
       "instant.handoff.range": "Rango estimado:",
 
-      "video.heading": "Recorridos en Video de Proyectos",
+      "video.heading": "Recorridos en video de proyectos",
       "video.subheading":
         "Vea a nuestro equipo en acción y observe los detalles de nuestro trabajo.",
-      "video.viewAll": "Ver Todos los Videos",
+      "video.viewAll": "Ver todos los videos",
       "video.page.title": "Videos de proyectos",
       "video.page.subtitle":
         "Vea cómo retiramos un árbol, construimos un muro de jardín y cuidamos el césped. Elija un servicio para buscar trabajos similares.",

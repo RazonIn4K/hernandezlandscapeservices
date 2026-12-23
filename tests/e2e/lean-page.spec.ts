@@ -113,7 +113,7 @@ test('deferred Google Tag Manager: the queue starts at once, the container after
   }));
   expect(early.events[0]).toBe('gtm.js');
   expect(early.track).toBe('function');
-  expect(early.umami, 'Umami still loads as before').toBe(1);
+  expect(early.umami, 'Umami stays off until its tracker is back').toBe(0);
   await expect.poll(() => page.evaluate(() => (window as unknown as { __gtmAt?: number }).__gtmAt), { timeout: 8000 }).toBeGreaterThan(0);
   const at = await page.evaluate(() => ({ gtm: (window as unknown as { __gtmAt: number }).__gtmAt, load: (window as unknown as { __loadAt: number }).__loadAt }));
   expect(at.load).toBeGreaterThan(0);

@@ -288,6 +288,10 @@ if (ldStart < 0 || ldEnd < 0) fail('JSON-LD block not found');
 body = body.slice(0, ldStart) + '@@JSONLD@@' + body.slice(ldEnd + '</script>'.length);
 
 body = translate(body);
+// The season ring opens on the current month once rings.js runs. Its placeholder
+// text has no translation key, so give the static page a Spanish one as well.
+body = once(body, 'data-ring-season>Fall<', `data-ring-season>${es('year.fall.name')}<`, 'season ring name');
+body = once(body, 'data-ring-month>September<', `data-ring-month>${es('year.month.8.full')}<`, 'season ring month');
 body = body
   .replace('@@HEADER@@', renderSiteHeader({ lang: 'es', alt: altFor('/es/'), quoteHref: '#quote' }))
   // Use a function so the business's literal $$ price range survives replacement.

@@ -711,7 +711,7 @@ async function sendInstantEstimateRequest() {
       "quoteSendError",
       getMessage(
         "alerts.instant.sendMissing",
-        "Please enter your name, mobile number, service, address, and ZIP code.",
+        "Please enter your name, mobile number, service, address, and ZIP code, and confirm you are the owner or an authorized agent.",
       ),
       missingCore,
     );

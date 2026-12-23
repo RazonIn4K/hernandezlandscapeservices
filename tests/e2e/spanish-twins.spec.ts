@@ -104,3 +104,18 @@ test('the Spanish storm band call link uses usted', async ({ page }) => {
     expect((await page.locator('.storm-call').first().textContent())!.trim(), path).toBe('Llame al (815) 501-1478');
   }
 });
+
+test('privacy and terms are available in Spanish and link both ways', async ({ page }) => {
+  for (const [path, heading] of [['/privacy.html', 'Política de privacidad'], ['/terms.html', 'Términos de servicio']] as const) {
+    await page.goto('/es/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator(`footer a[href="/es${path}"]`)).toHaveText(heading);
+    await page.goto(`/es${path}`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('h1')).toHaveText(heading);
+    await expect(page.locator('.support-return')).toHaveAttribute('href', '/es/');
+    await page.locator('.support-footer a[lang="en"]').click();
+    // The local test server drops ".html" from the address; GitHub Pages keeps it.
+    await expect(page).toHaveURL(new RegExp(`:\\d+${path.replace('.html', '')}(?:\\.html)?$`));
+    await expect(page.locator('.support-footer a[lang="es"]')).toHaveAttribute('href', `/es${path}`);
+  }
+});

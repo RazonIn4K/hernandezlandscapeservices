@@ -4,13 +4,14 @@
   // and other personally identifiable information.
   var GTM_CONTAINER_ID = "GTM-NJ4DPSC9";
 
-  // Self-hosted Umami (runs in parallel with GTM). Both values stay empty until
-  // the Cloud Run deployment exists; while empty, NO Umami script loads and the
-  // site makes zero extra requests. Fill from `terraform output` after deploy:
+  // Self-hosted Umami (runs in parallel with GTM). Both values are empty, so NO
+  // Umami script loads and the site makes zero extra requests. The Cloud Run
+  // tracker stopped answering (404 on Dec 12, still failing on Dec 22, 2026).
+  // To turn it back on, fill both in from `terraform output` once it is up:
   //   UMAMI_SRC        -> tracker_script_url (e.g. "https://umami-xxxx-uc.a.run.app/telemetry.js")
   //   UMAMI_WEBSITE_ID -> Umami dashboard -> Settings -> Websites -> Edit -> Website ID
-  var UMAMI_SRC = "https://umami-amqlqzvkhq-uc.a.run.app/telemetry.js";
-  var UMAMI_WEBSITE_ID = "a2ddbc37-4bb0-40ed-9792-50163676fa43";
+  var UMAMI_SRC = "";
+  var UMAMI_WEBSITE_ID = "";
   var UMAMI_DOMAINS = "hernandezlandscapeservices.com,www.hernandezlandscapeservices.com";
 
   window.dataLayer = window.dataLayer || [];
