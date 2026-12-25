@@ -858,6 +858,11 @@ svg {
   }
 }
 
+@media (min-width: 861px) and (max-width: 1100px) {
+  .quick-action:nth-child(odd) { border-left: 1px solid rgba(255, 255, 255, 0.16); }
+  .quick-action:nth-child(-n + 2) { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+}
+
 @media (max-width: 860px) {
   .hero {
     min-height: 640px;
