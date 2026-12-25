@@ -48,7 +48,7 @@
   const setLanguage = (language) => {
     applyLanguage(language);
     try {
-      window.localStorage.setItem('hernandez-card-language', language);
+      window.localStorage.setItem('hernandez-card-language-choice', language);
     } catch {
       // Language persistence is optional when storage is unavailable.
     }
@@ -137,10 +137,12 @@
   });
 
   // A first scan opens in the phone's language. A choice made here wins after that.
+  // The old key was written on every visit, so its "en" was never a choice; its "es" was.
   const phoneLanguage = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
   let storedLanguage = null;
   try {
-    storedLanguage = window.localStorage.getItem('hernandez-card-language');
+    storedLanguage = window.localStorage.getItem('hernandez-card-language-choice')
+      || (window.localStorage.getItem('hernandez-card-language') === 'es' ? 'es' : null);
   } catch {
     // Language persistence is optional when storage is unavailable.
   }

@@ -76,6 +76,12 @@ test.describe('QR contact page', () => {
       await page.reload({ waitUntil: 'domcontentloaded' });
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     });
+
+    test('ignores the English that the old page saved without asking', async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('hernandez-card-language', 'en'));
+      await page.goto('/card.html', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    });
   });
 
   test('downloads the hero photo once', async ({ page }) => {
