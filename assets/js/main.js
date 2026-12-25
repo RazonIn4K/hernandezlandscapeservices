@@ -15,7 +15,7 @@ function addLeadResponseInstructions(formData) {
   formData.set("response_instructions", "NO CUSTOMER EMAIL: Call or text the phone listed below. Replying to this notification will NOT reach the customer. / SIN CORREO DEL CLIENTE: Llame o envie un mensaje al telefono indicado. Responder a esta notificacion NO contacta al cliente.");
 }
 
-function showModal(message, { showCall = false } = {}) {
+function showModal(message, { showCall = false, offerPhotos = false } = {}) {
   if (!modal || !modalContent) {
     console.warn("Modal elements unavailable.");
     return;
@@ -29,6 +29,14 @@ function showModal(message, { showCall = false } = {}) {
       action.classList.toggle("hidden", !showCall);
     }
   });
+  // A sent request offers one next step: photos by text help the crew quote it.
+  const textAction = document.getElementById("modalTextAction");
+  if (textAction) {
+    textAction.classList.toggle("hidden", !showCall && !offerPhotos);
+    textAction.textContent = offerPhotos
+      ? getMessage("modal.textPhotos", "Text photos of the job")
+      : getMessage("quote.textLabel", "Send a Text");
+  }
   modal.classList.remove("hidden");
   modal.style.display = "flex";
   modalContent.setAttribute("tabindex", "-1");
@@ -780,6 +788,7 @@ async function sendInstantEstimateRequest() {
         "alerts.instant.sendSuccess",
         "Thank you! Your estimate request was sent. Your appointment is not confirmed. Please wait for us to contact you.",
       ),
+      { offerPhotos: true },
     );
     if (typeof window.hlsTrack === "function") {
       window.hlsTrack("quote_form_completion", { source: "instant_quote" });
@@ -1132,6 +1141,7 @@ if (contactForm) {
           "alerts.contact.success",
           "Your estimate request was sent. Your appointment is not yet confirmed; our team will contact you about availability and timing.",
         ),
+        { offerPhotos: true },
       );
       this.reset();
       if (formLoadedAt) {
@@ -1174,6 +1184,7 @@ if (contactForm) {
             "alerts.contact.success",
             "Your estimate request was sent. Your appointment is not yet confirmed; our team will contact you about availability and timing.",
           ),
+          { offerPhotos: true },
         );
         this.reset();
         if (formLoadedAt) {

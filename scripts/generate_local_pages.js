@@ -492,14 +492,14 @@ ${faq}
 
     <footer class="bg-gray-900 py-8 text-center text-white">
       ${SOIL}
-      <p class="text-sm text-gray-400">&copy; 2026 Hernandez Landscape & Tree Service LLC. 1029 Lewis St, DeKalb, IL 60115 | (815) 501-1478</p>${lang === 'es' ? `\n      <p class="mt-3 text-xs"><a href="/" hreflang="en" class="inline-block py-2 text-gray-300 underline">Sitio en inglés</a></p>` : ''}
+      <p class="text-sm text-gray-400">&copy; Hernandez Landscape & Tree Service LLC. 1029 Lewis St, DeKalb, IL 60115 | (815) 501-1478</p>${lang === 'es' ? `\n      <p class="mt-3 text-xs"><a href="/" hreflang="en" class="inline-block py-2 text-gray-300 underline">Sitio en inglés</a></p>` : ''}
     </footer>
 
     <script type="application/ld+json">
 ${jsonLd(city, lang)}
     </script>
   <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
-  <script src="/assets/js/analytics.js?v=20261222a" defer></script>
+  <script src="/assets/js/analytics.js?v=20261225a" defer></script>
   <script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
   <script src="/assets/js/rings.js?v=20261212m" defer></script>
   </body>
