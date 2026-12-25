@@ -10,7 +10,6 @@
       "storm.band": "Storm damage? Call about tree service availability",
       "storm.call": "Call (815) 501-1478",
       "storm.page": "Emergency tree help",
-      "hero.ringTag": "Every ring, a season",
       "year.month.0.full": "January",
       "year.month.0": "Jan",
       "year.month.1.full": "February",
@@ -72,7 +71,6 @@
       "when.now": "In season now",
       "when.next": "Next in season:",
       "notebook.label": "From the crew's field notebook",
-      "trail.sign": "Wrong trail",
       // One walk through the yard (round 3, 2026-09-23)
       "proof.label": "From the job site",
       "strip.photos": "Photos of our work",
@@ -111,7 +109,6 @@
       "yard.nojs": "The yard plan needs JavaScript. Use the quote form to tell us what needs work.",
       "yard.skip": "Go straight to the quote form →",
       "yard.legend": "What needs work?",
-      "yard.cta": "Add to my quote request",
       "yard.cta.empty": "Start a quote request",
       "yard.fine": "This is a request, not a confirmed appointment. Final pricing is confirmed on site.",
       "yard.map.street": "STREET",
@@ -122,7 +119,6 @@
       "yard.map.beds": "Beds",
       "yard.map.tree": "Tree",
       "yard.map.leaves": "Leaves",
-      "quote.proof.call": "Prefer to talk? Call (815) 501-1478",
       "quote.time.evening": "Evening",
       "quote.time.afternoon": "Afternoon",
       "quote.time.morning": "Morning",
@@ -131,65 +127,14 @@
       "quote.phoneLabel": "Call",
       "footer.authorization": "Estimates in English or Spanish",
       "footer.insured": "Local DeKalb County crew",
-      "footer.license": "Hernandez Landscape & Tree Service LLC",
-      "header.license": "DeKalb County landscape and tree service",
       "whyChoose.subheading": "A local crew with clear communication from the first estimate through cleanup.",
       "services.tree.item4": "Storm damage cleanup",
       "instant.label.bestTime": "Preferred Callback Time",
       "instant.time.none": "No preference",
       "instant.trust.response": "Availability confirmed by our team",
-      "hero.badge.licensed": "Local Crew",
-      "hero.badge.insured": "Project Details",
-      "admin.file.empty": "No media selected yet.",
-      "admin.file.titleLabel": "Title (optional)",
-      "admin.file.titlePlaceholder": "Project title",
-      "admin.file.descriptionLabel": "Description (optional)",
-      "admin.file.descriptionPlaceholder":
-        "Add a short note about this upload.",
-      "admin.file.type.image": "Photo",
-      "admin.file.type.video": "Video",
-      "admin.upload.instructions":
-        "Drag and drop your photos or videos, or choose them from your device.",
-      "admin.dropzone.prompt": "Drop your files here or",
-      "admin.dropzone.button": "Choose files",
-      "admin.upload.button": "Upload media",
-      "admin.publish.label": "Publish immediately",
-      "admin.message.selectImage": "Select at least one media file to upload.",
-      "admin.message.uploading": "Uploading your media...",
-      "admin.message.uploadSuccess":
-        "All set! Your media is now in the gallery.",
-      "admin.message.duplicates": "Those files were already on the list.",
-      "admin.message.skipped": "Only photo or video files are allowed.",
-      "admin.message.filesAdded.one":
-        "Added {{count}} media item to the upload list.",
-      "admin.message.filesAdded.other":
-        "Added {{count}} media items to the upload list.",
-      "gallery.latest.videoTag": "Video",
-      "admin.manager.heading": "Manage gallery media",
-      "admin.manager.filter.all": "All items",
-      "admin.manager.filter.photos": "Photos",
-      "admin.manager.filter.videos": "Videos",
-      "admin.manager.filter.unpublished": "Unpublished",
-      "admin.manager.empty": "No media uploaded yet.",
-      "admin.manager.tag.draft": "Unpublished",
-      "admin.manager.publish": "Publish",
-      "admin.manager.unpublish": "Set as draft",
-      "admin.manager.view": "Open",
-      "admin.manager.delete": "Delete",
-      "admin.manager.errorLoad":
-        "Unable to load existing media items. Please refresh.",
-      "admin.manager.errorUpdate":
-        "Unable to update publish status. Try again.",
-      "admin.manager.errorDelete": "Unable to delete media item. Try again.",
-      "admin.manager.confirmDelete":
-        "Delete this media item? This cannot be undone.",
-      "admin.manager.deleteSuccess": "Media item deleted.",
-      "admin.manager.publishSuccess": "Item published.",
-      "admin.manager.unpublishSuccess": "Item marked as draft.",
 
       "alerts.instant.missing":
         "Please select a service type, property size, and enter your ZIP code.",
-      "alerts.contact.invalid": "Please fill in all required fields correctly.",
       "alerts.contact.success":
         "Your estimate request was sent. Your appointment is not yet confirmed; our team will contact you about availability and timing.",
       "alerts.contact.error":
@@ -197,15 +142,6 @@
       "contact.sending": "Sending...",
       "instant.handoff.prefix": "Instant estimate request:",
       "instant.handoff.range": "Estimated range:",
-      "gallery.loading": "Loading gallery...",
-      "gallery.error.configMissing":
-        "Missing assets/js/firebase-config.js. Add it to load photos.",
-      "gallery.error.firebase":
-        "Unable to load Firebase. Check your connection.",
-      "gallery.error.generic":
-        "We could not load the photos right now. Please try again.",
-      "gallery.loadMore": "Load more photos",
-      "gallery.loadingButton": "Loading...",
       "gallery.slider.value": "Comparison divider at {{value}}%",
       "gallery.slider.label": "Reveal the after photo",
       "nav.menuToggle": "Toggle mobile menu",
@@ -224,7 +160,6 @@
         "Watch our team in action and see the details of our work.",
 
       "gallery.recent.heading": "Recent Projects",
-      "gallery.item.project": "Project",
       "gallery.note.fire_pit_lawn_finish": "Stone fire pit with a light gravel border, lawn, and dark planting beds.",
       "gallery.note.side_yard_lawn_finish": "Side-yard lawn, dark planting beds, garden arch, and stepping stones.",
       "gallery.note.brush_pile_removal": "Cut branches and brush gathered beside a grassy yard.",
@@ -270,13 +205,6 @@
       "hero.cta": "Check price range",
       "hero.ctaQuote": "Get a free quote",
       "hero.stormLink": "Storm damage? Emergency tree help",
-      "hero.call": "Call Now",
-      "hero.insured": "Project Details",
-      "hero.insured.tip":
-        "Discuss the work, property access, and cleanup with our team before confirming your project.",
-      "hero.licensed": "Local Crew",
-      "hero.licensed.tip":
-        "Hernandez Landscape & Tree Service LLC serves DeKalb County. Call to discuss your property and the service you need.",
       "hero.family": "Family owned",
       "hero.bilingual": "Se habla español",
       "instant.button.calculate": "Check price range",
@@ -288,11 +216,6 @@
       "instant.placeholder.name": "Full name",
       "instant.placeholder.phone": "Your mobile number",
       "instant.title.phone": "Enter a valid phone number",
-      "instant.optional.summary": "Optional details (property size & callback preference)",
-      "instant.proof.insured": "Local DeKalb County crew",
-      "instant.proof.response": "Availability confirmed by our team",
-      "instant.proof.review": "Request first; appointment confirmed separately",
-      "instant.proof.bilingual": "Estimates in English or Spanish",
       "instant.subtitle":
         "Enter a few details for a starting range, then send your request in one step. Final pricing is confirmed on site.",
       "instant.privacy":
@@ -319,6 +242,9 @@
       "testimonials.googleCount": "9 reviews",
       "testimonials.googleDate": "As of December 22, 2026",
       "testimonials.googleLink": "Read reviews on Google Maps",
+      "testimonials.googleWriteLead": "Have we worked at your property?",
+      "testimonials.googleWrite": "Write a Google review",
+      "modal.textPhotos": "Text photos of the job",
       "testimonials.ctaEyebrow": "Ready for your quote?",
       "testimonials.ctaText":
         "Choose the service you need and send the property details. The team follows up with the right next step instead of a generic reply.",
@@ -332,7 +258,6 @@
       "services.request.tree": "Request quote: tree service",
       "services.request.landscaping": "Request quote: landscaping",
       "services.snowRequest": "Ask about availability",
-      "services.snowRequest.label": "Ask about availability: snow removal",
       "quote.group.project": "Your property and project",
       "quote.select.placeholder": "Choose a service",
       "quote.time.placeholder": "Choose a callback time",
@@ -378,11 +303,9 @@
       "nav.skip": "Skip to main content",
       "nav.backToTop": "Back to top",
       "storm.notice": "Storm notice",
-      "hero.scrollCue": "Explore our services",
       "alt.hero": "Two Hernandez crew members at the base of a tall evergreen in a wooded yard",
       "alt.service.lawn": "Fresh green side yard lawn after Hernandez Landscape service in DeKalb County",
       "alt.service.tree": "Hernandez crew member in a tree beside two cut limbs",
-      "alt.service.landscaping": "Landscaping design with mulch, plants and retaining wall",
       "alt.before": "Before lawn service, overgrown and messy",
       "alt.after": "After lawn service, clean and manicured",
       "alt.print.roofline": "Tree service crew working near a residential roofline in DeKalb County",
@@ -416,7 +339,6 @@
       "quote.error.project": "Please tell us a little about the job.",
       "quote.privacyNote":
         "Your details are used only to respond to this request.",
-      "services.learnMore": "Learn More",
       "pricing.heading": "Custom Landscaping Pricing",
       "pricing.copy":
         "Every yard, project, and season is different. We build tailored estimates after learning about your property and goals so you only pay for the services you need.",
@@ -440,10 +362,6 @@
       "quote.select.leaf": "Leaf Removal",
       "quote.select.gutter": "Gutter Cleaning",
       "quote.select.pressure": "Pressure Washing",
-      "services.recent.eyebrow": "Fresh Profile Photos",
-      "services.recent.heading": "Recent Tree Service & Equipment Work",
-      "services.recent.copy":
-        "New project photos from the verified Hernandez Landscape & Tree Service LLC business profile.",
       "services.recent.cta": "View full gallery",
       "footer.privacy": "Privacy Policy",
       "footer.terms": "Terms of Service",
@@ -469,7 +387,6 @@
       "storm.band": "¿Daños por tormenta? Llame para consultar la disponibilidad",
       "storm.call": "Llame al (815) 501-1478",
       "storm.page": "Ayuda de emergencia",
-      "hero.ringTag": "Cada anillo, una temporada",
       "year.month.0.full": "enero",
       "year.month.0": "Ene",
       "year.month.1.full": "febrero",
@@ -531,7 +448,6 @@
       "when.now": "En temporada ahora",
       "when.next": "Próxima temporada:",
       "notebook.label": "Del cuaderno de campo del equipo",
-      "trail.sign": "Camino equivocado",
       // One walk through the yard (round 3, 2026-09-23)
       "proof.label": "Desde el lugar de trabajo",
       "strip.photos": "Fotos de nuestro trabajo",
@@ -557,7 +473,7 @@
       "yard.beds": "Jardineras",
       "yard.beds.hint": "Mantillo, piedra, plantas",
       "yard.gutters": "Canaletas",
-      "yard.gutters.hint": "Limpieza del techo",
+      "yard.gutters.hint": "Retiro de hojas y residuos",
       "yard.drive": "Entrada y patio",
       "yard.drive.hint": "Lavado a presión",
       "yard.leaves": "Hojas caídas",
@@ -570,7 +486,6 @@
       "yard.nojs": "El plano del jardín necesita JavaScript. Use el formulario de cotización para contarnos qué necesita trabajo.",
       "yard.skip": "Ir directamente al formulario de cotización →",
       "yard.legend": "¿Qué necesita trabajo?",
-      "yard.cta": "Agregar a mi solicitud",
       "yard.cta.empty": "Empezar una solicitud de cotización",
       "yard.fine": "Es una solicitud, no una cita confirmada. El precio final se confirma en el sitio.",
       "yard.map.street": "CALLE",
@@ -581,106 +496,9 @@
       "yard.map.beds": "Jardineras",
       "yard.map.tree": "Árbol",
       "yard.map.leaves": "Hojas",
-      "quote.proof.call": "¿Prefiere hablar? Llame al (815) 501-1478",
       "quote.textLabel": "Enviar un mensaje de texto",
       "quote.smsLabel": "Enviar SMS",
-      "admin.file.empty": "No hay archivos seleccionados todavía.",
-      "admin.file.titleLabel": "Título (opcional)",
-      "admin.file.titlePlaceholder": "Título breve del proyecto",
-      "admin.file.descriptionLabel": "Descripción (opcional)",
-      "admin.file.descriptionPlaceholder":
-        "Agrega una nota rápida sobre este archivo.",
-      "admin.file.type.image": "Foto",
-      "admin.file.type.video": "Video",
-      "admin.upload.instructions":
-        "Arrastra y suelta tus fotos o videos, o selecciónalos desde tu dispositivo.",
-      "admin.dropzone.prompt": "Suelta los archivos aquí o",
-      "admin.dropzone.button": "Elegir archivos",
-      "admin.upload.button": "Subir archivos",
-      "admin.publish.label": "Publicar de inmediato",
-      "admin.message.selectImage":
-        "Selecciona al menos un archivo multimedia para subir.",
-      "admin.message.uploading": "Subiendo tus archivos...",
-      "admin.message.uploadSuccess":
-        "¡Listo! Tus archivos ya están en la galería.",
-      "admin.message.duplicates": "Estos archivos ya estaban en la lista.",
-      "admin.message.skipped": "Solo se permiten archivos de foto o video.",
-      "admin.message.filesAdded.one": "Se añadió {{count}} archivo a la lista.",
-      "admin.message.filesAdded.other":
-        "Se añadieron {{count}} archivos a la lista.",
-      "gallery.latest.videoTag": "Video",
-      "admin.manager.heading": "Administrar la galería",
-      "admin.manager.filter.all": "Todos los elementos",
-      "admin.manager.filter.photos": "Fotos",
-      "admin.manager.filter.videos": "Videos",
-      "admin.manager.filter.unpublished": "Borradores",
-      "admin.manager.empty": "Aún no hay archivos subidos.",
-      "admin.manager.tag.draft": "Borrador",
-      "admin.manager.publish": "Publicar",
-      "admin.manager.unpublish": "Marcar como borrador",
-      "admin.manager.view": "Abrir",
-      "admin.manager.delete": "Eliminar",
-      "admin.manager.errorLoad":
-        "No se pudieron cargar los archivos. Vuelve a intentarlo.",
-      "admin.manager.errorUpdate":
-        "No se pudo actualizar el estado de publicación.",
-      "admin.manager.errorDelete":
-        "No se pudo eliminar el archivo. Inténtalo nuevamente.",
-      "admin.manager.confirmDelete":
-        "¿Eliminar este archivo? Esta acción no se puede deshacer.",
-      "admin.manager.deleteSuccess": "Archivo eliminado.",
-      "admin.manager.publishSuccess": "Archivo publicado.",
-      "admin.manager.unpublishSuccess": "Archivo marcado como borrador.",
 
-      "admin.heading": "Sube tus fotos",
-      "admin.subheading":
-        "Inicia sesión con tu número para compartir nuevos proyectos.",
-      "admin.phone.label": "Número de teléfono",
-      "admin.phone.placeholder": "+1 815 555 1234",
-      "admin.phone.send": "Enviar código",
-      "admin.code.label": "Código de verificación",
-      "admin.code.placeholder": "123456",
-      "admin.code.verify": "Verificar e ingresar",
-      "admin.upload.heading": "Subir fotografías",
-      "admin.logout": "Cerrar sesión",
-      "admin.upload.instructions":
-        "Arrastra y suelta tus fotos o videos, o selecciónalos desde tu dispositivo.",
-      "admin.dropzone.prompt": "Suelta tus archivos aquí o",
-      "admin.dropzone.button": "Elegir fotos",
-      "admin.file.empty": "No hay archivos seleccionados todavía.",
-      "admin.file.remove": "Quitar",
-      "admin.upload.button": "Subir archivos",
-      "admin.message.invalidPhone":
-        "Introduce un número válido. Ejemplo: 8155551234 o +18155551234.",
-      "admin.message.sendingCode": "Enviando código por SMS...",
-      "admin.message.codeSent":
-        "Código enviado. Revisa tu teléfono e ingrésalo abajo.",
-      "admin.message.smsError":
-        "No pudimos enviar el SMS. Verifica el número o inténtalo más tarde.",
-      "admin.message.requestCodeFirst":
-        "Solicita un nuevo código antes de confirmar.",
-      "admin.message.enterCode":
-        "Ingresa el código de 6 dígitos recibido por SMS.",
-      "admin.message.verifying": "Verificando código...",
-      "admin.message.loginSuccess": "Sesión iniciada. ¡Listo para subir fotos!",
-      "admin.message.invalidCode":
-        "Código incorrecto o vencido. Solicita uno nuevo.",
-      "admin.message.notAllowed":
-        "Este número no tiene permiso para subir fotos.",
-      "admin.message.selectImage": "Selecciona al menos un archivo multimedia.",
-      "admin.message.uploading": "Subiendo tus archivos...",
-      "admin.message.uploadFailedList":
-        "No pudimos subir estas imágenes: {{list}}.",
-      "admin.message.uploadFailedGeneric":
-        "Ocurrió un problema con algunas imágenes. Intenta de nuevo.",
-      "admin.message.uploadSuccess":
-        "¡Listo! Tus archivos ya están en la galería.",
-      "admin.message.noUploads": "No se subió ninguna imagen.",
-      "admin.message.duplicates": "Estos archivos ya estaban en la lista.",
-      "admin.message.skipped": "Solo se permiten archivos de foto o video.",
-      "admin.message.filesAdded.one": "Se añadió {{count}} archivo a la lista.",
-      "admin.message.filesAdded.other":
-        "Se añadieron {{count}} archivos a la lista.",
       "nav.services": "Servicios",
       "nav.work": "Nuestro Trabajo",
       "nav.videos": "Videos",
@@ -691,18 +509,7 @@
       "nav.home": "Inicio",
       "nav.gallery": "Nuestro trabajo",
 
-      "hero.heading":
-        'Transforma tu<br><span class="text-green-400">Espacio Exterior</span>',
-      "hero.subheading":
-        "Servicios de jardinería y árboles en el Condado de DeKalb. Un equipo familiar para el cuidado de su propiedad.",
-      "hero.cta.instant": "Solicitar estimado gratis",
-      "hero.cta.call": "Llámanos ahora",
-      "hero.badge.insured": "Detalles del proyecto",
-      "hero.badge.licensed": "Equipo local",
-      "hero.badge.family": "Negocio familiar",
-      "hero.badge.bilingual": "Hablamos Español",
 
-      "instant.heading": "Inicia una sola solicitud de cotización",
       "instant.subtitle":
         "Ingrese unos datos para ver un rango inicial y envíe su solicitud en un solo paso. El precio final se confirma en el lugar.",
       "instant.trust.free": "Estimado gratis y sin compromiso",
@@ -712,23 +519,12 @@
       "instant.placeholder.name": "Nombre completo",
       "instant.placeholder.phone": "Su número de celular",
       "instant.title.phone": "Ingrese un teléfono válido",
-      "instant.optional.summary":
-        "Detalles opcionales (tamaño y horario preferido para recibir la llamada)",
-      "instant.proof.insured": "Equipo local del Condado de DeKalb",
-      "instant.proof.response": "Nuestro equipo confirma la disponibilidad",
-      "instant.proof.review": "Primero la solicitud; la cita se confirma por separado",
-      "instant.proof.bilingual": "Estimados en inglés o español",
       "instant.label.address": "Dirección de la propiedad",
       "instant.placeholder.address": "ej., 1234 Main St, DeKalb",
       "instant.label.isOwner":
         "Soy el propietario o un representante autorizado y estaré presente para el estimado.",
       "instant.label.serviceType": "Tipo de servicio",
       "instant.option.servicePlaceholder": "Seleccione un servicio...",
-      "instant.option.lawn": "Corte de césped (semanal)",
-      "instant.option.tree": "Servicio de árboles",
-      "instant.option.landscaping": "Diseño de jardines",
-      "instant.option.cleanup": "Limpieza de primavera/otoño",
-      "instant.option.snow": "Remoción de nieve",
       "instant.label.propertySize": "Tamaño de la propiedad",
       "instant.option.sizePlaceholder": "Seleccione el tamaño...",
       "instant.option.sizeSmall": "Pequeña (&lt; 5,000 pies²)",
@@ -756,8 +552,6 @@
         "No pudimos enviar su solicitud. Llame al (815) 501-1478 o inténtelo de nuevo.",
 
       "services.heading": "Servicios para su jardín",
-      "services.subheading":
-        "Atendemos el condado de DeKalb — estimados gratis en inglés o español",
       "services.lawn.title": "Cuidado del césped",
       "services.lawn.item1": "Corte y bordes semanales",
       "services.lawn.item2": "Programas de fertilización",
@@ -779,10 +573,6 @@
       "services.extra.leaf": "Recolección de hojas",
       "services.extra.gutter": "Limpieza de canaletas",
       "services.extra.pressure": "Lavado a presión",
-      "services.recent.eyebrow": "Fotos recientes del perfil",
-      "services.recent.heading": "Trabajo reciente de árboles y equipo",
-      "services.recent.copy":
-        "Nuevas fotos de proyectos del perfil verificado de Hernandez Landscape & Tree Service LLC.",
       "services.recent.cta": "Ver galería completa",
 
       "whyChoose.heading": "¿Por qué elegir a Hernandez?",
@@ -823,15 +613,12 @@
       "gallery.card2.subtitle": "Casa cerca de Cortland",
       "gallery.card3.title": "Limpieza de patio",
       "gallery.card3.subtitle": "Trabajo en el norte de Illinois",
-      "gallery.latestHeading": "Últimas fotos subidas",
       "gallery.placeholder":
         "Aquí aparecerán más fotos de proyectos cuando se agreguen.",
       "gallery.facebookCta": "Ver más en Facebook",
-      "gallery.item.front_yard": "Jardín delantero espectacular",
       "gallery.item.landscaper": "Trabajo en una jardinera",
       "gallery.item.modern_design": "Setos del jardín delantero",
       "gallery.item.tree_service": "Cuidado profesional de árboles",
-      "gallery.item.stone_work": "Adoquines hermosos",
       "gallery.item.lawn_care": "Céspedes impecables",
       "gallery.item.fire_pit": "Césped terminado y fogatero",
       "gallery.item.side_yard": "Acabado fresco del patio lateral",
@@ -839,7 +626,7 @@
       "gallery.item.brush_removal": "Montón de ramas",
       "gallery.item.woodpile_cleanup": "Leña y vegetación crecida",
       "gallery.item.backyard_finish": "Acabado del césped trasero",
-      "gallery.item.crew_equipment": "Equipo identificado de la cuadrilla",
+      "gallery.item.crew_equipment": "Camioneta y remolques rotulados",
       "gallery.item.canopy_work": "Trabajo en la copa del árbol",
       "gallery.item.removal_cleanup": "Troncos cortados en el sitio",
       "gallery.item.brush_clearing": "Limpieza de maleza y ramas",
@@ -893,15 +680,6 @@
         "Díganos en qué ciudad se encuentra y qué le gustaría cambiar. También puede enviarnos una foto de su jardín por mensaje de texto.",
       "gallery.cta.button": "Solicite una cotización gratis",
       "skip.gallery": "Saltar al contenido de la galería",
-      "gallery.loading": "Cargando galería...",
-      "gallery.error.configMissing":
-        "Falta el archivo assets/js/firebase-config.js. Añádelo para cargar las fotos.",
-      "gallery.error.firebase":
-        "No se pudo cargar Firebase. Revisa tu conexión.",
-      "gallery.error.generic":
-        "No pudimos cargar las fotos en este momento. Intenta nuevamente.",
-      "gallery.loadMore": "Cargar más fotos",
-      "gallery.loadingButton": "Cargando...",
 
       "testimonials.heading": "Reseñas de clientes",
       "testimonials.subheading":
@@ -919,6 +697,8 @@
       "testimonials.googleCount": "9 reseñas",
       "testimonials.googleDate": "Al 22 de diciembre de 2026",
       "testimonials.googleLink": "Leer reseñas en Google Maps",
+      "testimonials.googleWriteLead": "¿Ya trabajamos en su propiedad?",
+      "testimonials.googleWrite": "Escriba una reseña en Google",
       "testimonials.ctaEyebrow": "¿Listo para su cotización?",
       "testimonials.ctaText":
         "Elija el servicio que necesita y comparta los detalles de la propiedad. El equipo responde con el siguiente paso correcto, no con una respuesta genérica.",
@@ -947,7 +727,6 @@
       "serviceArea.policyNote":
         "Esto nos ayuda a mantener precios justos mientras cubrimos combustible y tiempo de traslado.",
 
-      "quote.heading": "¿Listo para transformar tu propiedad?",
       "quote.contactHeading": "Póngase en contacto",
       "quote.phoneLabel": "Llamar",
       "quote.emailLabel": "Correo electrónico",
@@ -967,7 +746,6 @@
       "services.request.tree": "Pedir cotización: servicio de árboles",
       "services.request.landscaping": "Pedir cotización: paisajismo",
       "services.snowRequest": "Consultar disponibilidad",
-      "services.snowRequest.label": "Consultar disponibilidad: retiro de nieve",
       "quote.group.project": "Su propiedad y proyecto",
       "quote.group.contact": "Cómo contactarle",
       "quote.projectHelper": "Describa el trabajo, dónde está y cómo acceder. Si agregó áreas del jardín, las notas son opcionales.",
@@ -1011,11 +789,9 @@
       "nav.skip": "Saltar al contenido principal",
       "nav.backToTop": "Volver arriba",
       "storm.notice": "Aviso de tormenta",
-      "hero.scrollCue": "Ver nuestros servicios",
       "alt.hero": "Dos integrantes del equipo de Hernandez al pie de un árbol de hoja perenne en un jardín arbolado",
       "alt.service.lawn": "Césped verde y recién cortado en un patio lateral después del servicio de Hernandez Landscape en el condado de DeKalb",
       "alt.service.tree": "Trabajador de Hernandez en un árbol junto a dos ramas cortadas",
-      "alt.service.landscaping": "Diseño de jardín con mantillo, plantas y muro de contención",
       "alt.before": "Antes del servicio de césped: crecido y desordenado",
       "alt.after": "Después del servicio de césped: limpio y bien cuidado",
       "alt.print.roofline": "Equipo de servicio de árboles trabajando cerca del techo de una casa en el condado de DeKalb",
@@ -1049,11 +825,7 @@
       "quote.error.project": "Cuéntenos un poco sobre el trabajo.",
       "quote.privacyNote":
         "Usamos sus datos únicamente para responder a esta solicitud.",
-      "quote.placeholder.name": "Su nombre",
-      "quote.placeholder.phone": "Número de teléfono",
       "quote.title.phone": "Ingrese un número de 10 dígitos (ej., 8155011478)",
-      "quote.placeholder.email": "Correo electrónico (opcional)",
-      "quote.placeholder.address": "Dirección de la propiedad (requerida)",
       "quote.verify":
         "Soy el propietario o un representante autorizado y estaré presente para el estimado.",
       "quote.time.placeholder": "Elija un horario",
@@ -1069,13 +841,8 @@
       "quote.select.gutter": "Limpieza de canaletas",
       "quote.select.pressure": "Lavado a presión",
       "quote.select.multiple": "Múltiples servicios",
-      "quote.placeholder.project": "Cuéntenos sobre su proyecto...",
       "quote.submit": "Enviar solicitud de cotización",
 
-      "footer.copy": "© 2026 Hernandez Landscape & Tree Service LLC",
-      "footer.license": "Hernandez Landscape & Tree Service LLC",
-      "footer.tagline":
-        "Servicios profesionales de jardinería en el condado de DeKalb",
       "footer.follow": "Síganos",
       "footer.about":
         "Transformamos espacios exteriores en el condado de DeKalb con trabajo profesional y valores familiares.",
@@ -1085,19 +852,15 @@
       "footer.rights": "Todos los derechos reservados.",
       "footer.insured": "Equipo local del Condado de DeKalb",
       "footer.authorization": "Estimados en inglés o español",
-      "header.license": "Servicio de jardinería y árboles en el Condado de DeKalb",
-      "footer.facebook": "Facebook",
-      "footer.maps": "Google Maps",
       "footer.privacy": "Política de privacidad",
       "footer.terms": "Términos de servicio",
 
       "modal.close": "Cerrar",
+      "modal.textPhotos": "Enviar fotos por mensaje",
       "modal.call": "Llame al (815) 501-1478",
 
       "alerts.instant.missing":
         "Seleccione un tipo de servicio, tamaño de propiedad e ingrese su código postal.",
-      "alerts.contact.invalid":
-        "Complete correctamente todos los campos obligatorios.",
       "alerts.contact.success":
         "Su solicitud de cotización fue enviada. Su cita aún no está confirmada; nuestro equipo se comunicará con usted para confirmar la disponibilidad y el horario.",
       "alerts.contact.error":
@@ -1123,7 +886,6 @@
       "skip.main": "Saltar al contenido principal",
 
       "gallery.recent.heading": "Proyectos Recientes",
-      "gallery.item.project": "Proyecto",
       "gallery.note.fire_pit_lawn_finish": "Fogatero de piedra con borde de grava clara, césped y jardineras oscuras.",
       "gallery.note.side_yard_lawn_finish": "Césped lateral, jardineras oscuras, arco de jardín y losas para caminar.",
       "gallery.note.brush_pile_removal": "Ramas cortadas y maleza reunidas junto a un patio con césped.",
@@ -1167,16 +929,8 @@
       "hero.cta": "Calcular precio aproximado",
       "hero.ctaQuote": "Solicite una cotización gratis",
       "hero.stormLink": "¿Daños por tormenta? Ayuda de emergencia",
-      "hero.call": "Llámanos ahora",
-      "hero.insured": "Detalles del proyecto",
-      "hero.insured.tip":
-        "Hable con nuestro equipo sobre el trabajo, el acceso a la propiedad y la limpieza antes de confirmar su proyecto.",
-      "hero.licensed": "Equipo local",
-      "hero.licensed.tip":
-        "Hernandez Landscape & Tree Service LLC atiende el Condado de DeKalb. Llame para hablar sobre su propiedad y el servicio que necesita.",
       "hero.family": "Negocio familiar",
       "hero.bilingual": "Se habla español",
-      "services.learnMore": "Más información",
       "pricing.heading": "Cotizaciones de paisajismo a su medida",
       "pricing.copy":
         "Cada jardín, proyecto y temporada es diferente. Preparamos un estimado según su propiedad y sus objetivos para que pague solo por lo que necesita.",

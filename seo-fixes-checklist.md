@@ -38,5 +38,5 @@ This checklist prioritizes technical and content fixes based on their potential 
   - *Impact*: Builds local entity trust with Google, crucial for Map Pack rankings.
 
 - [ ] **Review Generation Strategy**:
-  - Implement a system to request reviews from satisfied customers, as the GBP currently lacks reviews.
+  - The profile had 9 Google reviews averaging 3.2 on December 22, 2026. The site and the QR card now link straight to the review form. Ask every past customer, happy or not, and offer nothing in return.
   - *Impact*: Reviews are a primary ranking factor for the Local Pack and heavily influence conversion rates.

@@ -23,7 +23,8 @@ The deploy workflow's `build` job runs on `ubuntu-24.04`, not `ubuntu-latest`:
 `ubuntu-latest` moved to Ubuntu 26.04, where Playwright 1.59.1 cannot install
 chromium, so the test gate failed before running and blocked a deploy (PR #62).
 To return to `ubuntu-latest`, upgrade `@playwright/test` first and confirm the
-suite passes. There are no PR checks; tests only run after a merge to `main`.
+suite passes. Since December 25, 2026, `.github/workflows/checks.yml` runs the same
+build, checks and Chromium tests on every pull request to `main` and publishes nothing.
 
 ## schema.jsonld (root) — manually-synced reference copy
 
@@ -69,9 +70,12 @@ unexpectedly, check `Get-MpThreatDetection` and restore with
    posters, and videos in place; do not re-add raw originals to generated
    surfaces unless they are optimized first.
 4. **Keep private offers off the public site.** The plan page was retired on December 12, 2026. Keep client-specific terms, payment links and proposal screenshots in private records. The two existing payment returns offer generic help, do not load analytics and must stay out of the sitemap and caches. The publish script checks for private checkout URLs and retired files.
-5. **Remove stale artifacts (each needs one check first)** — Firebase env injection
-   in `deploy.yml` (confirm the Firebase project is dead), placeholder Google-review
-   URL in the QR/card flow (needs the real review link from the owner).
+5. **Remove stale artifacts (each needs one check first)** — ~~Firebase env injection
+   in `deploy.yml`~~ already gone from the workflow; the last Firebase, photo-upload
+   and admin strings left `assets/js/i18n.js` on December 25, 2026. Whether the old
+   Firebase project itself is still active is for the owner to confirm.
+   ~~Placeholder Google-review URL in the QR/card flow~~ replaced the same day with
+   the real link from the Google Business Profile.
    ~~`_redirects`~~ removed 2026-06-10 after DNS check: apex + www both resolve to
    GitHub Pages (185.199.x.x / razonin4k.github.io); no Netlify deploy exists.
    ~~`old_index.html`, `proposal.html`, `estimate.html`, `invoice.html`~~ removed
@@ -95,11 +99,19 @@ unexpectedly, check `Get-MpThreatDetection` and restore with
    via `assets/js/motion.js`, with readable content if JavaScript is unavailable.
    Release verification belongs to the matching GitHub Pages deployment; this
    checklist alone does not establish production status. Hours kept as site/schema. Still open: citation
-   claiming; field CWV after deploy; owner GBP hours confirmation; owner
-   review URL for card.html.
+   claiming; field CWV after deploy; owner GBP hours confirmation.
 8. **December 22, 2026 content review** — Spanish privacy and terms pages added
    (`es/privacy.html`, `es/terms.html`; edit them together with the English
    pages). Umami is off in `assets/js/analytics.js` because its tracker stopped
    answering. The price check no longer sends "morning" when nobody picked a
    callback time. The homepage map now names DeKalb and Sycamore as the primary
    areas, matching the FAQ, the service policy and the quote form.
+9. **December 25, 2026 round** — Google review link on `card.html` and both
+   homepages. Invite every customer the same way: no reward, and no question about
+   whether they were happy first, because Google bars both. `card.html` opens in
+   Spanish on a phone set to Spanish and no longer downloads its hero photo twice.
+   A sent quote request offers to text photos of the job. Text taps, review taps and
+   accepted storm requests now reach the `dataLayer` (see `lead-alerts.md`). Footers
+   carry no year, so nothing goes stale each January. 121 translations that no page
+   used were removed, including old "licensed" and "insured" wording: add such a
+   claim only with proof from the owner.

@@ -161,6 +161,14 @@
       });
   }
 
+  // Counted only when a request was really accepted, never for a trapped bot.
+  function requestAccepted() {
+    if (typeof window.hlsTrack === "function") {
+      window.hlsTrack("lead_submit_success", { source: "emergency_form" });
+    }
+    showSuccess();
+  }
+
   function buildPayload() {
     var locationRaw = (form.querySelector('input[name="location"]') || {}).value || "";
     locationRaw = locationRaw.trim();
@@ -248,7 +256,7 @@
         })
         .then(function (data) {
           if (data.success === true) {
-            showSuccess();
+            requestAccepted();
           } else {
             restoreButton();
             showError();
@@ -268,7 +276,7 @@
       })
         .then(function (res) {
           if (res.ok) {
-            showSuccess();
+            requestAccepted();
           } else {
             // Endpoint rejected or down — don't lose an emergency lead.
             return web3formsFallback();

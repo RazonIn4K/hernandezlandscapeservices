@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
 
 const googleMapsUrl =
@@ -25,6 +26,8 @@ test.describe('QR contact page', () => {
     await expect(page.locator('a[href="tel:18155011478"]').first()).toBeVisible();
     await expect(page.locator(`a[href="${googleMapsUrl}"]`)).toBeVisible();
     await expect(page.locator(`a[href="${facebookUrl}"]`)).toBeVisible();
+    await expect(page.locator('#reviewLink')).toBeVisible();
+    await expect(page.locator('#reviewLink')).toHaveAttribute('href', 'https://g.page/r/CZSpFG59UF5nEAE/review');
     await expect(page.locator('a[href="/#quote"]').first()).toBeVisible();
   });
 
@@ -59,6 +62,37 @@ test.describe('QR contact page', () => {
     await expect(page).toHaveURL(/\/es\/#quote$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.locator('[data-i18n-key="quote.formHeading"]')).toHaveText('Solicite una cotización gratis');
+  });
+
+  test.describe('on a phone set to Spanish', () => {
+    test.use({ locale: 'es-MX' });
+
+    test('opens in Spanish, and a choice of English is kept', async ({ page }) => {
+      await page.goto('/card.html', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+      await expect(page.locator('#reviewLink strong')).toHaveText('Escribir una reseña en Google');
+      await page.locator('#languageToggle').click();
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    });
+
+    test('ignores the English that the old page saved without asking', async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem('hernandez-card-language', 'en'));
+      await page.goto('/card.html', { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    });
+  });
+
+  test('downloads the hero photo once', async ({ page }) => {
+    const photos: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('facebook-2026-fire-pit-lawn-finish')) photos.push(new URL(request.url()).pathname);
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/card.html', { waitUntil: 'load' });
+    expect(new Set(photos).size).toBe(1);
+    expect(photos[0]).toMatch(/\.webp$/);
   });
 
   test.describe('without JavaScript', () => {
@@ -126,6 +160,9 @@ test.describe('QR contact page', () => {
     const download = await downloadPromise;
 
     expect(download.suggestedFilename()).toBe('Hernandez-Landscape.vcf');
+    const vcard = await readFile(await download.path(), 'utf8');
+    expect(vcard).toContain('+18155011478');
+    expect(vcard).toContain('hernandezlandscapetreeservices@gmail.com');
     await expect(page.locator('#toast')).toContainText('Contact card downloaded.');
   });
 
