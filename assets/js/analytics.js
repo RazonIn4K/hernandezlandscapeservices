@@ -33,7 +33,8 @@
     sms_click: 1,
     estimate_click: 1,
     quote_form_completion: 1,
-    lead_submit_success: 1
+    lead_submit_success: 1,
+    review_click: 1
   };
   var ALLOWED_PARAMS = { link_url: 1, source: 1 };
   var own = function (object, key) { return Object.prototype.hasOwnProperty.call(object, key); };
@@ -190,8 +191,8 @@
     document.head.appendChild(umamiScript);
   }
 
-  // Auto-instrument the two highest-intent clicks: tap-to-call and the
-  // "Get Free Quote" CTAs that jump to the estimate form.
+  // Auto-instrument the clicks that lead to work or a review: tap-to-call, tap-to-text,
+  // the "Get Free Quote" CTAs that jump to the estimate form, and the Google review link.
   document.addEventListener(
     "click",
     function (event) {
@@ -201,8 +202,13 @@
       var href = link.getAttribute("href") || "";
       if (href.indexOf("tel:") === 0) {
         track("call_click", { link_url: href });
+      } else if (href.indexOf("sms:") === 0) {
+        // The mobile bar reports its own text taps (mobile-call-cta.js).
+        if (!link.hasAttribute("data-mobile-call-cta-text")) track("sms_click", { link_url: href });
       } else if (href.indexOf("#quote") !== -1) {
         track("quote_cta_click", { link_url: href });
+      } else if (href.indexOf("https://g.page/r/") === 0) {
+        track("review_click", { link_url: href });
       }
     },
     true

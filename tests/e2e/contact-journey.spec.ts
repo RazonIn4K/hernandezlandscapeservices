@@ -18,9 +18,9 @@ async function fillRequest(page: Page) {
   await page.locator('#formLoadedAt').evaluate((input) => { (input as HTMLInputElement).value = String(Date.now() - 60000); });
 }
 
-for (const [lang, path, callLabel, textLabel] of [
-  ['en', '/', 'Call (815) 501-1478', 'Send a Text'],
-  ['es', '/es/', 'Llame al (815) 501-1478', 'Enviar un mensaje de texto'],
+for (const [lang, path, callLabel, textLabel, photosLabel] of [
+  ['en', '/', 'Call (815) 501-1478', 'Send a Text', 'Text photos of the job'],
+  ['es', '/es/', 'Llame al (815) 501-1478', 'Enviar un mensaje de texto', 'Enviar fotos por mensaje'],
 ] as const) {
   test(`${lang}: a failed request offers Call and Text, for the form and the price-check send`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -59,21 +59,32 @@ for (const [lang, path, callLabel, textLabel] of [
     await expect(text).toBeVisible();
   });
 
-  test(`${lang}: a successful request shows no failure actions`, async ({ page }) => {
+  test(`${lang}: a successful request offers only to text photos, and a later failure restores Send a Text`, async ({ page }) => {
     await page.route('**/api.web3forms.com/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }));
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     await fillRequest(page);
     await page.click('#contactForm button[type="submit"]');
     await expect(page.locator('#modalMessage')).toBeVisible();
     await expect(page.locator('#modalCallAction')).toBeHidden();
-    await expect(page.locator('#modalTextAction')).toBeHidden();
+    const text = page.locator('#modalTextAction');
+    await expect(text).toBeVisible();
+    await expect(text).toHaveText(photosLabel);
+    await expect(text).toHaveAttribute('href', PHONE_SMS);
+    expect((await text.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const close = page.locator('#customModal button');
     await page.keyboard.press('Shift+Tab');
     await expect(close).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(text).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(close).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(close).toBeFocused();
+    await close.click();
+
+    await page.route('**/api.web3forms.com/**', (route) => route.abort('internetdisconnected'));
+    await fillRequest(page);
+    await page.click('#contactForm button[type="submit"]');
+    await expect(page.locator('#modalCallAction')).toBeVisible();
+    await expect(text).toHaveText(textLabel);
   });
 }
 
@@ -185,5 +196,38 @@ for (const javaScriptEnabled of [true, false]) {
         }
       }
     });
+  });
+}
+
+test('text taps and review taps are counted once each', async ({ page }) => {
+  type Entry = { event?: string; link_url?: string };
+  const events = () => page.evaluate(() => ((window as unknown as { dataLayer?: Entry[] }).dataLayer ?? [])
+    .filter((entry) => entry.event === 'sms_click' || entry.event === 'review_click')
+    .map((entry) => `${entry.event} ${entry.link_url}`));
+  // Unsent events normally carry over to the next page; start each page clean.
+  await page.addInitScript(() => sessionStorage.clear());
+  for (const path of ['/', '/es/', '/card.html']) {
+    await page.goto(path, { waitUntil: 'load' });
+    await page.evaluate(() => {
+      document.addEventListener('click', (event) => event.preventDefault());
+      document.querySelector<HTMLAnchorElement>('main a[href^="sms:"]')!.click();
+      document.querySelector<HTMLAnchorElement>('a[href^="https://g.page/r/"]')!.click();
+    });
+    const counted = await events();
+    expect(counted.filter((entry) => entry.startsWith('sms_click sms:')), path).toHaveLength(1);
+    expect(counted.filter((entry) => entry.startsWith('review_click https://g.page/r/')), path).toHaveLength(1);
+  }
+});
+
+for (const [path, lead, label] of [
+  ['/', 'Have we worked at your property?', 'Write a Google review'],
+  ['/es/', '¿Ya trabajamos en su propiedad?', 'Escriba una reseña en Google'],
+] as const) {
+  test(`${path} invites every past customer to review, with no reward or rating question`, async ({ page }) => {
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    const link = page.locator('#testimonials a[href="https://g.page/r/CZSpFG59UF5nEAE/review"]');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveText(label);
+    await expect(page.locator('[data-i18n-key="testimonials.googleWriteLead"]')).toHaveText(lead);
   });
 }

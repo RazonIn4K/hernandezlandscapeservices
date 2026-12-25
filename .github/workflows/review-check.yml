@@ -6,6 +6,22 @@ on:
 permissions:
   contents: read
 jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run publish:prepare
+      - run: node .github/review-shots.mjs
+      - name: Save screenshots on a scratch branch
+        run: |
+          cd shots && git init -q -b shots && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm shots
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots:ci/december-review-shots
   safari-on-mac:
     runs-on: macos-latest
     strategy:

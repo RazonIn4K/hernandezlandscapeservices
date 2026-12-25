@@ -32,7 +32,7 @@
     toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
   };
 
-  const setLanguage = (language) => {
+  const applyLanguage = (language) => {
     currentLanguage = language;
     document.documentElement.lang = language;
     languageToggle.setAttribute('aria-pressed', String(language === 'es'));
@@ -43,7 +43,10 @@
     for (const link of document.querySelectorAll(`[data-href-${language}]`)) {
       link.setAttribute('href', link.getAttribute(`data-href-${language}`));
     }
+  };
 
+  const setLanguage = (language) => {
+    applyLanguage(language);
     try {
       window.localStorage.setItem('hernandez-card-language', language);
     } catch {
@@ -58,6 +61,7 @@
       'FN:Hernandez Landscape & Tree Service LLC',
       'ORG:Hernandez Landscape & Tree Service LLC',
       'TEL;TYPE=CELL,VOICE:+18155011478',
+      'EMAIL;TYPE=WORK:hernandezlandscapetreeservices@gmail.com',
       'URL:https://hernandezlandscapeservices.com/',
       'ADR;TYPE=WORK:;;1029 Lewis St;DeKalb;IL;60115;USA',
       'NOTE:Tree service, lawn care, landscaping, and seasonal cleanup. English and Spanish.',
@@ -132,11 +136,13 @@
     shareButton.focus();
   });
 
-  let storedLanguage = 'en';
+  // A first scan opens in the phone's language. A choice made here wins after that.
+  const phoneLanguage = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  let storedLanguage = null;
   try {
-    storedLanguage = window.localStorage.getItem('hernandez-card-language') || 'en';
+    storedLanguage = window.localStorage.getItem('hernandez-card-language');
   } catch {
-    storedLanguage = 'en';
+    // Language persistence is optional when storage is unavailable.
   }
-  setLanguage(storedLanguage === 'es' ? 'es' : 'en');
+  applyLanguage(storedLanguage === 'es' || storedLanguage === 'en' ? storedLanguage : phoneLanguage);
 })();
