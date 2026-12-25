@@ -1,0 +1,68 @@
+{
+ "phone-en-card": {
+  "lang": "en",
+  "photos": [
+   "facebook-2026-fire-pit-lawn-finish-480.webp",
+   "web_Logo_New_256.png",
+   "google-profile-2024-mulch-bed-edging-480.webp",
+   "google-profile-2026-tree-climber-canopy-480.webp",
+   "google-profile-2026-branded-truck-trailers-480.webp"
+  ],
+  "overflow": 0
+ },
+ "phone-es-card": {
+  "lang": "es",
+  "photos": [
+   "facebook-2026-fire-pit-lawn-finish-480.webp",
+   "web_Logo_New_256.png",
+   "google-profile-2024-mulch-bed-edging-480.webp",
+   "google-profile-2026-tree-climber-canopy-480.webp",
+   "google-profile-2026-branded-truck-trailers-480.webp"
+  ],
+  "overflow": 0
+ },
+ "tablet-en-card": {
+  "lang": "en",
+  "photos": [
+   "facebook-2026-fire-pit-lawn-finish-800.webp",
+   "web_Logo_New_256.png",
+   "google-profile-2024-mulch-bed-edging-480.webp",
+   "google-profile-2026-tree-climber-canopy-480.webp",
+   "google-profile-2026-branded-truck-trailers-480.webp"
+  ],
+  "overflow": 0
+ },
+ "tablet-es-card": {
+  "lang": "es",
+  "photos": [
+   "facebook-2026-fire-pit-lawn-finish-800.webp",
+   "web_Logo_New_256.png",
+   "google-profile-2024-mulch-bed-edging-480.webp",
+   "google-profile-2026-tree-climber-canopy-480.webp",
+   "google-profile-2026-branded-truck-trailers-480.webp"
+  ],
+  "overflow": 0
+ },
+ "desktop-en-card": {
+  "lang": "en",
+  "photos": [
+   "facebook-2026-fire-pit-lawn-finish-800.webp",
+   "web_Logo_New_256.png",
+   "google-profile-2024-mulch-bed-edging-800.webp",
+   "google-profile-2026-tree-climber-canopy-800.webp",
+   "google-profile-2026-branded-truck-trailers-800.webp"
+  ],
+  "overflow": 0
+ },
+ "desktop-es-card": {
+  "lang": "es",
+  "photos": [
+   "facebook-2026-fire-pit-lawn-finish-800.webp",
+   "web_Logo_New_256.png",
+   "google-profile-2024-mulch-bed-edging-800.webp",
+   "google-profile-2026-tree-climber-canopy-800.webp",
+   "google-profile-2026-branded-truck-trailers-800.webp"
+  ],
+  "overflow": 0
+ }
+}
