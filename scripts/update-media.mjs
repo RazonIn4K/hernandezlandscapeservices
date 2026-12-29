@@ -74,7 +74,7 @@ const srcsetFor = (item) =>
   Array.isArray(item.variants) && item.variants.length
     ? item.variants.map((w) => `/${variantPath(item.src, w)} ${w}w`).join(', ')
     : '';
-const GALLERY_SIZES = '(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 571px) 44vw, 89vw';
+const GALLERY_SIZES = '(min-width: 1440px) 301px, (min-width: 1131px) 22vw, (min-width: 851px) 29vw, (min-width: 375px) 44vw, 89vw';
 
 const errors = [];
 const warnings = [];

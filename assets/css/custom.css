@@ -74,7 +74,13 @@ html:has(#quote:target, #quoteFormCard:target, #instant-quote:target, #quote:foc
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  /* Above late-injected mobile contact and other fixed controls. */
+  z-index: 2500;
+  overscroll-behavior: contain;
+}
+/* Inert prevents activation, not painting. Show only the dialog actions. */
+#customModal:not(.hidden) ~ .mobile-call-cta {
+  display: none;
 }
 .modal-content {
   background-color: white;
@@ -83,8 +89,17 @@ html:has(#quote:target, #quoteFormCard:target, #instant-quote:target, #quote:foc
   text-align: center;
   max-width: 90%;
   width: 400px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
   position: relative;
+}
+
+@media (max-height: 400px) {
+  .modal-content { padding: 1rem; }
 }
 
 /* Back to Top Button */
