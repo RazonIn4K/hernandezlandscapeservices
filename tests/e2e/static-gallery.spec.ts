@@ -616,8 +616,20 @@ test.describe('Static Gallery Functionality', () => {
         );
         expect(galleryOverflow, `Gallery overflow at ${viewport.name}`).toBeLessThanOrEqual(1);
 
-        const gallerySpread = await getCardHeightSpread(page, '.gallery-item');
-        expect(gallerySpread, `Gallery card height spread at ${viewport.name}`).toBeLessThanOrEqual(1);
+        // Let each row fit its own longest caption rather than giving every
+        // photo the height of the longest caption in the entire gallery.
+        const rowSpreads = await page.locator('.gallery-item').evaluateAll(cards => {
+          const rows = new Map<number, number[]>();
+          for (const card of cards) {
+            const { top, height } = card.getBoundingClientRect();
+            const key = Math.round(top);
+            rows.set(key, [...(rows.get(key) || []), height]);
+          }
+          return [...rows.values()].map(heights => Math.max(...heights) - Math.min(...heights));
+        });
+        expect(Math.max(...rowSpreads), `Gallery row card height spread at ${viewport.name}`).toBeLessThanOrEqual(1);
+        expect(await page.locator('.gallery-caption').evaluateAll(captions =>
+          captions.every(caption => caption.scrollHeight <= caption.clientHeight + 1))).toBe(true);
       } else {
         await page.waitForSelector('#gallery .filmstrip-track .print');
         const fallbackSpread = await getCardHeightSpread(page, '#gallery .filmstrip-track .print');
