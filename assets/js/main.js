@@ -1,6 +1,16 @@
 const modal = document.getElementById("customModal");
 const modalContent = modal ? modal.querySelector(".modal-content") : null;
 let lastFocusedElement = null;
+const modalBackground = new Set();
+const resultQueue = [];
+let waitingOnNativeDialog = null;
+
+function canRestoreFocus(element) {
+  return element instanceof HTMLElement && element.isConnected &&
+    element !== document.body && element !== document.documentElement &&
+    !element.matches(":disabled") && !element.closest("[inert]") &&
+    element.getClientRects().length > 0;
+}
 
 function addLeadResponseInstructions(formData) {
   const email = String(formData.get("email") || "").trim();
@@ -15,12 +25,41 @@ function addLeadResponseInstructions(formData) {
   formData.set("response_instructions", "NO CUSTOMER EMAIL: Call or text the phone listed below. Replying to this notification will NOT reach the customer. / SIN CORREO DEL CLIENTE: Llame o envie un mensaje al telefono indicado. Responder a esta notificacion NO contacta al cliente.");
 }
 
-function showModal(message, { showCall = false, offerPhotos = false } = {}) {
+function showModal(message, options = {}) {
   if (!modal || !modalContent) {
     console.warn("Modal elements unavailable.");
     return;
   }
-  lastFocusedElement = document.activeElement;
+  resultQueue.push({ message, options });
+  presentNextResult();
+}
+
+function presentNextResult() {
+  if (!resultQueue.length || !modal.classList.contains("hidden")) return;
+
+  // A native modal lives in the browser's top layer. A result beneath it
+  // would be inaccessible, and marking the native dialog inert would strand
+  // the visitor. Finish their current interaction first, then show the result.
+  const nativeDialog = document.querySelector("dialog[open]");
+  if (nativeDialog) {
+    if (waitingOnNativeDialog !== nativeDialog) {
+      waitingOnNativeDialog = nativeDialog;
+      nativeDialog.addEventListener("close", () => {
+        waitingOnNativeDialog = null;
+        presentNextResult();
+      }, { once: true });
+    }
+    return;
+  }
+
+  const { message, options: { showCall = false, offerPhotos = false, returnFocus = null } } = resultQueue.shift();
+  // A submit button is disabled during the request, which can move focus to
+  // body. Remember the actual submitter in that case; if the visitor moved
+  // focus while waiting, restore their newer location instead.
+  if (modal.classList.contains("hidden")) {
+    const active = document.activeElement;
+    lastFocusedElement = canRestoreFocus(active) ? active : returnFocus;
+  }
   document.getElementById("modalMessage").textContent = message;
   // Round 4 J1: a failed request always offers both ways to reach the crew.
   ["modalCallAction", "modalTextAction"].forEach((id) => {
@@ -41,17 +80,33 @@ function showModal(message, { showCall = false, offerPhotos = false } = {}) {
   modal.style.display = "flex";
   modalContent.setAttribute("tabindex", "-1");
   modalContent.focus();
+  // aria-modal tells assistive technology about the dialog; inert also makes
+  // the underlying page unavailable to pointer and programmatic focus.
+  for (const element of document.body.children) {
+    if (element instanceof HTMLElement && element !== modal && !element.inert) {
+      element.inert = true;
+      modalBackground.add(element);
+    }
+  }
 }
 
 function hideModal() {
-  if (!modal || !modalContent) {
+  if (!modal || !modalContent || modal.classList.contains("hidden")) {
     return;
   }
   modal.classList.add("hidden");
   modal.style.display = "none";
-  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-    lastFocusedElement.focus();
-  }
+  // Restore only the background nodes we changed, not nodes already inert.
+  for (const element of modalBackground) element.inert = false;
+  modalBackground.clear();
+  const target = canRestoreFocus(lastFocusedElement)
+    ? lastFocusedElement
+    : document.getElementById("quoteFormCard");
+  (canRestoreFocus(target) ? target : document.getElementById("main-content"))?.focus();
+  lastFocusedElement = null;
+  // Keep separately completed requests ordered instead of overwriting an
+  // outcome that the visitor has not yet read.
+  presentNextResult();
 }
 
 if (modalContent) {
@@ -704,6 +759,7 @@ async function sendInstantEstimateRequest() {
   const instantBestTime = document.getElementById("instantBestTime");
   const isOwner = document.getElementById("isOwner");
   const sendBtn = document.getElementById("sendInstantRequestBtn");
+  if (sendBtn?.disabled) return;
 
   const missingCore = [
     !service?.value && service,
@@ -788,7 +844,7 @@ async function sendInstantEstimateRequest() {
         "alerts.instant.sendSuccess",
         "Thank you! Your estimate request was sent. Your appointment is not confirmed. Please wait for us to contact you.",
       ),
-      { offerPhotos: true },
+      { offerPhotos: true, returnFocus: sendBtn },
     );
     if (typeof window.hlsTrack === "function") {
       window.hlsTrack("quote_form_completion", { source: "instant_quote" });
@@ -800,7 +856,7 @@ async function sendInstantEstimateRequest() {
         "alerts.instant.sendError",
         "We could not send your request. Please call (815) 501-1478 or try again.",
       ),
-      { showCall: true },
+      { showCall: true, returnFocus: sendBtn },
     );
   } finally {
     window.clearTimeout(timeoutId);
@@ -1112,11 +1168,13 @@ if (contactForm) {
   contactForm.addEventListener("submit", async function (e) {
     e.preventDefault();
 
+    const button = this.querySelector('button[type="submit"]');
+    if (button?.disabled || this.getAttribute("aria-busy") === "true") return;
     if (!validateContactForm()) {
       return;
     }
 
-    const button = this.querySelector('button[type="submit"]');
+    const returnFocus = e.submitter || button;
     const originalText = button ? button.textContent : "";
     if (button) {
       button.disabled = true;
@@ -1141,7 +1199,7 @@ if (contactForm) {
           "alerts.contact.success",
           "Your estimate request was sent. Your appointment is not yet confirmed; our team will contact you about availability and timing.",
         ),
-        { offerPhotos: true },
+        { offerPhotos: true, returnFocus },
       );
       this.reset();
       if (formLoadedAt) {
@@ -1184,7 +1242,7 @@ if (contactForm) {
             "alerts.contact.success",
             "Your estimate request was sent. Your appointment is not yet confirmed; our team will contact you about availability and timing.",
           ),
-          { offerPhotos: true },
+          { offerPhotos: true, returnFocus },
         );
         this.reset();
         if (formLoadedAt) {
@@ -1196,7 +1254,7 @@ if (contactForm) {
             "alerts.contact.error",
             "There was an error sending your request. Please call us at 815-501-1478.",
           ),
-          { showCall: true },
+          { showCall: true, returnFocus },
         );
       }
     } catch (error) {
@@ -1209,7 +1267,7 @@ if (contactForm) {
           "alerts.contact.error",
           "There was an error sending your request. Please call us at 815-501-1478.",
         ),
-        { showCall: true },
+        { showCall: true, returnFocus },
       );
     } finally {
       window.clearTimeout(timeoutId);
