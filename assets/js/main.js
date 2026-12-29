@@ -917,7 +917,6 @@ if (contactForm) {
     contactEmail: ["quote.error.email", "Please check the email address, or leave it blank."],
     contactAddress: ["quote.error.address", "Please enter the property address."],
     ownerVerify: ["quote.error.verify", "Please confirm you are the owner or an authorized agent."],
-    bestTime: ["quote.error.bestTime", "Please choose a callback time."],
     contactService: ["quote.error.service", "Please choose a service."],
     projectDetails: ["quote.error.project", "Please tell us a little about the job."],
   };

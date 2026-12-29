@@ -431,15 +431,14 @@ test.describe('Static Gallery Functionality', () => {
     }
   });
 
-  test('testimonials section shows a sourced public review', async ({ page }) => {
-    const testimonials = page.locator('#testimonials');
-
-    await expect(testimonials).toContainText('Robert Tolito');
-    await expect(testimonials.locator('a[href*="beautifullandscapes.net"]')).toHaveCount(1);
-    await expect(testimonials.locator('a[href*="beautifullandscapes.net"]')).toHaveAttribute(
-      'rel',
-      'noopener noreferrer',
-    );
+  // The directory page lists other landscapers, so its name stays and the link does not.
+  test('the public review names its source without sending visitors to the directory', async ({ page }) => {
+    for (const path of ['/', '/es/', '/card.html']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('body')).toContainText('Robert Tolito');
+      await expect(page.locator('body')).toContainText('Beautiful Landscapes');
+      await expect(page.locator('a[href*="beautifullandscapes.net"]')).toHaveCount(0);
+    }
   });
 
   test('mobile call CTA is available across key public pages', async ({ page }) => {
