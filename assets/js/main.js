@@ -80,6 +80,8 @@ function presentNextResult() {
   modal.style.display = "flex";
   modalContent.setAttribute("tabindex", "-1");
   modalContent.focus();
+  // A previous result may have been read to the bottom on a short screen.
+  modalContent.scrollTop = 0;
   // aria-modal tells assistive technology about the dialog; inert also makes
   // the underlying page unavailable to pointer and programmatic focus.
   for (const element of document.body.children) {
