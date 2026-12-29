@@ -59,6 +59,111 @@ for (const [lang, path, callLabel, textLabel, photosLabel] of [
     await expect(text).toBeVisible();
   });
 
+  test(`${lang}: result dialog isolates the page and restores focus to both send buttons`, async ({ page }) => {
+    // Intercept every external request; the two outcomes use fictional form data.
+    await page.route('https://**/*', (route) => route.abort());
+    let requestCount = 0;
+    let releaseResponse: (() => void) | undefined;
+    await page.route('**/api.web3forms.com/**', async (route) => {
+      const success = ++requestCount === 1;
+      await new Promise<void>((resolve) => { releaseResponse = resolve; });
+      await route.fulfill({
+        status: success ? 200 : 500,
+        contentType: 'application/json',
+        body: JSON.stringify({ success }),
+      });
+    });
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await fillRequest(page);
+    const dialog = page.getByRole('alertdialog');
+    const contactSend = page.locator('#contactForm button[type="submit"]');
+
+    // The footer was inert for another reason and must remain so on close.
+    await page.locator('footer').evaluate((footer) => { footer.inert = true; });
+    await contactSend.focus();
+    await page.keyboard.press('Enter');
+    await expect(contactSend).toBeDisabled();
+    await expect.poll(() => requestCount).toBe(1);
+    // Even a repeated submit while an earlier request is pending must not
+    // generate a second lead. This is a synthetic DOM event, not a live POST.
+    await page.locator('#contactForm').dispatchEvent('submit', { bubbles: true, cancelable: true });
+    releaseResponse!();
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeFocused();
+    // A modal must block background focus, not just Tab and Shift+Tab.
+    await page.locator('#contactName').evaluate((field) => (field as HTMLElement).focus());
+    await expect(dialog).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(contactSend).toBeFocused();
+    await expect(page.locator('footer')).toHaveAttribute('inert', '');
+    await expect(page.locator('main')).not.toHaveAttribute('inert', '');
+    expect(requestCount).toBe(1);
+
+    const details = page.locator('#instant-quote .price-check-fold');
+    await details.evaluate((element) => { (element as HTMLDetailsElement).open = true; });
+    await page.selectOption('#serviceType', 'tree-service');
+    await page.selectOption('#propertySize', 'medium');
+    await page.fill('#zipCode', '60115');
+    await page.fill('#instantName', 'Prueba Local');
+    await page.fill('#instantPhone', '815-555-0100');
+    await page.fill('#propertyAddress', '123 Example Street, DeKalb');
+    await page.check('#isOwner');
+    const instantSend = page.locator('#sendInstantRequestBtn');
+    await instantSend.focus();
+    await page.keyboard.press('Enter');
+    await expect(instantSend).toBeDisabled();
+    await expect.poll(() => requestCount).toBe(2);
+    await instantSend.dispatchEvent('click');
+    releaseResponse!();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('#modalCallAction')).toBeVisible();
+    await page.locator('#instantName').evaluate((field) => (field as HTMLElement).focus());
+    await expect(dialog).toBeFocused();
+    await dialog.getByRole('button').click();
+    await expect(dialog).toBeHidden();
+    await expect(instantSend).toBeFocused();
+    await expect(page.locator('#instantName')).toHaveValue('Prueba Local');
+    expect(requestCount).toBe(2);
+  });
+
+  test(`${lang}: delayed result returns to newer focus and a removed submitter has a fallback`, async ({ page }) => {
+    await page.route('https://**/*', (route) => route.abort());
+    let releaseResponse: (() => void) | undefined;
+    let requestCount = 0;
+    await page.route('**/api.web3forms.com/**', async (route) => {
+      ++requestCount;
+      await new Promise<void>((resolve) => { releaseResponse = resolve; });
+      await route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' });
+    });
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await fillRequest(page);
+    const submit = page.locator('#contactForm button[type="submit"]');
+    const details = page.locator('#projectDetails');
+    const dialog = page.getByRole('alertdialog');
+
+    await submit.focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => requestCount).toBe(1);
+    // The visitor deliberately moved to their notes before the response.
+    await details.focus();
+    releaseResponse!();
+    await expect(dialog).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(details).toBeFocused();
+    await expect(details).toHaveValue('Test only.');
+
+    await submit.focus();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => requestCount).toBe(2);
+    releaseResponse!();
+    await expect(dialog).toBeFocused();
+    await submit.evaluate((element) => element.remove());
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(page.locator('#quoteFormCard')).toBeFocused();
+  });
+
   test(`${lang}: a successful request offers only to text photos, and a later failure restores Send a Text`, async ({ page }) => {
     await page.route('**/api.web3forms.com/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }));
     await page.goto(path, { waitUntil: 'domcontentloaded' });
