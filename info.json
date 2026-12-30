@@ -1,0 +1,70 @@
+{
+ "chrome-before-en": {
+  "top": -114,
+  "bottom": 28,
+  "screen": 664,
+  "focus": "BODY",
+  "smallFields": 0
+ },
+ "chrome-before-es": {
+  "top": -114,
+  "bottom": 48,
+  "screen": 664,
+  "focus": "BODY",
+  "smallFields": 0
+ },
+ "chrome-after-en": {
+  "top": 256,
+  "bottom": 398,
+  "screen": 664,
+  "focus": "DIV",
+  "smallFields": 0
+ },
+ "chrome-after-es": {
+  "top": 246,
+  "bottom": 408,
+  "screen": 664,
+  "focus": "DIV",
+  "smallFields": 0
+ },
+ "chrome-zoom": {
+  "/": [],
+  "/es/": [],
+  "/tree-removal/": [],
+  "/emergency-tree-removal/": []
+ },
+ "safari-before-en": {
+  "top": -110,
+  "bottom": 32,
+  "screen": 664,
+  "focus": "BODY",
+  "smallFields": 0
+ },
+ "safari-before-es": {
+  "top": -122,
+  "bottom": 40,
+  "screen": 664,
+  "focus": "BODY",
+  "smallFields": 0
+ },
+ "safari-after-en": {
+  "top": 256,
+  "bottom": 398,
+  "screen": 664,
+  "focus": "DIV",
+  "smallFields": 0
+ },
+ "safari-after-es": {
+  "top": 246,
+  "bottom": 408,
+  "screen": 664,
+  "focus": "DIV",
+  "smallFields": 0
+ },
+ "safari-zoom": {
+  "/": [],
+  "/es/": [],
+  "/tree-removal/": [],
+  "/emergency-tree-removal/": []
+ }
+}
