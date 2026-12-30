@@ -176,7 +176,7 @@ test.describe('Route-level quality regressions', () => {
       await expect(panel).toBeInViewport({ ratio: 1 });
       const box = (await panel.boundingBox())!;
       const header = (await page.locator('#header').boundingBox())!;
-      expect(box.y, 'clear of the sticky header').toBeGreaterThanOrEqual(header.y + header.height);
+      expect(box.y, 'clear of the page header').toBeGreaterThanOrEqual(header.y + header.height);
     });
   }
 
