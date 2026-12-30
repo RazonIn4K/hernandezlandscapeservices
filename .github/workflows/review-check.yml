@@ -38,3 +38,28 @@ jobs:
       - run: npm run build
       - run: npx playwright install webkit
       - run: npx playwright test --reporter=line --project=webkit --shard=${{ matrix.shard }}/4
+  first-batch-on-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: fix/returning-visitor-styles }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install webkit
+      - run: npx playwright test --reporter=line --project=webkit combined-release enlarged-text-reflow
+  second-batch-in-chrome:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: ci/december-website-review }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: git diff --exit-code
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:ci -- --project=chromium
+      - run: npm run publish:prepare
+      - run: npm run publish:check-layout
