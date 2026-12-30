@@ -236,7 +236,6 @@
       "testimonials.reviewAuthor": "Robert Tolito",
       "testimonials.reviewMeta":
         "Customer feedback published in the Beautiful Landscapes directory.",
-      "testimonials.reviewSource": "View source review",
       "testimonials.googleTitle": "Google reviews",
       "testimonials.googleScore": "3.2 out of 5",
       "testimonials.googleCount": "9 reviews",
@@ -260,7 +259,6 @@
       "services.snowRequest": "Ask about availability",
       "quote.group.project": "Your property and project",
       "quote.select.placeholder": "Choose a service",
-      "quote.time.placeholder": "Choose a callback time",
       "quote.group.contact": "How to reach you",
       "quote.projectHelper": "Describe the work, location, and access. Extra notes are optional when yard areas are added.",
       "quote.yardEdit": "Edit areas",
@@ -334,7 +332,6 @@
       "quote.error.email": "Please check the email address, or leave it blank.",
       "quote.error.address": "Please enter the property address.",
       "quote.error.verify": "Please confirm you are the owner or an authorized agent.",
-      "quote.error.bestTime": "Please choose a callback time.",
       "quote.error.service": "Please choose a service.",
       "quote.error.project": "Please tell us a little about the job.",
       "quote.privacyNote":
@@ -691,7 +688,6 @@
       "testimonials.reviewAuthor": "Robert Tolito",
       "testimonials.reviewMeta":
         "Opinión de un cliente publicada en el directorio Beautiful Landscapes.",
-      "testimonials.reviewSource": "Ver la reseña original",
       "testimonials.googleTitle": "Reseñas en Google",
       "testimonials.googleScore": "3.2 de 5",
       "testimonials.googleCount": "9 reseñas",
@@ -820,7 +816,6 @@
       "quote.error.email": "Revise el correo electrónico o déjelo en blanco.",
       "quote.error.address": "Escriba la dirección de la propiedad.",
       "quote.error.verify": "Confirme que es el propietario o un representante autorizado.",
-      "quote.error.bestTime": "Elija un horario para la llamada.",
       "quote.error.service": "Elija un servicio.",
       "quote.error.project": "Cuéntenos un poco sobre el trabajo.",
       "quote.privacyNote":
@@ -828,7 +823,6 @@
       "quote.title.phone": "Ingrese un número de 10 dígitos (ej., 8155011478)",
       "quote.verify":
         "Soy el propietario o un representante autorizado y estaré presente para el estimado.",
-      "quote.time.placeholder": "Elija un horario",
       "quote.time.morning": "Mañana",
       "quote.time.afternoon": "Tarde",
       "quote.time.evening": "Noche",

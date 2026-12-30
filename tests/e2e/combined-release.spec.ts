@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 for (const home of ['/', '/es/']) {
-  test(`${home} a slow failed quote never lets the fixed contact bar cover the result or clip its actions`, async ({ page }) => {
+  test(`${home} a slow failed quote never lets the fixed contact bar cover the result or clip its actions`, async ({ page, browserName }) => {
+    // Safari on a Mac reaches links with Option+Tab unless the visitor changes a setting.
+    const nextControl = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
     await page.setViewportSize({ width: 320, height: 320 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     // Everything but the local static pages is blocked; the provider is mocked.
@@ -55,7 +57,7 @@ for (const home of ['/', '/es/']) {
     expect(smaller.y + smaller.height).toBeLessThanOrEqual(240);
     const actions = [page.locator('#modalCallAction'), page.locator('#modalTextAction'), dialog.getByRole('button')];
     for (const action of actions) {
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(nextControl);
       await expect(action).toBeFocused();
       const hit = await action.evaluate(el => {
         const box = el.getBoundingClientRect();

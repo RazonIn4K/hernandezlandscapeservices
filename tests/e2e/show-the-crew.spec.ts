@@ -81,7 +81,7 @@ test.describe('Honest trust signals', () => {
 });
 
 test.describe('Quote form friction', () => {
-  const required = ['contactName', 'contactPhone', 'contactAddress', 'ownerVerify', 'bestTime', 'contactService', 'projectDetails'];
+  const required = ['contactName', 'contactPhone', 'contactAddress', 'ownerVerify', 'contactService', 'projectDetails'];
 
   test('an empty send shows inline errors beside each field, focuses the first, and no modal', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -92,6 +92,7 @@ test.describe('Quote form friction', () => {
       await expect(page.locator(`#${id}`)).toHaveAttribute('aria-describedby', new RegExp(`${id}Error`));
     }
     await expect(page.locator('#contactEmailError')).toBeHidden();
+    await expect(page.locator('#bestTime')).not.toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('#customModal')).toBeHidden();
     await expect(page.locator('#contactAddress')).toBeFocused();
     await expect(page.locator('#contactNameError')).toHaveText('Please enter your name.');
@@ -104,11 +105,33 @@ test.describe('Quote form friction', () => {
     await page.goto('/es/', { waitUntil: 'domcontentloaded' });
     await page.locator('#contactForm button[type="submit"]').click();
     await expect(page.locator('#contactNameError')).toHaveText('Escriba su nombre.');
-    await expect(page.locator('#bestTimeError')).toHaveText('Elija un horario para la llamada.');
+    await expect(page.locator('#contactServiceError')).toHaveText('Elija un servicio.');
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.locator('#contactForm button[type="submit"]').click();
     await expect(page.locator('#contactNameError')).toHaveText('Please enter your name.');
   });
+
+  for (const [path, empty] of [['/', 'No preference'], ['/es/', 'Sin preferencia']] as const) {
+    test(`${path}: a request goes out without a callback time`, async ({ page }) => {
+      const sent: string[] = [];
+      await page.route('**/api.web3forms.com/**', async (route) => {
+        sent.push(route.request().postData() || '');
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
+      });
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('#bestTime option:checked')).toHaveText(empty);
+      await page.fill('#contactAddress', '123 Example Street, DeKalb');
+      await page.selectOption('#contactService', 'lawn-care');
+      await page.fill('#projectDetails', 'Test only.');
+      await page.fill('#contactName', 'Prueba Local');
+      await page.fill('#contactPhone', '815-555-0100');
+      await page.check('#ownerVerify');
+      await page.locator('#formLoadedAt').evaluate((input) => { (input as HTMLInputElement).value = String(Date.now() - 60000); });
+      await page.click('#contactForm button[type="submit"]');
+      await expect(page.locator('#customModal')).toBeVisible();
+      expect(sent).toHaveLength(1);
+    });
+  }
 
   test('required and optional fields are both marked; no placeholder repeats a label', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -116,6 +139,7 @@ test.describe('Quote form friction', () => {
       await expect(page.locator(`label[for="${id}"] .field-tag:visible`), id).toHaveText('(required)');
     }
     await expect(page.locator('label[for="contactEmail"]')).toContainText('(optional)');
+    await expect(page.locator('label[for="bestTime"] .field-tag')).toHaveText('(optional)');
     for (const id of ['contactName', 'contactPhone', 'contactEmail', 'contactAddress', 'projectDetails']) {
       await expect(page.locator(`#${id}`), id).not.toHaveAttribute('placeholder', /.+/);
     }
