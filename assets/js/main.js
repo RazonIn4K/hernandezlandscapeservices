@@ -9,10 +9,27 @@ function canRestoreFocus(element) {
   return element instanceof HTMLElement && element.isConnected &&
     element !== document.body && element !== document.documentElement &&
     !element.matches(":disabled") && !element.closest("[inert]") &&
-    element.getClientRects().length > 0;
+    element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden";
 }
 
+// Keep a late addition to the page, such as the storm notice, out of reach
+// while a result covers it.
+function coverPage() {
+  for (const element of document.body.children) {
+    if (element instanceof HTMLElement && element !== modal && !element.inert) {
+      element.inert = true;
+      modalBackground.add(element);
+    }
+  }
+}
+const lateAdditions = new MutationObserver(coverPage);
+
 function addLeadResponseInstructions(formData) {
+  // The storm form marks its Spanish requests the same way, so the crew knows
+  // which language to call back in.
+  if (document.documentElement.lang === "es") {
+    formData.set("subject", `${formData.get("subject") || "New Quote Request"} (ES)`);
+  }
   const email = String(formData.get("email") || "").trim();
   if (email) {
     formData.set("email", email);
@@ -75,6 +92,10 @@ function presentNextResult() {
     textAction.textContent = offerPhotos
       ? getMessage("modal.textPhotos", "Text photos of the job")
       : getMessage("quote.textLabel", "Send a Text");
+    // "?&body=" is read by both iPhone and Android; an app that ignores it
+    // still opens a text to the same number.
+    const photoText = offerPhotos ? getMessage("modal.photoText", "Photos for my quote request:") : "";
+    textAction.setAttribute("href", `sms:+18155011478${photoText ? `?&body=${encodeURIComponent(`${photoText} `)}` : ""}`);
   }
   modal.classList.remove("hidden");
   modal.style.display = "flex";
@@ -84,12 +105,8 @@ function presentNextResult() {
   modalContent.scrollTop = 0;
   // aria-modal tells assistive technology about the dialog; inert also makes
   // the underlying page unavailable to pointer and programmatic focus.
-  for (const element of document.body.children) {
-    if (element instanceof HTMLElement && element !== modal && !element.inert) {
-      element.inert = true;
-      modalBackground.add(element);
-    }
-  }
+  coverPage();
+  lateAdditions.observe(document.body, { childList: true });
 }
 
 function hideModal() {
@@ -98,6 +115,7 @@ function hideModal() {
   }
   modal.classList.add("hidden");
   modal.style.display = "none";
+  lateAdditions.disconnect();
   // Restore only the background nodes we changed, not nodes already inert.
   for (const element of modalBackground) element.inert = false;
   modalBackground.clear();

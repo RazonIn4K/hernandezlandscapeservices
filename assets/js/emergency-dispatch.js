@@ -112,7 +112,12 @@
       '<p class="font-bold"><svg class="icon icon-check-circle mr-2" width="1em" height="1em" viewBox="0 0 512 512" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 256q1-72 35-129h0q34-58 92-92h0q57-34 129-35 72 1 129 35 58 34 92 92 34 57 35 129-1 72-35 129-34 58-92 92-57 34-129 35-72-1-129-35-58-34-92-92-34-57-35-129zm372-44q8-9 8-20h0q0-11-8-20-9-8-20-8-11 0-20 8l-108 108-44-44q-9-8-20-8-11 0-20 8-8 9-8 20 0 11 8 20l64 64q9 8 20 8 11 0 20-8l128-128z"/></svg>' + copy("sent") + '</p>' +
       '<p class="mt-1 text-sm">' + copy("receipt") +
       '<a class="font-bold underline" href="' + PHONE_TEL + '">' + PHONE_DISPLAY + "</a>.</p>";
+    panel.tabIndex = -1;
     form.replaceWith(panel);
+    // The send button sits at the bottom of a tall form. Without this, a phone
+    // stays where the button was and the confirmation ends up off screen.
+    panel.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "center", behavior: "instant" });
   }
 
   function showError() {

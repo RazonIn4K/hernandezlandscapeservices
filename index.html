@@ -1111,7 +1111,7 @@
                           inputmode="tel"
                           maxlength="25"
                           class="w-full p-3 border rounded focus:ring-2 focus:ring-green-600"
-                          pattern="^\+?(?:[ \(\)\-]*[0-9]){10,}[ \(\)\-]*$"
+                          pattern="^\+?(?:[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*[0-9]){10,}[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*$"
                           title="Enter a valid phone number (digits, spaces, parentheses, or dashes)"
                           required
                           data-i18n-title="quote.title.phone"
@@ -1463,7 +1463,7 @@
                     autocomplete="tel"
                     inputmode="tel"
                     maxlength="25"
-                    pattern="^\+?(?:[ \(\)\-]*[0-9]){10,}[ \(\)\-]*$"
+                    pattern="^\+?(?:[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*[0-9]){10,}[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*$"
                     title="Enter a valid phone number"
                     required
                     class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-600"
@@ -2185,9 +2185,9 @@
       <svg class="icon icon-arrow-up" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-up"/></svg>
     </button>
 
-    <script src="assets/js/i18n.js?v=20261229c" defer></script>
+    <script src="assets/js/i18n.js?v=20261230a" defer></script>
     <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
-    <script src="assets/js/main.js?v=20261229c" defer></script>
+    <script src="assets/js/main.js?v=20261230a" defer></script>
     <script src="/assets/js/motion.js?v=20261212p" defer></script>
     <script type="module" src="/assets/js/featured-projects.js?v=20261212p"></script>
     <script src="/assets/js/project-video.js?v=20261212s" defer></script>
@@ -2514,7 +2514,7 @@
         });
       }
     </script>
-  <script src="/assets/js/analytics.js?v=20261225a" defer></script>
+  <script src="/assets/js/analytics.js?v=20261230a" defer></script>
   <script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
   <script src="/assets/js/price-range-placeholder.js" defer></script>
   <script src="/assets/js/rings.js?v=20261212m" defer></script>
