@@ -17,6 +17,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run publish:prepare
+      - run: git fetch -q --depth 1 origin dfeac4789fb548f8d39aa89ac6eacffd93945363 && git worktree add -q ../live dfeac4789fb548f8d39aa89ac6eacffd93945363
       - run: node .github/review-shots.mjs
       - name: Save screenshots on a scratch branch
         run: |
