@@ -431,15 +431,14 @@ test.describe('Static Gallery Functionality', () => {
     }
   });
 
-  test('testimonials section shows a sourced public review', async ({ page }) => {
-    const testimonials = page.locator('#testimonials');
-
-    await expect(testimonials).toContainText('Robert Tolito');
-    await expect(testimonials.locator('a[href*="beautifullandscapes.net"]')).toHaveCount(1);
-    await expect(testimonials.locator('a[href*="beautifullandscapes.net"]')).toHaveAttribute(
-      'rel',
-      'noopener noreferrer',
-    );
+  // The directory page lists other landscapers, so its name stays and the link does not.
+  test('the public review names its source without sending visitors to the directory', async ({ page }) => {
+    for (const path of ['/', '/es/', '/card.html']) {
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('body')).toContainText('Robert Tolito');
+      await expect(page.locator('body')).toContainText('Beautiful Landscapes');
+      await expect(page.locator('a[href*="beautifullandscapes.net"]')).toHaveCount(0);
+    }
   });
 
   test('mobile call CTA is available across key public pages', async ({ page }) => {
@@ -616,8 +615,20 @@ test.describe('Static Gallery Functionality', () => {
         );
         expect(galleryOverflow, `Gallery overflow at ${viewport.name}`).toBeLessThanOrEqual(1);
 
-        const gallerySpread = await getCardHeightSpread(page, '.gallery-item');
-        expect(gallerySpread, `Gallery card height spread at ${viewport.name}`).toBeLessThanOrEqual(1);
+        // Let each row fit its own longest caption rather than giving every
+        // photo the height of the longest caption in the entire gallery.
+        const rowSpreads = await page.locator('.gallery-item').evaluateAll(cards => {
+          const rows = new Map<number, number[]>();
+          for (const card of cards) {
+            const { top, height } = card.getBoundingClientRect();
+            const key = Math.round(top);
+            rows.set(key, [...(rows.get(key) || []), height]);
+          }
+          return [...rows.values()].map(heights => Math.max(...heights) - Math.min(...heights));
+        });
+        expect(Math.max(...rowSpreads), `Gallery row card height spread at ${viewport.name}`).toBeLessThanOrEqual(1);
+        expect(await page.locator('.gallery-caption').evaluateAll(captions =>
+          captions.every(caption => caption.scrollHeight <= caption.clientHeight + 1))).toBe(true);
       } else {
         await page.waitForSelector('#gallery .filmstrip-track .print');
         const fallbackSpread = await getCardHeightSpread(page, '#gallery .filmstrip-track .print');

@@ -882,21 +882,47 @@ footer.bg-gray-900 .bg-gray-800 { background: rgba(233, 220, 195, 0.08) !importa
   .services-chapter .grid.md\:grid-cols-3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .services-chapter .service-card {
     display: grid;
-    grid-template-columns: minmax(90px, 30%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    grid-template-areas: "photo title" "photo details" "actions actions";
+    gap: 10px 12px;
+    padding: 14px;
     position: relative;
     border-radius: 14px !important;
   }
   .services-chapter .service-card:hover { transform: none !important; }
-  .services-chapter .service-card > .h-48 { display: block; height: 100%; min-height: 100%; overflow: hidden; }
-  .services-chapter .service-card > .h-48 img { height: 100%; min-height: 100%; object-fit: cover; }
-  .services-chapter .service-card > .p-6 { min-width: 0; padding: 16px 14px; }
+  .services-chapter .service-card > .h-48 {
+    grid-area: photo;
+    display: block;
+    align-self: start;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .services-chapter .service-card > .h-48 img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .services-chapter .service-card > .p-6 { display: contents; }
   .services-chapter .service-card > .p-6::before, .services-chapter .service-icon { display: none; }
-  .services-chapter .service-card h3 { font-size: 1.65rem !important; margin-bottom: 8px !important; line-height: 1.05 !important; }
-  .services-chapter .service-card ul { margin: 0 0 12px !important; }
-  .services-chapter .service-card ul > li { font-size: 0.9rem; line-height: 1.35; }
-  .services-chapter .service-card ul > li + li { margin-top: 4px; }
+  #services .service-card h3 {
+    grid-area: title;
+    align-self: end;
+    font-size: clamp(1.23rem, 5.7vw, 1.65rem) !important;
+    margin: 0 !important;
+    line-height: 1.14 !important;
+  }
+  #services .service-card h3 > a { font-size: inherit; line-height: inherit; }
+  .services-chapter .service-card ul { grid-area: details; margin: 0 !important; min-width: 0; }
+  .services-chapter .service-card ul > li { font-size: 0.9rem; line-height: 1.4; }
+  .services-chapter .service-card ul > li + li { margin-top: 3px; }
   .services-chapter .service-card ul > li .icon { display: none; }
   .services-chapter .service-card a { font-size: 0.9rem; overflow-wrap: anywhere; }
+  .services-chapter .service-card .service-actions { grid-area: actions; margin-top: 0; min-width: 0; }
+  .services-chapter .service-card .service-actions a { min-width: 0; }
+}
+@media (max-width: 300px) {
+  .services-chapter .service-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "title" "details" "actions"; padding: 12px; }
+  .services-chapter .service-card > .h-48 { aspect-ratio: 2 / 1; max-height: 120px; }
+  .services-chapter .service-card .service-actions { grid-template-columns: minmax(0, 1fr); }
 }
 .services-chapter .service-card a:focus-visible { outline: 3px solid var(--canopy); outline-offset: 3px; border-radius: 4px; }
 
@@ -1232,7 +1258,7 @@ html:not(.js-rings) .strip-count,
   .walk-yard,
   .year-yard { padding-block: 80px; }
   .area-faq { padding-block: 64px; }
-  .services-chapter .service-card > .h-48 { height: 9.25rem; }
+  .services-chapter .service-card > .h-48 { height: clamp(10.5rem, 13.5vw, 12.5rem); }
 }
 
 /* Phones: the duplicate "Ready for your quote?" card sits right after the quote chapter; hide it there. */
@@ -1606,6 +1632,21 @@ label .field-tag { margin-left: 0.25rem; color: #4b5563; font-size: 0.82em; font
   #header > .container > nav > div:first-child p:first-child { line-height: 1.05; }
 }
 
+/* Keep review content readable when text is enlarged on a narrow phone.
+   Intrinsic text widths must not force the single-column grid beyond its parent. */
+@media (max-width: 359px) {
+  #testimonials .grid.gap-6 { grid-template-columns: minmax(0, 1fr); }
+  #testimonials .grid.gap-6 > * { min-width: 0; overflow-wrap: anywhere; }
+  #testimonials .testimonial-spotlight .flex { flex-wrap: wrap; min-width: 0; }
+  #testimonials .testimonial-spotlight .flex > * { min-width: 0; overflow-wrap: anywhere; }
+  .testimonial-source-link, .gallery-quote-cta { max-inline-size: 100%; }
+  .testimonial-source-link > span, .gallery-quote-cta > span { min-width: 0; overflow-wrap: anywhere; }
+  .testimonial-source-link > .icon, .gallery-quote-cta > .icon { flex-shrink: 0; }
+  .gallery-quote-cta { flex-wrap: wrap; justify-content: center; gap: 0.25em; padding-inline: clamp(0.5rem, 5vw, 1rem); border-radius: 1.5rem; }
+  .gallery-quote-cta > .icon { margin-inline-start: 0; }
+  #service-area .bg-amber-50, .town-policy { min-width: 0; overflow-wrap: anywhere; }
+}
+
 /* Reflow for very narrow layouts, including a 390px viewport at 200% zoom. */
 @media (max-width: 260px) {
   #header > .container > nav > div:last-child {
@@ -1625,11 +1666,7 @@ label .field-tag { margin-left: 0.25rem; color: #4b5563; font-size: 0.82em; font
   .js-rings .season-ring { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 4px; padding: 4px; }
   .js-rings .season-ring-center { min-width: 0; overflow-wrap: anywhere; }
   .js-rings .season-ring-center strong { font-size: 1.2rem; }
-  #testimonials .grid.gap-6 { grid-template-columns: minmax(0, 1fr); }
-  #testimonials .grid.gap-6 > * { min-width: 0; overflow-wrap: anywhere; }
   #testimonials .testimonial-spotlight, #testimonials .expectation-card { padding: 12px !important; }
-  #testimonials .testimonial-spotlight .flex { flex-wrap: wrap; min-width: 0; }
-  #testimonials .testimonial-spotlight .flex > * { min-width: 0; overflow-wrap: anywhere; }
   .notes-page { padding-inline: 16px; }
   .notes-page::before { left: 6px; }
   .notes-head, .notes-cols, .notes-values, .notes-steps { min-width: 0; overflow-wrap: anywhere; }

@@ -665,6 +665,29 @@ html.js-rings .yard-nojs { display: none; }
     .hero-links a { font-size: 0.8rem; }
     #home .wx-ground { bottom: 104px; }
 }
+/* Keep the two supporting tools together below the primary actions. At
+   narrow widths or enlarged text the ordinary one-column flow still works. */
+@media (min-width: 375px) and (max-width: 670px) {
+    .home-copy { padding-top: 1.6rem; padding-bottom: .85rem; }
+    #home-title, :lang(es) #home-title { margin-block: .68rem; }
+    .hero-actions { margin-top: 1.05rem; gap: .55rem; }
+    .hero-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .5rem; align-items: stretch; }
+    .hero-links a {
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: .45rem;
+        min-width: 0;
+        min-height: 44px;
+        padding: .45rem .55rem;
+        border: 1px solid #cfdfcf50;
+        border-radius: 8px;
+        background: #ffffff0a;
+        line-height: 1.3;
+    }
+    .hero-links a .icon { flex-shrink: 0; }
+    .hero-links a span { overflow-wrap: anywhere; }
+    .hero-links a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+}
 @media (scripting: none) and (max-width: 1023px) {
     #home { padding-top: 0 !important; }
 }
@@ -1749,18 +1772,23 @@ body.watch-page { color: var(--forest); background: var(--canvas); }
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
+    grid-auto-rows: auto;
     gap: clamp(1.25rem, 2.5vw, 2.75rem) clamp(1rem, 1.75vw, 1.6rem);
     margin-top: 1.75rem;
 }
-.photo-grid .gallery-item { min-width: 0; }
+.photo-grid .gallery-item {
+    min-width: 0;
+    background: #fffefb;
+    border: 1px solid #d5decf;
+    border-radius: 15px;
+}
 .photo-grid .gallery-item[hidden], .project-library .video-card[hidden] { display: none !important; }
 .gallery-photo {
     display: block;
     position: relative;
     overflow: hidden;
     overflow: clip;
-    border-radius: 14px;
+    border-radius: 14px 14px 0 0;
     background: #d0decd;
     aspect-ratio: 4 / 5;
     cursor: zoom-in;
@@ -1782,7 +1810,7 @@ body.watch-page { color: var(--forest); background: var(--canvas); }
     border: 1px solid #ffffff65;
 }
 .gallery-photo:focus-visible, .video-filters button:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
-.gallery-caption { color: var(--forest); margin-top: 1rem; }
+.gallery-caption { color: var(--forest); padding: .9rem .9rem 1.1rem; overflow-wrap: anywhere; }
 .gallery-caption h3 { font-size: 1.14rem; font-weight: 750; line-height: 1.32; }
 .gallery-caption p { margin-top: .4rem; color: #405a48; font-size: .94rem; line-height: 1.5; }
 @media (max-width: 1130px) {
@@ -1792,9 +1820,17 @@ body.watch-page { color: var(--forest); background: var(--canvas); }
     .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 570px) {
-    .photo-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .photo-grid { gap: .85rem; margin-top: 1.25rem; }
     .gallery-photo { aspect-ratio: 1; }
+    .gallery-photo::after { width: 30px; height: 30px; font-size: 18px; right: .5rem; bottom: .5rem; }
+    .gallery-caption { padding: .7rem .7rem .85rem; }
+    .gallery-caption h3 { font-size: 1rem; line-height: 1.32; }
+    .gallery-caption p { font-size: .9rem; line-height: 1.45; }
     .video-filters button { padding: .5rem .8rem; }
+}
+@media (max-width: 374px) {
+    .photo-grid { grid-template-columns: minmax(0, 1fr); }
+    .gallery-caption h3 { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     .gallery-photo img { transition: transform var(--enter) var(--ease); }
@@ -1963,8 +1999,8 @@ main.area-hub > section:first-child .job-photo {
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 0 clamp(.7rem, 3.5vw, 4rem);
-    padding: .34rem .65rem;
+    gap: .5rem;
+    padding: .6rem .75rem;
     background: #eaf0e0;
     color: var(--forest);
 }
@@ -1973,12 +2009,20 @@ main.area-hub > section:first-child .job-photo {
     align-items: center;
     min-height: 44px;
     gap: .55rem;
+    justify-content: center;
+    padding: .5rem .85rem;
+    border: 1px solid #bdcdb5;
+    border-radius: 99px;
+    background: #fffefb;
     font-weight: 650;
     font-size: clamp(.81rem, 1.35vw, .97rem);
+    text-align: center;
     text-underline-offset: .25rem;
+    overflow-wrap: anywhere;
 }
 .service-guide a::after { content: "↓" / ""; color: #356343; }
-.service-guide a:hover { text-decoration: underline; }
+.service-guide a:hover { text-decoration: underline; background: #f5f7ed; }
+.service-guide a:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
 .service-content :is(#faq, #season, #local-areas, #emergency-dispatch) { scroll-margin-top: 1rem; }
 .service-content :is(#faq, #season, #local-areas, #emergency-dispatch):target {
     outline: 2px solid #73906f;
@@ -2052,8 +2096,8 @@ main.area-page > section:nth-child(3) .bg-green-50:has(.local-answers) { backgro
 .area-page #faq { scroll-margin-top: 1.2rem; }
 @media (max-width: 767px) {
     .area-card .job-thumb { height: clamp(150px, 45vw, 250px); }
-    .service-guide a { font-size: .85rem; gap: .32rem; }
-    .service-guide { gap: 0 1rem; }
+    .service-guide a { font-size: .85rem; gap: .32rem; padding-inline: .65rem; }
+    .service-guide { gap: .4rem; }
     .service-content > .grid > div { padding: 1.3rem; }
     .local-answers .faq-item summary { min-height: 56px; font-size: .99rem; padding: 1rem 3.4rem 1rem 1rem; }
     .local-answers .faq-item summary::after { right: .8rem; }
@@ -2062,7 +2106,8 @@ main.area-page > section:nth-child(3) .bg-green-50:has(.local-answers) { backgro
 }
 @media (max-width: 390px) {
     .service-guide a::after { content: none; }
-    .service-guide { justify-content: space-around; gap: 0 .45rem; }
+    .service-guide { justify-content: center; gap: .4rem; }
+    .service-guide a { max-width: 100%; padding-inline: .55rem; }
     .area-page > section:nth-child(3) .bg-green-50:has(.local-answers) { padding: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
