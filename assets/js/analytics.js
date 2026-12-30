@@ -204,7 +204,7 @@
         track("call_click", { link_url: href });
       } else if (href.indexOf("sms:") === 0) {
         // The mobile bar reports its own text taps (mobile-call-cta.js).
-        if (!link.hasAttribute("data-mobile-call-cta-text")) track("sms_click", { link_url: href });
+        if (!link.hasAttribute("data-mobile-call-cta-text")) track("sms_click", { link_url: href.split("?")[0] });
       } else if (href.indexOf("#quote") !== -1) {
         track("quote_cta_click", { link_url: href });
       } else if (href.indexOf("https://g.page/r/") === 0) {

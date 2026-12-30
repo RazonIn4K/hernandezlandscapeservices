@@ -684,7 +684,7 @@
                     <div class="quote-field">
                         <label for="contactPhone" class="quote-field-label"><span data-i18n-key="quote.label.phone">Número de teléfono</span> <span class="field-tag" data-i18n-key="quote.req">(obligatorio)</span></label
                         >
-                        <input type="tel" id="contactPhone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" class="w-full p-3 border rounded focus:ring-2 focus:ring-green-600" pattern="^\+?(?:[ \(\)\-]*[0-9]){10,}[ \(\)\-]*$" title="Ingrese un número de 10 dígitos (ej., 8155011478)" required data-i18n-title="quote.title.phone" />
+                        <input type="tel" id="contactPhone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" class="w-full p-3 border rounded focus:ring-2 focus:ring-green-600" pattern="^\+?(?:[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*[0-9]){10,}[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*$" title="Ingrese un número de 10 dígitos (ej., 8155011478)" required data-i18n-title="quote.title.phone" />
                     </div>
                     <div class="quote-field">
                         <label for="contactEmail" class="quote-field-label" data-i18n-key="quote.label.email">Correo electrónico (opcional)</label
@@ -819,7 +819,7 @@
                 <div>
                   <label for="instantPhone" class="block text-gray-700 font-semibold mb-2" data-i18n-key="instant.label.phone">Número de celular</label
                   >
-                  <input type="tel" id="instantPhone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" pattern="^\+?(?:[ \(\)\-]*[0-9]){10,}[ \(\)\-]*$" title="Ingrese un teléfono válido" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-600" data-i18n-placeholder="instant.placeholder.phone" data-i18n-title="instant.title.phone" placeholder="Su número de celular" />
+                  <input type="tel" id="instantPhone" name="phone" autocomplete="tel" inputmode="tel" maxlength="25" pattern="^\+?(?:[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*[0-9]){10,}[ \u00a0\u202f\u2010-\u2015\(\)\.\/\-]*$" title="Ingrese un teléfono válido" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-600" data-i18n-placeholder="instant.placeholder.phone" data-i18n-title="instant.title.phone" placeholder="Su número de celular" />
                 </div>
               </div>
 
@@ -1247,9 +1247,9 @@
       <svg class="icon icon-arrow-up" width="0.75em" height="1em" aria-hidden="true" focusable="false"><use href="#i-arrow-up" /></svg>
     </button>
 
-    <script src="/assets/js/i18n.js?v=20261229c" defer></script>
+    <script src="/assets/js/i18n.js?v=20261230a" defer></script>
     <script src="/assets/js/service-nav.js?v=20261212m" defer></script>
-    <script src="/assets/js/main.js?v=20261229c" defer></script>
+    <script src="/assets/js/main.js?v=20261230a" defer></script>
     <script src="/assets/js/motion.js?v=20261212p" defer></script>
     <script type="module" src="/assets/js/featured-projects.js?v=20261212p"></script>
     <script src="/assets/js/project-video.js?v=20261212s" defer></script>
@@ -1542,7 +1542,7 @@
         });
       }
     </script>
-  <script src="/assets/js/analytics.js?v=20261225a" defer></script>
+  <script src="/assets/js/analytics.js?v=20261230a" defer></script>
   <script src="/assets/js/mobile-call-cta.js?v=20261212m" defer></script>
   <script src="/assets/js/price-range-placeholder.js" defer></script>
   <script src="/assets/js/rings.js?v=20261212m" defer></script>
