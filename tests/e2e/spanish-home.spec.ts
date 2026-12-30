@@ -38,7 +38,7 @@ test('/es/ has the same request forms: endpoint, fields, hidden values and requi
   expect(es).toEqual(en);
 });
 
-test('a Spanish request posts the same payload as an English one', async ({ page }) => {
+test('a Spanish request posts the same payload as an English one, marked (ES) in the subject', async ({ page }) => {
   const posted: string[] = [];
   await page.route('**/api.web3forms.com/submit', async (route) => {
     const body = route.request().postData() || '';
@@ -59,7 +59,9 @@ test('a Spanish request posts the same payload as an English one', async ({ page
     await page.locator('#contactForm button[type="submit"]').click();
     await expect.poll(() => posted.length).toBe(path === '/' ? 1 : 2);
   }
-  expect(posted[1]).toBe(posted[0]);
+  const subject = 'New Quote Request - Hernandez Landscape Services';
+  expect(posted[0]).toContain(`${subject}\r\n`);
+  expect(posted[1]).toBe(posted[0].replace(subject, `${subject} (ES)`));
 });
 
 test('the Spanish nav stays on Spanish URLs', async ({ page }) => {
