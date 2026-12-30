@@ -18,9 +18,9 @@ async function fillRequest(page: Page) {
   await page.locator('#formLoadedAt').evaluate((input) => { (input as HTMLInputElement).value = String(Date.now() - 60000); });
 }
 
-for (const [lang, path, callLabel, textLabel, photosLabel] of [
-  ['en', '/', 'Call (815) 501-1478', 'Send a Text', 'Text photos of the job'],
-  ['es', '/es/', 'Llame al (815) 501-1478', 'Enviar un mensaje de texto', 'Enviar fotos por mensaje'],
+for (const [lang, path, callLabel, textLabel, photosLabel, photoText] of [
+  ['en', '/', 'Call (815) 501-1478', 'Send a Text', 'Text photos of the job', 'Photos for my quote request: '],
+  ['es', '/es/', 'Llame al (815) 501-1478', 'Enviar un mensaje de texto', 'Enviar fotos por mensaje', 'Fotos para mi solicitud de cotización: '],
 ] as const) {
   test(`${lang}: a failed request offers Call and Text, for the form and the price-check send`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -174,7 +174,7 @@ for (const [lang, path, callLabel, textLabel, photosLabel] of [
     const text = page.locator('#modalTextAction');
     await expect(text).toBeVisible();
     await expect(text).toHaveText(photosLabel);
-    await expect(text).toHaveAttribute('href', PHONE_SMS);
+    await expect(text).toHaveAttribute('href', `${PHONE_SMS}?&body=${encodeURIComponent(photoText)}`);
     expect((await text.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     const close = page.locator('#customModal button');
     await page.keyboard.press('Shift+Tab');

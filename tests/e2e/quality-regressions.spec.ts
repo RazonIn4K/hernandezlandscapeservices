@@ -161,6 +161,65 @@ test.describe('Route-level quality regressions', () => {
     await expect(page.locator('#emergencyDispatchForm')).toHaveCount(0);
   });
 
+  for (const [path, sent] of [['/emergency-tree-removal/', 'Request submitted.'], ['/es/emergency-tree-removal/', 'Solicitud enviada.']]) {
+    test(`${path}: a phone shows the storm request confirmation on screen, and a dotted number is accepted`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 664 });
+      await page.route('**/api.web3forms.com/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }));
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      await page.locator('#emergencyName').fill('Emergency Test');
+      await page.locator('#emergencyPhone').fill('815.555.0100');
+      await page.locator('#emergencyLocation').fill('60115');
+      await page.locator('#emergencyType').selectOption('storm-damage');
+      await page.locator('#emergencyDispatchForm button[type="submit"]').click();
+      const panel = page.getByRole('status').filter({ hasText: sent });
+      await expect(panel).toBeFocused();
+      await expect(panel).toBeInViewport({ ratio: 1 });
+      const box = (await panel.boundingBox())!;
+      const header = (await page.locator('#header').boundingBox())!;
+      expect(box.y, 'clear of the page header').toBeGreaterThanOrEqual(header.y + header.height);
+    });
+  }
+
+  for (const [path, marked] of [['/', false], ['/es/', true]] as const) {
+    test(`${path}: the quote form takes common phone formats${marked ? ' and marks the request (ES)' : ''}`, async ({ page }) => {
+      const bodies: string[] = [];
+      await page.route('**/api.web3forms.com/**', async (route) => {
+        bodies.push(route.request().postDataBuffer()!.toString('utf8'));
+        await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' });
+      });
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      const phone = page.locator('#contactPhone');
+      const valid = (value: string) => phone.evaluate((input: HTMLInputElement, next) => { input.value = next; return input.validity.valid; }, value);
+      for (const good of ['815.555.0100', '(815) 555-0100', '+1 815/555-0100', '815\u00a0555\u20110100']) expect(await valid(good), good).toBe(true);
+      for (const bad of ['555-0100', '815 555 010x', 'call me']) expect(await valid(bad), bad).toBe(false);
+      await page.locator('#contactAddress').fill('123 Example Street, DeKalb');
+      await page.locator('#contactService').selectOption('lawn-care');
+      await page.locator('#projectDetails').fill('Test only.');
+      await page.locator('#contactName').fill('Test');
+      await phone.fill('815.555.0100');
+      await page.locator('#ownerVerify').check();
+      await page.locator('#contactForm button[type="submit"]').click();
+      await expect(page.locator('#modalMessage')).toBeVisible();
+      expect(bodies).toHaveLength(1);
+      expect(bodies[0].includes('Hernandez Landscape Services (ES)')).toBe(marked);
+    });
+  }
+
+  test('a storm notice that arrives late stays behind an open result', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const inert = await page.evaluate(async () => {
+      const w = window as unknown as { showModal(text: string): void; hideModal(): void };
+      w.showModal('Test');
+      const band = document.createElement('div');
+      document.querySelector('body > header')!.after(band);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      const covered = band.inert;
+      w.hideModal();
+      return [covered, band.inert, document.querySelector<HTMLElement>('#header')!.inert];
+    });
+    expect(inert).toEqual([true, false, false]);
+  });
+
   test('homepage comparison slider supports the full keyboard range', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const slider = page.locator('#sliderHandle');

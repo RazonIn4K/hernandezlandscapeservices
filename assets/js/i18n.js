@@ -244,6 +244,7 @@
       "testimonials.googleWriteLead": "Have we worked at your property?",
       "testimonials.googleWrite": "Write a Google review",
       "modal.textPhotos": "Text photos of the job",
+      "modal.photoText": "Photos for my quote request:",
       "testimonials.ctaEyebrow": "Ready for your quote?",
       "testimonials.ctaText":
         "Choose the service you need and send the property details. The team follows up with the right next step instead of a generic reply.",
@@ -851,6 +852,7 @@
 
       "modal.close": "Cerrar",
       "modal.textPhotos": "Enviar fotos por mensaje",
+      "modal.photoText": "Fotos para mi solicitud de cotización:",
       "modal.call": "Llame al (815) 501-1478",
 
       "alerts.instant.missing":

@@ -215,6 +215,8 @@ function clientForm({ lang = 'en', endpoint = '', replies = [], geolocation = fa
       getAttribute(key) { return attributes.get(key) ?? null; },
       removeAttribute(key) { attributes.delete(key); },
       setCustomValidity(value) { this.customValidity = value; },
+      focus() { this.focused = true; },
+      scrollIntoView() { this.scrolledTo = true; },
       addEventListener(type, listener) {
         listeners.set(type, [...(listeners.get(type) || []), listener]);
       },
@@ -295,6 +297,7 @@ for (const lang of ['en', 'es-MX']) {
     assert.equal(client.state.calls.length, 1);
     assert.equal(client.state.calls[0].url, 'https://api.web3forms.com/submit');
     assert.equal(client.state.panel.getAttribute('role'), 'status');
+    assert.ok(client.state.panel.focused && client.state.panel.scrolledTo, 'the confirmation is brought to the customer');
     assert.match(client.state.panel.innerHTML, spanish ? /pendiente de revisión y de una llamada/ : /awaiting review and a callback/);
     assert.match(client.state.panel.innerHTML, spanish ? /no están confirmadas/ : /are not confirmed/);
     assert.match(client.state.panel.innerHTML, /tel:18155011478/);
