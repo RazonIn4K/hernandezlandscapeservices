@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 let root = path.resolve('publish');
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
-http.createServer((q, r) => { let p = path.join(root, decodeURI(new URL(q.url, 'http://x').pathname)); if (p.endsWith('/') || (fs.existsSync(p) && fs.statSync(p).isDirectory())) p = path.join(p, 'index.html'); if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream', 'cache-control': 'max-age=600' }); fs.createReadStream(p).pipe(r); }).listen(4100);
+http.createServer((q, r) => { let p = path.join(root, decodeURI(new URL(q.url, 'http://x').pathname)); if (p.endsWith('/') || (fs.existsSync(p) && fs.statSync(p).isDirectory())) p = path.join(p, 'index.html'); if (!fs.existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': types[path.extname(p)] || 'application/octet-stream', 'cache-control': 'max-age=1' }); fs.createReadStream(p).pipe(r); }).listen(4100);
 fs.mkdirSync('shots', { recursive: true });
 const O = 'http://127.0.0.1:4100'; const b = await chromium.launch(); const info = {};
 const offline = (c) => c.route((u) => u.hostname !== '127.0.0.1', (r) => r.request().url().includes('web3forms') ? r.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' }) : r.abort());
