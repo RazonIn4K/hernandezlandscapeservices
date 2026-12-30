@@ -8,7 +8,7 @@ for (const [route, section] of [
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(route, { waitUntil: 'load' });
-    const cta = page.locator(section === '#testimonials' ? '.testimonial-source-link' : 'a:has([data-i18n-key="gallery.cta.button"])');
+    const cta = page.locator(section === '#testimonials' ? '#testimonials [data-i18n-key="testimonials.googleLink"]' : 'a:has([data-i18n-key="gallery.cta.button"])');
     await expect(cta).toBeVisible();
     await page.addStyleTag({ content: 'html { font-size: 32px !important; }' });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
