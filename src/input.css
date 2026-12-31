@@ -2778,3 +2778,59 @@ html:has(#crew-film[open]) { overflow: hidden; }
     .job-photo:hover img, .job-detail:hover img, .area-card:hover .job-thumb,
     .watch-next:hover img { transform: scale(1.035); }
 }
+
+/* Windows High Contrast / forced colors remove author backgrounds and shadows.
+   Keep icon strokes and selection states distinct using system colors plus
+   non-color cues; the ordinary site palette and layout stay unchanged. */
+@media (forced-colors: active) {
+    #header #mobileMenuButton { border: 1px solid ButtonText; }
+    #header #mobileMenuButton::before,
+    #header #mobileMenuButton::after {
+        background: none;
+        height: 0;
+        border-top: 2px solid ButtonText;
+    }
+    #header #mobileMenu a[aria-current] {
+        text-decoration: underline 2px;
+        text-underline-offset: 4px;
+    }
+    .comparison-choices button,
+    .crew-chapters button { border: 1px solid ButtonText; }
+    .video-filters button[aria-pressed="true"],
+    .comparison-choices button[aria-pressed="true"],
+    button.town-chip[aria-pressed="true"],
+    button.month-btn[aria-checked="true"],
+    .crew-chapters button[aria-current="true"] {
+        /* All colors in this selected state come from the visitor's system
+           palette. Disable automatic text backplates only here: Chromium can
+           otherwise paint a HighlightText label on a same-colored backplate. */
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+        border-color: Highlight;
+        outline-color: ButtonText;
+        box-shadow: none;
+        text-decoration: underline 2px HighlightText;
+        text-underline-offset: .18em;
+    }
+    .crew-chapters button[aria-current="true"] time { color: HighlightText; }
+    .crew-chapters button[aria-current="true"]::after { background: HighlightText; }
+    .before-after-slider::after {
+        /* Forced colors suppress the decorative gradient delimiter. A
+           two-tone border remains legible over either photograph. */
+        background: none;
+        inset: 0 auto 0 calc(var(--split) - 2px);
+        width: 0;
+        transform: none;
+        border-left: 2px solid CanvasText;
+        border-right: 2px solid Canvas;
+    }
+    .slider-handle::before { border: 1px solid CanvasText; }
+    .crew-play { border: 1px solid ButtonText; }
+    .crew-play::after {
+        /* The small triangle is a shape, not text. Use the chosen system
+           foreground rather than the background forced onto generated boxes. */
+        forced-color-adjust: none;
+        background-color: ButtonText;
+    }
+}
